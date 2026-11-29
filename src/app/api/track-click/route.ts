@@ -1,9 +1,13 @@
 import { NextRequest } from 'next/server';
 import { trackPlatformClick, getPlatformClicks } from '@/server/services/stats.service';
 import { successResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
+import { trackLimiter } from '@/server/utils/rate-limit';
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await trackLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const body = await req.json();
     const { workerId, platformName, deviceId } = body;
     if (!workerId || !platformName) {

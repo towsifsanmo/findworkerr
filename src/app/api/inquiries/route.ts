@@ -3,9 +3,13 @@ import { createInquiry, getWorkerInquiries } from '@/server/services/inquiry.ser
 import { successResponse, forbiddenResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireFreelancerOrAdmin } from '@/server/utils/auth-check';
 import { InquiryCreateSchema } from '@/schemas';
+import { inquiryLimiter } from '@/server/utils/rate-limit';
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await inquiryLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const body = await req.json();
     const parsed = InquiryCreateSchema.safeParse(body);
     if (!parsed.success) {

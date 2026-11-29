@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { auth } from '@/lib/auth-server';
 import prisma from '@/lib/prisma';
 import { errorResponse, serverErrorResponse } from '@/server/utils/response';
+import { authLimiter } from '@/server/utils/rate-limit';
 
 const SigninSchema = z.object({
   email: z.string().trim().toLowerCase().email('Please enter a valid email address'),
@@ -11,6 +12,9 @@ const SigninSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await authLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const body = await req.json();
     const parsed = SigninSchema.safeParse(body);
 

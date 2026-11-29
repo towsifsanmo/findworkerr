@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { getVisitorDetails, deleteVisitor } from '@/server/services/visitor.service';
 import { successResponse, forbiddenResponse, notFoundResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 export async function GET(
   req: NextRequest,
@@ -31,6 +32,9 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> }
 ) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const admin = await requireAdmin();
     if (!admin) {
       return forbiddenResponse('Administrator privileges required to delete visitor records.');

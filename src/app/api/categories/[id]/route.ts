@@ -3,6 +3,7 @@ import { updateCategory, deleteCategory } from '@/server/services/category.servi
 import { successResponse, forbiddenResponse, errorResponse, notFoundResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
 import { CategoryUpdateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -10,6 +11,9 @@ interface RouteContext {
 
 export async function PUT(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {
@@ -35,6 +39,9 @@ export async function PUT(req: NextRequest, context: RouteContext) {
 
 export async function DELETE(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {

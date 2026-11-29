@@ -5,9 +5,13 @@ import { auth } from '@/lib/auth-server';
 import prisma from '@/lib/prisma';
 import { successResponse, unauthorizedResponse, forbiddenResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { ChangePasswordSchema, AdminCredentialsSchema } from '@/schemas';
+import { authLimiter } from '@/server/utils/rate-limit';
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await authLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const session = await getServerSession();
     if (!session || !session.user) {
       return unauthorizedResponse('You must be logged in.');

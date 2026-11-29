@@ -8,6 +8,7 @@ import {
 import { successResponse, forbiddenResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
 import { ReviewCreateSchema } from '@/schemas';
+import { reviewLimiter } from '@/server/utils/rate-limit';
 
 export async function GET(req: NextRequest) {
   try {
@@ -50,6 +51,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await reviewLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const body = await req.json();
     const parsed = ReviewCreateSchema.safeParse(body);
     if (!parsed.success) {

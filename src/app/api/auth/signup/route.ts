@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { auth } from '@/lib/auth-server';
 import prisma from '@/lib/prisma';
 import { errorResponse, serverErrorResponse } from '@/server/utils/response';
+import { authLimiter } from '@/server/utils/rate-limit';
 
 const SignupSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100),
@@ -21,6 +22,9 @@ const SignupSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await authLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const body = await req.json();
     const parsed = SignupSchema.safeParse(body);
 

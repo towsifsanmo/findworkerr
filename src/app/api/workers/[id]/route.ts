@@ -3,6 +3,7 @@ import { getWorkerById, updateWorkerProfile, deleteWorkerProfile } from '@/serve
 import { successResponse, notFoundResponse, serverErrorResponse, forbiddenResponse, errorResponse } from '@/server/utils/response';
 import { requireFreelancerOrAdmin, requireAdmin } from '@/server/utils/auth-check';
 import { WorkerProfileUpdateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -23,6 +24,9 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
 export async function PUT(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const authResult = await requireFreelancerOrAdmin(id);
     if (!authResult) {
@@ -44,6 +48,9 @@ export async function PUT(req: NextRequest, context: RouteContext) {
 
 export async function DELETE(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {

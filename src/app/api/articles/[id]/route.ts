@@ -3,6 +3,7 @@ import { getArticleById, deleteArticle, updateArticle, toggleArticleStatus } fro
 import { successResponse, notFoundResponse, forbiddenResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
 import { ArticleUpdateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -23,6 +24,9 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
 export async function PUT(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {
@@ -48,6 +52,9 @@ export async function PUT(req: NextRequest, context: RouteContext) {
 
 export async function PATCH(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {
@@ -67,6 +74,9 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
 
 export async function DELETE(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {

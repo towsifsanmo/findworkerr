@@ -3,6 +3,7 @@ import { getWorkers, createWorkerProfile } from '@/server/services/worker.servic
 import { successResponse, serverErrorResponse, unauthorizedResponse, errorResponse } from '@/server/utils/response';
 import { requireAdmin, getServerSession } from '@/server/utils/auth-check';
 import { WorkerProfileUpdateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 export async function GET(req: NextRequest) {
   try {
@@ -43,6 +44,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const session = await getServerSession();
     if (!session) {
       return unauthorizedResponse('You must be signed in to create a worker profile.');

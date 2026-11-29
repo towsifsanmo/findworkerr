@@ -3,6 +3,7 @@ import { getAllCategories, createCategory, updateCategory, deleteCategory } from
 import { successResponse, forbiddenResponse, errorResponse, notFoundResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
 import { CategoryCreateSchema, CategoryUpdateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 export async function GET() {
   try {
@@ -15,6 +16,9 @@ export async function GET() {
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const admin = await requireAdmin();
     if (!admin) {
       return forbiddenResponse('Administrator privileges required to create categories.');
@@ -35,6 +39,9 @@ export async function POST(req: NextRequest) {
 
 export async function PUT(req: NextRequest) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const admin = await requireAdmin();
     if (!admin) {
       return forbiddenResponse('Administrator privileges required to update categories.');
@@ -64,6 +71,9 @@ export async function PUT(req: NextRequest) {
 
 export async function DELETE(req: NextRequest) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const admin = await requireAdmin();
     if (!admin) {
       return forbiddenResponse('Administrator privileges required to delete categories.');

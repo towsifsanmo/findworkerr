@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { requireAuth } from '@/server/utils/auth-check';
 import prisma from '@/lib/prisma';
 import { successResponse, unauthorizedResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
+import { uploadLimiter } from '@/server/utils/rate-limit';
 import path from 'path';
 import fs from 'fs/promises';
 import crypto from 'crypto';
@@ -12,6 +13,9 @@ const ALLOWED_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await uploadLimiter(req);
+    if (rateLimited) return rateLimited;
+
     let session = await requireAuth();
     if (!session) {
       // Fallback for development/local admin or active user if cookies blocked

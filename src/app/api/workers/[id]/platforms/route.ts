@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma';
 import { successResponse, forbiddenResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireFreelancerOrAdmin } from '@/server/utils/auth-check';
 import { PlatformLinkSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -23,6 +24,9 @@ export async function GET(req: NextRequest, context: RouteContext) {
 
 export async function POST(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const authResult = await requireFreelancerOrAdmin(id);
     if (!authResult) {
@@ -72,6 +76,9 @@ export async function POST(req: NextRequest, context: RouteContext) {
 
 export async function DELETE(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const authResult = await requireFreelancerOrAdmin(id);
     if (!authResult) {

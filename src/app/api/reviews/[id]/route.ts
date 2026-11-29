@@ -3,6 +3,7 @@ import { moderateReview } from '@/server/services/review.service';
 import { successResponse, forbiddenResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
 import { ReviewModerateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 interface RouteContext {
   params: Promise<{ id: string }>;
@@ -10,6 +11,9 @@ interface RouteContext {
 
 export async function POST(req: NextRequest, context: RouteContext) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const { id } = await context.params;
     const admin = await requireAdmin();
     if (!admin) {

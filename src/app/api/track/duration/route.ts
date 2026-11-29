@@ -1,9 +1,13 @@
 import { NextRequest } from 'next/server';
 import { updatePageViewDuration } from '@/server/services/visitor.service';
 import { successResponse, errorResponse, serverErrorResponse } from '@/server/utils/response';
+import { trackLimiter } from '@/server/utils/rate-limit';
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await trackLimiter(req);
+    if (rateLimited) return rateLimited;
+
     let body: any;
     const contentType = req.headers.get('content-type') || '';
 

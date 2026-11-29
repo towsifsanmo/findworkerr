@@ -3,6 +3,7 @@ import { getAllArticles, createArticle } from '@/server/services/article.service
 import { successResponse, errorResponse, forbiddenResponse, serverErrorResponse } from '@/server/utils/response';
 import { requireAdmin } from '@/server/utils/auth-check';
 import { ArticleCreateSchema } from '@/schemas';
+import { mutationLimiter } from '@/server/utils/rate-limit';
 
 export async function GET(req: NextRequest) {
   try {
@@ -22,6 +23,9 @@ export async function GET(req: NextRequest) {
 
 export async function POST(req: NextRequest) {
   try {
+    const rateLimited = await mutationLimiter(req);
+    if (rateLimited) return rateLimited;
+
     const admin = await requireAdmin();
     if (!admin) {
       return forbiddenResponse('Administrator privileges required to create blog posts.');
