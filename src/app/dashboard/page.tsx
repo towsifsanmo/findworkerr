@@ -1583,20 +1583,6 @@ export default function DashboardPage() {
                         ))}
                       </select>
                     </div>
-
-                    <div className="dash-form-group">
-                      <label className="dash-label" htmlFor="input-hourly-rate">
-                        Standard Hourly Benchmark Rate ($/hr)
-                      </label>
-                      <input
-                        type="number"
-                        name="hourlyRate"
-                        id="input-hourly-rate"
-                        className="dash-input"
-                        defaultValue={worker.hourlyRate || 85}
-                        min="1"
-                      />
-                    </div>
                   </div>
 
                   {/* Fieldset 2: Logistics & Availability */}

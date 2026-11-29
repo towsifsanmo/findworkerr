@@ -189,7 +189,7 @@ export default function PrivacyPolicyPage() {
                       Public Portfolio &amp; Profile Data
                     </h4>
                     <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '0.84rem', lineHeight: 1.55, color: '#6B7280', margin: 0 }}>
-                      Your trade specialization, headline, bio, hourly rate, location region, skill badges, portfolio items, project imagery, and verified platform links (e.g. Upwork, GitHub, Behance).
+                      Your trade specialization, headline, bio, location region, skill badges, portfolio items, project imagery, and verified platform links (e.g. Upwork, GitHub, Behance).
                     </p>
                   </div>
 

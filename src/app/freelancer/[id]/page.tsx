@@ -439,49 +439,22 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
 
                   {/* Facts Ribbon */}
                   <div className="flex items-center gap-6 pt-5 border-t border-zinc-100 flex-wrap">
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                        Client Score
-                      </div>
+              
+                      
                       <div className="flex items-center gap-1.5 mt-0.5">
                         <span className="text-amber-500 font-bold">★</span>
                         <strong className="text-sm text-[#0F0F0F]">
-                          {worker.rating?.toFixed(2) || '5.00'}
+                          {worker.rating?.toFixed(2)}
                         </strong>
                         <span className="text-xs text-zinc-500">({reviews.length} reviews)</span>
                       </div>
-                    </div>
+                  
 
-                    <div className="h-8 w-px bg-zinc-200 hidden sm:block"></div>
+                    
 
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                        Platform Commission
-                      </div>
-                      <div className="text-sm font-bold text-emerald-600 mt-0.5">0% (Direct)</div>
-                    </div>
+                   
 
-                    <div className="h-8 w-px bg-zinc-200 hidden sm:block"></div>
-
-                    <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wider text-zinc-400">
-                        Hourly Retainer
-                      </div>
-                      <div className="text-sm font-bold text-[#0F0F0F] mt-0.5">
-                        ${worker.hourlyRate || 85}/hr
-                      </div>
-                    </div>
-
-                    <div className="ml-auto flex items-center gap-3">
-                      <button
-                        type="button"
-                        onClick={() => setIsInquiryOpen(true)}
-                        className="inline-flex items-center gap-2 bg-[#504CFF] hover:bg-[#403BEE] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-xs transition-all hover:shadow cursor-pointer"
-                      >
-                        <span>Send Project Inquiry</span>
-                        <span>↗</span>
-                      </button>
-                    </div>
+                    
                   </div>
                 </div>
               </div>

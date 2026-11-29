@@ -3233,10 +3233,6 @@ export default function AdminPage() {
               {/* Stats Grid */}
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: '10px' }}>
                 <div style={{ padding: '12px', background: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: '8px', textAlign: 'center' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#64748B', display: 'block' }}>Hourly Rate</span>
-                  <strong style={{ fontSize: '1.1rem', color: '#0F0F0F' }}>${viewingWorker.hourlyRate || 80}/hr</strong>
-                </div>
-                <div style={{ padding: '12px', background: '#FFFFFF', border: '1px solid var(--color-border)', borderRadius: '8px', textAlign: 'center' }}>
                   <span style={{ fontSize: '0.75rem', color: '#64748B', display: 'block' }}>Rating</span>
                   <strong style={{ fontSize: '1.1rem', color: '#0F0F0F' }}>★ {viewingWorker.rating?.toFixed(2) || '5.00'}</strong>
                 </div>
@@ -3646,20 +3642,9 @@ export default function AdminPage() {
                 {/* 2. Rates, Experience & Location */}
                 <div>
                   <h4 style={{ margin: '0 0 12px', fontSize: '0.92rem', fontWeight: 700, color: '#0F0F0F', borderBottom: '1px solid #E2E8F0', paddingBottom: '6px' }}>
-                    2. Rates, Experience &amp; Location
+                    2. Experience &amp; Location
                   </h4>
                   <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '14px' }}>
-                    <div className="dash-form-group">
-                      <label className="dash-label">Hourly Rate ($)</label>
-                      <input
-                        type="number"
-                        min="0"
-                        className="dash-input"
-                        value={editForm.hourlyRate}
-                        onChange={(e) => setEditForm({ ...editForm, hourlyRate: Number(e.target.value) || 0 })}
-                      />
-                    </div>
-
                     <div className="dash-form-group">
                       <label className="dash-label">Experience (Years)</label>
                       <input

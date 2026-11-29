@@ -1711,19 +1711,30 @@ export default function HomePage() {
                 <div className="directory-cards-list" id="directory-cards-list">
                   {isLoadingData && paginatedWorkers.length === 0 ? (
                     [...Array(4)].map((_, i) => (
-                      <article key={i} className="freelancer-row-card is-skeleton" style={{ padding: '20px', display: 'flex', gap: '20px', alignItems: 'center' }}>
-                        <div className="fw-skeleton-bone" style={{ width: '64px', height: '64px', borderRadius: '50%', flexShrink: 0 }}></div>
-                        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                          <div className="fw-skeleton-bone" style={{ width: '140px', height: '18px' }}></div>
-                          <div className="fw-skeleton-bone" style={{ width: '200px', height: '14px' }}></div>
-                          <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
-                            <div className="fw-skeleton-bone" style={{ width: '60px', height: '20px', borderRadius: '9999px' }}></div>
-                            <div className="fw-skeleton-bone" style={{ width: '70px', height: '20px', borderRadius: '9999px' }}></div>
+                      <article
+                        key={i}
+                        className="bg-white border border-[#EBEBEB] rounded-xl p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-5"
+                      >
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-start gap-4">
+                            <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-zinc-100 animate-pulse shrink-0" />
+                            <div className="flex-1 min-w-0 space-y-2">
+                              <div className="w-36 h-4 bg-zinc-100 rounded animate-pulse" />
+                              <div className="w-48 h-3.5 bg-zinc-100 rounded animate-pulse" />
+                              <div className="w-40 h-3 bg-zinc-100 rounded animate-pulse" />
+                            </div>
+                          </div>
+                          <div className="w-full max-w-xl h-3.5 bg-zinc-100 rounded animate-pulse mt-3" />
+                          <div className="w-3/4 max-w-md h-3.5 bg-zinc-100 rounded animate-pulse mt-1.5" />
+                          <div className="flex gap-2 mt-3.5">
+                            <div className="w-16 h-6 bg-zinc-100 rounded-md animate-pulse" />
+                            <div className="w-20 h-6 bg-zinc-100 rounded-md animate-pulse" />
+                            <div className="w-16 h-6 bg-zinc-100 rounded-md animate-pulse" />
                           </div>
                         </div>
-                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '10px' }}>
-                          <div className="fw-skeleton-bone" style={{ width: '80px', height: '24px', borderRadius: '9999px' }}></div>
-                          <div className="fw-skeleton-bone" style={{ width: '100px', height: '36px', borderRadius: '9999px' }}></div>
+                        <div className="flex sm:flex-row md:flex-col items-center sm:items-end justify-between md:justify-center gap-4 shrink-0 md:pl-5 md:border-l md:border-[#EBEBEB]">
+                          <div className="w-36 sm:w-44 h-24 sm:h-28 rounded-lg bg-zinc-100 animate-pulse shrink-0" />
+                          <div className="w-28 h-9 bg-zinc-100 rounded-lg animate-pulse" />
                         </div>
                       </article>
                     ))
@@ -1742,119 +1753,130 @@ export default function HomePage() {
                       return (
                         <article
                           key={w.id}
-                          className="freelancer-row-card"
-                          data-id={w.id}
+                          className="group relative bg-white border border-[#EBEBEB] hover:border-zinc-300 rounded-xl p-5 sm:p-6 transition-all duration-200 hover:shadow-[0_4px_20px_-4px_rgba(0,0,0,0.06)] cursor-pointer"
                           onClick={() => openWorker(w)}
-                          style={{ cursor: 'pointer' }}
                         >
-                          {/* Left/Primary: Specialist Identity & Credentials */}
-                          <div className="freelancer-card-identity">
-                            <div className="freelancer-avatar-cluster">
-                              <div className="freelancer-avatar-frame">
-                                <img
-                                  src={avatarSrc}
-                                  alt={w.name}
-                                  className="freelancer-avatar-img"
-                                  loading="lazy"
-                                />
-                                <span className="freelancer-status-dot" title="Available for work"></span>
+                          <div className="flex flex-col md:flex-row md:items-center justify-between gap-5">
+                            {/* Left Column: Identity, Bio & Skills */}
+                            <div className="flex-1 min-w-0">
+                              {/* Identity Block */}
+                              <div className="flex items-start gap-4">
+                                <div className="relative shrink-0">
+                                  <img
+                                    src={avatarSrc}
+                                    alt={w.name}
+                                    className="w-13 h-13 sm:w-14 sm:h-14 rounded-full object-cover border border-[#EBEBEB]"
+                                    loading="lazy"
+                                  />
+                                  <span
+                                    className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full border-2 border-white"
+                                    title="Available"
+                                  />
+                                </div>
+
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2 flex-wrap">
+                                    <h3 className="text-base sm:text-lg font-semibold text-[#0F0F0F] group-hover:text-[#504CFF] transition-colors truncate">
+                                      {w.name}
+                                    </h3>
+                                    <span title="Verified Specialist" className="shrink-0 text-[#504CFF]">
+                                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                                      </svg>
+                                    </span>
+                                  </div>
+
+                                  <div className="text-xs sm:text-sm font-medium text-zinc-500 truncate mt-0.5">
+                                    {w.craftTitle || w.trade}
+                                  </div>
+
+                                  {/* Meta line: Location, Experience, Rating */}
+                                  <div className="flex items-center gap-2.5 text-xs text-zinc-500 mt-2 flex-wrap">
+                                    {w.location && (
+                                      <span className="inline-flex items-center gap-1 text-zinc-600">
+                                        <svg
+                                          width="12"
+                                          height="12"
+                                          viewBox="0 0 24 24"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="2"
+                                          strokeLinecap="round"
+                                          strokeLinejoin="round"
+                                          className="text-zinc-400"
+                                        >
+                                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                          <circle cx="12" cy="10" r="3" />
+                                        </svg>
+                                        <span>{w.location.split('&')[0].trim()}</span>
+                                      </span>
+                                    )}
+                                    {w.experienceYears ? (
+                                      <>
+                                        <span className="text-zinc-300">•</span>
+                                        <span>{w.experienceYears}y experience</span>
+                                      </>
+                                    ) : null}
+                                    <span className="text-zinc-300">•</span>
+                                    <span className="inline-flex items-center gap-1 font-semibold text-zinc-800">
+                                      <span className="text-amber-500">★</span>
+                                      <span>{w.rating?.toFixed(1) || '5.0'}</span>
+                                      <span className="text-zinc-400 font-normal">({w.reviewsCount || 0})</span>
+                                    </span>
+                                  </div>
+                                </div>
                               </div>
-                              <div className="freelancer-title-deck">
-                                <div className="freelancer-name-row">
-                                  <h3 className="freelancer-name">{w.name}</h3>
-                                  <span className="freelancer-verified-badge" title="Verified Specialist">
-                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="#504CFF">
-                                      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                                    </svg>
-                                  </span>
-                                  {w.badge === 'PRO' ? (
-                                    <span className="badge-tier-pro">PRO</span>
-                                  ) : w.badge === 'L3' ? (
-                                    <span className="badge-tier-l3">L3 Master</span>
-                                  ) : (
-                                    <span className="badge-tier-l2">Independent</span>
+
+                              {/* Bio Snippet */}
+                              {w.bio && (
+                                <p className="text-xs sm:text-sm text-zinc-600 line-clamp-2 leading-relaxed mt-3 max-w-2xl">
+                                  {w.bio}
+                                </p>
+                              )}
+
+                              {/* Skill Pills */}
+                              {w.skills && w.skills.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-1.5 mt-3.5">
+                                  {w.skills.slice(0, 4).map((s, sIdx) => (
+                                    <span
+                                      key={sIdx}
+                                      className="text-xs font-medium text-zinc-700 bg-zinc-100 px-2.5 py-1 rounded-md border border-zinc-200/50"
+                                    >
+                                      {s}
+                                    </span>
+                                  ))}
+                                  {w.skills.length > 4 && (
+                                    <span className="text-xs text-zinc-400 font-medium px-1">
+                                      +{w.skills.length - 4}
+                                    </span>
                                   )}
                                 </div>
-                                <div className="freelancer-sub-row">
-                                  <span className="freelancer-role-label">{w.craftTitle}</span>
-                                  <span className="freelancer-meta-dot">•</span>
-                                  <span className="freelancer-loc-meta">
-                                    <svg
-                                      width="11"
-                                      height="11"
-                                      viewBox="0 0 24 24"
-                                      fill="none"
-                                      stroke="currentColor"
-                                      strokeWidth="2.2"
-                                      strokeLinecap="round"
-                                      strokeLinejoin="round"
-                                    >
-                                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                      <circle cx="12" cy="10" r="3"></circle>
-                                    </svg>
-                                    {w.location}
-                                  </span>
-                                  <span className="freelancer-meta-dot">•</span>
-                                  <span className="freelancer-exp-meta">{w.experienceYears}y exp</span>
-                                </div>
-                              </div>
-                            </div>
-
-                            <p className="freelancer-bio-snippet">{w.bio}</p>
-
-                            <div className="freelancer-chips-dock">
-                              {w.skills.slice(0, 4).map((s, sIdx) => (
-                                <span key={sIdx} className="freelancer-skill-pill">
-                                  {s}
-                                </span>
-                              ))}
-                              {w.skills.length > 4 && (
-                                <span className="freelancer-skill-more">+{w.skills.length - 4}</span>
                               )}
                             </div>
-                          </div>
 
-                          {/* Center: Flagship Work Aperture (Framed 16:10 Preview) */}
-                          <div className="freelancer-card-showcase">
-                            <div className="showcase-frame">
-                              <img
-                                src={featuredProject.image}
-                                alt={featuredProject.title}
-                                className="showcase-img"
-                                loading="lazy"
-                              />
-                              <span className="showcase-category-pill">
-                                {featuredProject.category || 'Featured Work'}
-                              </span>
-                            </div>
-                          </div>
+                            {/* Right Column: Flagship Project Preview & View Profile Button */}
+                            <div className="flex sm:flex-row md:flex-col items-center sm:items-end justify-between md:justify-center gap-4 shrink-0 md:pl-5 md:border-l md:border-[#EBEBEB]">
+                              {featuredProject.image && (
+                                <div className="relative w-36 sm:w-44 h-24 sm:h-28 rounded-lg overflow-hidden bg-zinc-100 border border-[#EBEBEB] shrink-0">
+                                  <img
+                                    src={featuredProject.image}
+                                    alt={featuredProject.title}
+                                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ease-out"
+                                    loading="lazy"
+                                  />
+                                  <span className="absolute bottom-1.5 left-1.5 text-[10px] font-medium text-zinc-800 bg-white/95 px-2 py-0.5 rounded border border-zinc-200/60 truncate max-w-[85%] shadow-2xs">
+                                    {featuredProject.category || 'Featured'}
+                                  </span>
+                                </div>
+                              )}
 
-                          {/* Right: Redesigned Action & Reputation Dock */}
-                          <div className="freelancer-card-dock">
-                            <div className="dock-header">
-                              <div className="dock-reputation-pill" title="Client satisfaction rating">
-                                <span className="star-icon">★</span>
-                                <span className="rating-val">{w.rating?.toFixed(2) || '5.00'}</span>
-                                <span className="reviews-count">({w.reviewsCount || 16})</span>
-                              </div>
-                            </div>
-
-                            <div className="dock-status-row" title="Availability status">
-                              <span className="status-pulse-dot"></span>
-                              <span className="status-text">{w.availability || 'Available for Projects'}</span>
-                            </div>
-
-                            <div className="dock-action">
                               <Link
                                 href={`/freelancer/${w.id}`}
-                                className="primary-btn no-min-width card-profile-btn"
-                                data-id={w.id}
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                }}
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center justify-center gap-1.5 bg-[#0F0F0F] hover:bg-zinc-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors shrink-0 w-full sm:w-auto"
                               >
-                                <span className="btn-text">View Profile ↗</span>
-                                <span className="btn-dot"></span>
+                                <span>View Profile</span>
+                                <span className="text-zinc-400">→</span>
                               </Link>
                             </div>
                           </div>
