@@ -1,9 +1,9 @@
 import 'dotenv/config';
 import prisma from '../src/lib/prisma';
 import { auth } from '../src/lib/auth-server';
-import initialWorkersData from '../src/lib/initial-workers.json';
-import initialCategoriesData from '../src/lib/initial-categories.json';
-import initialArticlesData from '../src/lib/initial-articles.json';
+import initialWorkersData from './fixtures/initial-workers.json';
+import initialCategoriesData from './fixtures/initial-categories.json';
+import initialArticlesData from './fixtures/initial-articles.json';
 import { Worker, BlogArticle } from '../src/types';
 
 async function seed() {

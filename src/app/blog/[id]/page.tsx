@@ -26,7 +26,7 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
   const [article, setArticle] = useState<BlogArticle | null>(null);
   const [allArticles, setAllArticles] = useState<BlogArticle[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [claps, setClaps] = useState<number>(140);
+  const [claps, setClaps] = useState<number>(0);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeTocId, setActiveTocId] = useState<string>('');
 
@@ -39,11 +39,11 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
 
         if (fresh) {
           setArticle(fresh);
-          setClaps(fresh.claps || 140);
+          setClaps(fresh.claps || 0);
         } else if (list.length > 0) {
           const match = list.find((a) => a.id === articleId || (a as any).slug === articleId);
           setArticle(match || null);
-          if (match) setClaps(match.claps || 140);
+          if (match) setClaps(match.claps || 0);
         } else {
           setArticle(null);
         }

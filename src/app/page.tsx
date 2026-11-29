@@ -6,12 +6,12 @@ import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { WorkerModal } from '@/components/WorkerModal';
-import { getAllWorkers, fetchWorkersFromDb, fetchCategoriesDetailedFromDb } from '@/lib/workers-data';
+import { getAllWorkers, fetchWorkersFromDb, fetchCategoriesDetailedFromDb, fetchApprovedReviewsFromDb } from '@/lib/workers-data';
 import { getAllArticles, fetchArticlesFromDb } from '@/lib/blog-data';
 import { login, signupFreelancer } from '@/lib/auth';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
-import { Worker, BlogArticle, CategoryItem } from '@/types';
+import { Worker, BlogArticle, CategoryItem, Review } from '@/types';
 
 export default function HomePage() {
   const router = useRouter();
@@ -21,6 +21,7 @@ export default function HomePage() {
   const [workers, setWorkers] = useState<Worker[]>([]);
   const [articles, setArticles] = useState<BlogArticle[]>([]);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
+  const [reviews, setReviews] = useState<Review[]>([]);
   const [isLoadingData, setIsLoadingData] = useState<boolean>(true);
   const [currentView, setCurrentView] = useState<'home' | 'freelancers' | 'signin' | 'signup'>('home');
 
@@ -63,14 +64,16 @@ export default function HomePage() {
   const loadData = async () => {
     setIsLoadingData(true);
     try {
-      const [dbWorkers, dbArticles, dbCategories] = await Promise.all([
+      const [dbWorkers, dbArticles, dbCategories, dbReviews] = await Promise.all([
         fetchWorkersFromDb(),
         fetchArticlesFromDb(),
         fetchCategoriesDetailedFromDb(),
+        fetchApprovedReviewsFromDb(),
       ]);
       setWorkers(dbWorkers || []);
       setArticles(dbArticles || []);
       setCategories(dbCategories || []);
+      setReviews(dbReviews || []);
     } catch (e) {
       console.error('Database sync error:', e);
     } finally {
@@ -390,182 +393,57 @@ export default function HomePage() {
                   <div className="hero-service-main">
                     {/* Track 1 */}
                     <div className="hero-service-btns">
-                      <div className="btn-wrap-left">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="UI/UX Design"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick('UI/UX Design');
-                          }}
-                        >
-                          <div>UIUX Design</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.7441 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-wrap-right">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="Web Development"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick('Web Development');
-                          }}
-                        >
-                          <div>Web Design</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.7441 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-wrap-left">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="Development"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick('Web Development');
-                          }}
-                        >
-                          <div>Development</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.7441 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-wrap-right">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="Graphic Design"
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick('Graphic Design');
-                          }}
-                        >
-                          <div>Branding</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.7441 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
+                      {(categories.length > 0 ? categories : []).map((cat, idx) => (
+                        <div className={`btn-wrap-${idx % 2 === 0 ? 'left' : 'right'}`} key={`hero-cat-1-${cat.id || cat.name}`}>
+                          <a
+                            href="#roles"
+                            className="hero-service-btn"
+                            data-trade={cat.name}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleCategoryClick(cat.name);
+                            }}
+                          >
+                            <div>{cat.name}</div>
+                            <div className="service-btn-icon">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                                <path
+                                  d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.8255 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
+                                  fill="#0F0F0F"
+                                />
+                              </svg>
+                            </div>
+                          </a>
+                        </div>
+                      ))}
                     </div>
 
                     {/* Track 2 (Seamless loop duplicate) */}
                     <div className="hero-service-btns" aria-hidden="true">
-                      <div className="btn-wrap-left">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="UI/UX Design"
-                          tabIndex={-1}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick('UI/UX Design');
-                          }}
-                        >
-                          <div>UIUX Design</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.7441 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-wrap-right">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="Web Development"
-                          tabIndex={-1}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick('Web Development');
-                          }}
-                        >
-                          <div>Web Design</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.8255 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-wrap-left">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="Development"
-                          tabIndex={-1}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick("Web Development");
-                          }}
-                        >
-                          <div>Development</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.8255 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 2.8446 15.9574 2.8011 15.8877C2.7575 15.8181 2.6966 15.7609 2.6242 15.722L22.6247 15.7333ZM3.69607 12.8515L6.19641 11.2731L12.33 14.5037C12.4021 14.5424 12.4831 14.5612 12.5649 14.5582C12.6477 14.5542 12.7281 14.529 12.7984 14.4851L18.6553 10.7762L21.3071 12.1492L12.7043 17.585L3.69607 12.8515ZM12.8653 21.6206L3.85715 16.8908L6.35659 15.2899L12.4902 18.5206C12.5622 18.5593 12.6433 18.578 12.725 18.5747C12.8068 18.5715 12.8861 18.5464 12.9548 18.502L18.8304 14.7925L21.4494 16.1892L12.8653 21.6206Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
-                      <div className="btn-wrap-right">
-                        <a
-                          href="#roles"
-                          className="hero-service-btn"
-                          data-trade="Graphic Design"
-                          tabIndex={-1}
-                          onClick={(e) => {
-                            e.preventDefault();
-                            handleCategoryClick("Graphic Design");
-                          }}
-                        >
-                          <div>Branding</div>
-                          <div className="service-btn-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
-                              <path
-                                d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.8255 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 2.8446 15.9574 2.8011 15.8877C2.7575 15.8181 2.6966 15.7609 2.6242 15.722L22.6247 15.7333ZM3.69607 12.8515L6.19641 11.2731L12.33 14.5037C12.4021 14.5424 12.4831 14.5612 12.5649 14.5582C12.6477 14.5542 12.7281 14.529 12.7984 14.4851L18.6553 10.7762L21.3071 12.1492L12.7043 17.585L3.69607 12.8515ZM12.8653 21.6206L3.85715 16.8908L6.35659 15.2899L12.4902 18.5206C12.5622 18.5593 12.6433 18.578 12.725 18.5747C12.8068 18.5715 12.8861 18.5464 12.9548 18.502L18.8304 14.7925L21.4494 16.1892L12.8653 21.6206Z"
-                                fill="#0F0F0F"
-                              />
-                            </svg>
-                          </div>
-                        </a>
-                      </div>
+                      {(categories.length > 0 ? categories : []).map((cat, idx) => (
+                        <div className={`btn-wrap-${idx % 2 === 0 ? 'left' : 'right'}`} key={`hero-cat-2-${cat.id || cat.name}`}>
+                          <a
+                            href="#roles"
+                            className="hero-service-btn"
+                            data-trade={cat.name}
+                            tabIndex={-1}
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handleCategoryClick(cat.name);
+                            }}
+                          >
+                            <div>{cat.name}</div>
+                            <div className="service-btn-icon">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 25 25" fill="none">
+                                <path
+                                  d="M22.6247 15.7333L19.7651 14.2335L22.496 12.5071C22.5651 12.463 22.6215 12.4016 22.6595 12.329C22.6974 12.2563 22.7157 12.175 22.7124 12.0931C22.7092 12.0112 22.6845 11.9316 22.6409 11.8622C22.5972 11.7929 22.5362 11.7361 22.4637 11.6977L19.6078 10.1941L22.3204 8.47962C22.3973 8.43591 22.4599 8.37084 22.5006 8.29229C22.5295 8.23792 22.5474 8.17838 22.5533 8.11709C22.5591 8.05579 22.5529 7.99394 22.5349 7.93506C22.5168 7.87618 22.4874 7.82143 22.4482 7.77394C22.409 7.72645 22.3608 7.68715 22.3064 7.65828L12.34 2.42625C12.267 2.38871 12.1854 2.37071 12.1034 2.37398C12.0213 2.37725 11.9415 2.40169 11.8716 2.44493L2.35352 8.45397C2.28352 8.49781 2.22634 8.55937 2.18778 8.63242C2.14922 8.70546 2.13065 8.7874 2.13394 8.86993C2.13723 8.95246 2.16227 9.03266 2.20652 9.1024C2.25078 9.17214 2.31268 9.22895 2.38595 9.26708L5.24173 10.767L2.51086 12.4934C2.44174 12.5375 2.38539 12.5989 2.34741 12.6715C2.30944 12.8255 2.29118 12.8255 2.29444 12.9074C2.29771 12.9893 2.32239 13.0689 2.36603 13.1383C2.40966 13.2076 2.47073 13.2644 2.54313 13.3028L5.40281 14.8063L2.67554 16.5288C2.60553 16.5726 2.54836 16.6342 2.50979 16.7072C2.47123 16.7803 2.45266 16.8622 2.45595 16.9448C2.45924 17.0273 2.48428 17.1075 2.52854 17.1772C2.57279 17.247 2.63469 17.3038 2.70796 17.3419L12.6744 22.5739C12.7462 22.608 12.8257 22.623 12.905 22.6173C12.9878 22.6133 13.0683 22.5881 13.1385 22.5442L22.6567 16.5351C22.7257 16.4906 22.7819 16.4288 22.8198 16.3559C22.8576 16.2829 22.8758 16.2014 22.8725 16.1193C22.8693 16.0372 22.8446 15.9574 22.8011 15.8877C22.7575 15.8181 22.6966 15.7609 22.6242 15.722L22.6247 15.7333Z"
+                                  fill="#0F0F0F"
+                                />
+                              </svg>
+                            </div>
+                          </a>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
@@ -629,12 +507,7 @@ export default function HomePage() {
                   </div>
                 ) : (
                   categories.slice(0, 8).map((cat) => {
-                    const displayTitle =
-                      cat.name === 'UI/UX Design'
-                        ? 'Product & UX'
-                        : cat.name === 'Content Writing'
-                        ? 'Writing & Content'
-                        : cat.name;
+                    const displayTitle = cat.name;
 
                     const cleanInner = cat.icon ? cat.icon.replace(/^<svg[^>]*>|<\/svg>$/gi, '') : '';
 
@@ -1313,7 +1186,7 @@ export default function HomePage() {
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                         <polyline points="20 6 9 17 4 12"></polyline>
                       </svg>
-                      <span>Filter by 8 digital disciplines</span>
+                      <span>Filter by {categories.length || 8} digital disciplines</span>
                     </li>
                     <li>
                       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -1380,8 +1253,7 @@ export default function HomePage() {
           {/* 8. Contributor Voices / Testimonials (#testimonials) */}
           <section
             className="section-padding reveal-on-scroll site-footer"
-          
-            
+            id="testimonials"
           >
             <div className="container">
               <div className="section-header">
@@ -1393,67 +1265,59 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="stories-grid">
-                <div className="story-card">
-                  <div className="story-header-meta">
-                    <span className="story-stars">★★★★★</span>
-                    <span className="story-rate-pill">Web Development</span>
-                  </div>
-                  <p className="story-quote">
-                    &quot;It finally feels like my work is the first thing clients see. Without 20% platform deductions, both
-                    clients and I get a much better deal.&quot;
-                  </p>
-                  <div className="story-author">
-                    <div className="author-avatar">JL</div>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Jordan Lee</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--color-secondary-muted)' }}>
-                        Product Engineer • Brooklyn
+              {isLoadingData && reviews.length === 0 ? (
+                <div className="stories-grid">
+                  {[...Array(3)].map((_, i) => (
+                    <div key={i} className="story-card is-skeleton" style={{ opacity: 0.6 }}>
+                      <div className="story-header-meta" style={{ display: 'flex', gap: '8px' }}>
+                        <div className="fw-skeleton-bone" style={{ width: '80px', height: '16px', borderRadius: '4px' }}></div>
+                        <div className="fw-skeleton-bone" style={{ width: '100px', height: '16px', borderRadius: '4px' }}></div>
+                      </div>
+                      <div className="fw-skeleton-bone" style={{ width: '100%', height: '48px', marginTop: '16px', borderRadius: '4px' }}></div>
+                      <div className="story-author" style={{ marginTop: '20px', display: 'flex', gap: '12px', alignItems: 'center' }}>
+                        <div className="fw-skeleton-bone" style={{ width: '40px', height: '40px', borderRadius: '50%' }}></div>
+                        <div style={{ flex: 1 }}>
+                          <div className="fw-skeleton-bone" style={{ width: '100px', height: '14px', borderRadius: '4px' }}></div>
+                          <div className="fw-skeleton-bone" style={{ width: '140px', height: '12px', marginTop: '6px', borderRadius: '4px' }}></div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
-
-                <div className="story-card">
-                  <div className="story-header-meta">
-                    <span className="story-stars">★★★★★</span>
-                    <span className="story-rate-pill">UI/UX Design</span>
+              ) : reviews.length === 0 ? (
+                <div className="data-not-found-state">
+                  <div className="not-found-icon-wrap">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
                   </div>
-                  <p className="story-quote">
-                    &quot;A portfolio should showcase process and thinking. Clients reach out already understanding my design
-                    decisions.&quot;
-                  </p>
-                  <div className="story-author">
-                    <div className="author-avatar">MC</div>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Maya Chen</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--color-secondary-muted)' }}>
-                        Product Designer • Toronto
+                  <h4 className="not-found-title">No reviews yet</h4>
+                  <p className="not-found-desc">Verified client reviews will appear here once submitted and approved.</p>
+                </div>
+              ) : (
+                <div className="stories-grid">
+                  {reviews.slice(0, 6).map((rev) => (
+                    <div key={rev.id} className="story-card">
+                      <div className="story-header-meta">
+                        <span className="story-stars">{'★'.repeat(Math.min(5, Math.max(1, Math.round(rev.rating || 5))))}</span>
+                        <span className="story-rate-pill">{rev.workerTrade || 'Client Review'}</span>
+                      </div>
+                      <p className="story-quote">&quot;{rev.comment}&quot;</p>
+                      <div className="story-author">
+                        <div className="author-avatar">{rev.author.slice(0, 2).toUpperCase()}</div>
+                        <div>
+                          <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>{rev.author}</div>
+                          <div style={{ fontSize: '0.78rem', color: 'var(--color-secondary-muted)' }}>
+                            Verified Review • For {rev.workerName || 'Freelancer'}
+                          </div>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  ))}
                 </div>
-
-                <div className="story-card">
-                  <div className="story-header-meta">
-                    <span className="story-stars">★★★★★</span>
-                    <span className="story-rate-pill">Writing &amp; Content</span>
-                  </div>
-                  <p className="story-quote">
-                    &quot;Direct contact makes all the difference. No automated bots or hidden messaging restrictions—just an
-                    honest conversation.&quot;
-                  </p>
-                  <div className="story-author">
-                    <div className="author-avatar">CM</div>
-                    <div>
-                      <div style={{ fontWeight: 700, fontSize: '0.94rem' }}>Clara Moreau</div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--color-secondary-muted)' }}>
-                        Writer &amp; Strategist • Montreal
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              )}
             </div>
           </section>
 

@@ -27,7 +27,15 @@ export async function GET(req: NextRequest) {
       return successResponse(reviews);
     }
 
-    // 3. Admin moderation queue
+    // 3. Public approved reviews lookup
+    const approvedOnly = searchParams.get('approved') === 'true';
+    if (approvedOnly) {
+      const allReviews = await getAllPlatformReviews();
+      const approved = allReviews.filter((r) => r.approved);
+      return successResponse(approved);
+    }
+
+    // 4. Admin moderation queue
     const admin = await requireAdmin();
     if (!admin) {
       return forbiddenResponse('Admin privileges required to view all platform reviews.');

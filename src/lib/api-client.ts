@@ -236,6 +236,11 @@ export async function apiGetAllPlatformReviews(): Promise<Review[]> {
   return res.data || [];
 }
 
+export async function apiGetApprovedReviews(): Promise<Review[]> {
+  const res = await apiFetch<Review[]>('/api/reviews?approved=true');
+  return res.data || [];
+}
+
 export async function apiGetDeviceReview(workerId: string, deviceId: string): Promise<{ hasReviewed: boolean; review: Review | null }> {
   const res = await apiFetch<{ hasReviewed: boolean; review: Review | null }>(
     `/api/reviews?workerId=${encodeURIComponent(workerId)}&deviceId=${encodeURIComponent(deviceId)}`

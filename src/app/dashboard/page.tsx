@@ -14,7 +14,6 @@ import {
   getWorkerReviews,
   fetchWorkerByIdFromDb,
   fetchCategoriesFromDb,
-  DEFAULT_CATEGORIES,
 } from '@/lib/workers-data';
 import { changePassword } from '@/lib/auth';
 import {
@@ -176,7 +175,7 @@ export default function DashboardPage() {
 
   const [activeTab, setActiveTab] = useState('overview');
   const [worker, setWorker] = useState<Worker | null>(null);
-  const [categories, setCategories] = useState<string[]>(DEFAULT_CATEGORIES);
+  const [categories, setCategories] = useState<string[]>([]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isDataLoading, setIsDataLoading] = useState(true);

@@ -1,6 +1,4 @@
 import { Worker, Review, PlatformStats, PlatformLink, CategoryItem } from '@/types';
-import initialWorkersData from './initial-workers.json';
-import initialCategoriesData from './initial-categories.json';
 import {
   apiGetWorkers,
   apiGetWorkerById,
@@ -15,6 +13,7 @@ import {
   apiDeleteCategory,
   apiGetWorkerReviews,
   apiGetAllPlatformReviews,
+  apiGetApprovedReviews,
   apiGetDeviceReview,
   apiAddReview,
   apiModerateReview,
@@ -23,10 +22,8 @@ import {
   apiGetPlatformClicks,
 } from './api-client';
 
-export const INITIAL_WORKERS: Worker[] = initialWorkersData as Worker[];
-export const DEFAULT_CATEGORIES: string[] = (initialCategoriesData as any[]).map((c) =>
-  typeof c === 'string' ? c : c.name
-);
+export const INITIAL_WORKERS: Worker[] = [];
+export const DEFAULT_CATEGORIES: string[] = [];
 
 // In-memory cache for fast synchronous access (starts empty, always populated from database)
 let cachedWorkers: Worker[] = [];
@@ -206,6 +203,10 @@ export async function getWorkerReviews(workerId: string): Promise<Review[]> {
 
 export async function getAllPlatformReviews(): Promise<Review[]> {
   return apiGetAllPlatformReviews();
+}
+
+export async function fetchApprovedReviewsFromDb(): Promise<Review[]> {
+  return apiGetApprovedReviews();
 }
 
 export async function getDeviceReviewForWorker(workerId: string, deviceId: string): Promise<Review | null> {

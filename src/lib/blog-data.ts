@@ -1,8 +1,7 @@
 import { BlogArticle } from '@/types';
-import initialArticlesData from './initial-articles.json';
 import { apiGetArticles, apiGetArticleById, apiIncrementClap } from './api-client';
 
-export const BLOG_ARTICLES: BlogArticle[] = initialArticlesData as BlogArticle[];
+export const BLOG_ARTICLES: BlogArticle[] = [];
 
 // In-memory cache for fast access (starts empty, always populated from database)
 let cachedArticles: BlogArticle[] = [];
@@ -20,9 +19,9 @@ export async function fetchArticlesFromDb(): Promise<BlogArticle[]> {
 }
 
 export function getArticleById(id: string): BlogArticle | null {
-  if (!id) return cachedArticles[0] || null;
+  if (!id) return null;
   const match = cachedArticles.find((a) => a.id === id);
-  return match || cachedArticles[0] || null;
+  return match || null;
 }
 
 export async function fetchArticleByIdFromDb(id: string): Promise<BlogArticle | null> {
@@ -42,17 +41,19 @@ export function getRelatedArticles(currentId: string, count = 3): BlogArticle[] 
   return cachedArticles.filter((a) => a.id !== currentId).slice(0, count);
 }
 
-export function getNextAndPrevArticles(currentId: string): { prev: BlogArticle; next: BlogArticle } {
+export function getNextAndPrevArticles(currentId: string): { prev: BlogArticle | null; next: BlogArticle | null } {
   const currentIndex = cachedArticles.findIndex((a) => a.id === currentId);
-  const validIndex = currentIndex >= 0 ? currentIndex : 0;
-  const prev = cachedArticles[validIndex - 1] || cachedArticles[cachedArticles.length - 1];
-  const next = cachedArticles[validIndex + 1] || cachedArticles[0];
+  if (currentIndex === -1 || cachedArticles.length === 0) {
+    return { prev: null, next: null };
+  }
+  const prev = currentIndex > 0 ? cachedArticles[currentIndex - 1] : null;
+  const next = currentIndex < cachedArticles.length - 1 ? cachedArticles[currentIndex + 1] : null;
   return { prev, next };
 }
 
 export function getClapCount(articleId: string): number {
   const article = cachedArticles.find((a) => a.id === articleId);
-  return article ? article.claps : 140;
+  return article ? article.claps : 0;
 }
 
 export async function incrementClap(articleId: string): Promise<number> {
