@@ -8474,27 +8474,29 @@ textarea:focus-visible {
    Curated Editorial Aesthetic • Specimen Dossier • Strictly No Gradients
    ========================================================================== */
 /* ==========================================================================
-   INOVIS TEMPLATE 100% HERO CLONE (#hero)
+   INOVIS TEMPLATE 100% EXACT HERO CLONE (#hero)
    Exact Layout, Typography, Floating Service Marquee, 3D Shape & Ambient Glow
    ========================================================================== */
 .section.section-bg.inovis-hero-section {
-  background-color: #F4F4F4 !important;
+  background-color: #F4F4F4;
   background-image: url('/assets/images/hero-bg.webp'), url('https://cdn.prod.website-files.com/680c9ba3995fd04d3c7741e0/680da61314e9b0b83c0d9b98_styleguide-hero-bg.webp');
   background-position: 50% 0;
   background-repeat: no-repeat;
   background-size: 100% 48.375rem;
-  padding: clamp(3.5rem, 6vw, 5rem) 5%;
+  padding: clamp(4rem, 6.5vw, 6rem) 0;
   position: relative;
   overflow: hidden;
   box-sizing: border-box;
 }
 
 .inovis-hero-container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin-left: auto;
-  margin-right: auto;
-  box-sizing: border-box;
+  width: 100% !important;
+  max-width: 1440px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-left: clamp(1.25rem, 3.5vw, 3rem) !important;
+  padding-right: clamp(1.25rem, 3.5vw, 3rem) !important;
+  box-sizing: border-box !important;
 }
 
 .hero-grid {
@@ -8514,6 +8516,7 @@ textarea:focus-visible {
   width: 49.8633%;
   max-width: 37.3975rem;
   box-sizing: border-box;
+  animation: inovisHeroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @media screen and (min-width: 1280px) {
@@ -8530,11 +8533,11 @@ textarea:focus-visible {
 
 .h-hero-content .h1 {
   color: #0F0F0F;
-  font-family: 'Poppins', var(--font-display), sans-serif;
-  font-size: clamp(2.4rem, 4.2vw, 3.75rem);
-  font-weight: 600;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.75rem);
+  font-weight: 500;
   line-height: 1.2;
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   margin: 0;
 }
 
@@ -8544,8 +8547,8 @@ textarea:focus-visible {
 
 .h-hero-content .text-large {
   color: #575757;
-  font-family: 'Poppins', var(--font-sans), sans-serif;
-  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1.125rem;
   font-weight: 400;
   line-height: 1.5;
   letter-spacing: .009rem;
@@ -8566,27 +8569,21 @@ textarea:focus-visible {
   gap: .5rem;
   background-color: #0F0F0F;
   color: #FFFFFF;
-  border-radius: 0 !important;
-  min-width: auto;
-  min-height: auto;
-  padding: 9px 18px;
-  font-family: 'Poppins', var(--font-sans), sans-serif !important;
-  font-size: 0.85rem !important;
-  font-weight: 600 !important;
-  line-height: 1.5;
+  border-radius: .5rem;
+  min-width: 10.0625rem;
+  min-height: 3.375rem;
+  padding: .75rem 1.25rem;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.6;
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  border: 1px solid #0F0F0F;
+  border: none;
   cursor: pointer;
-  transition: all var(--transition-fast) ease !important;
+  transition: background-color .3s, color .3s, border-color .3s;
   box-sizing: border-box;
-}
-
-.primary-btn:hover {
-  background-color: #262626;
-  border-color: #262626;
-  transform: translateY(-1px);
 }
 
 .primary-btn.no-min-width {
@@ -8597,6 +8594,9 @@ textarea:focus-visible {
   z-index: 1;
   position: relative;
   color: #FFFFFF;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
 }
 
 .btn-dot {
@@ -8607,11 +8607,13 @@ textarea:focus-visible {
   height: 1rem;
   position: absolute;
   inset: auto auto 0% 0%;
-  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s;
+  transform: translate3d(0, 0, 0) scale3d(0, 0, 1);
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
 }
 
 .primary-btn:hover .btn-dot {
-  transform: scale(25);
+  transform: scale(45);
 }
 
 .active-user-block {
@@ -8634,16 +8636,17 @@ textarea:focus-visible {
 
 .about-active-user .text-large {
   color: #0F0F0F;
-  font-family: 'Poppins', var(--font-sans), sans-serif;
+  font-family: 'Poppins', Arial, sans-serif;
   font-size: 1.125rem;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
 }
 
 .about-active-user .text-base {
   color: #575757;
-  font-family: 'Poppins', var(--font-sans), sans-serif;
-  font-size: 0.92rem;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
   line-height: 1.4;
 }
 
@@ -8651,21 +8654,22 @@ textarea:focus-visible {
 .hero-grid-right {
   width: 49%;
   max-width: 36.75rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
   position: relative;
-  min-height: 480px;
+  min-height: 571px;
   box-sizing: border-box;
+  animation: inovisHeroFadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s forwards;
 }
 
 .hero-service-main {
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
+  z-index: 1;
+  display: flex !important;
+  flex-direction: column !important;
   width: 48%;
   max-width: 17.5rem;
-  height: 440px;
+  height: 571px;
   position: relative;
   overflow: hidden;
   mask-image: linear-gradient(to bottom, transparent, black 12%, black 88%, transparent);
@@ -8673,12 +8677,14 @@ textarea:focus-visible {
 }
 
 .hero-service-btns {
-  display: flex;
-  flex-direction: column;
-  flex: none;
-  gap: 1.25rem;
-  padding: 0 0 1.25rem 0;
-  animation: inovisVerticalScroll 14s linear infinite;
+  display: flex !important;
+  flex-direction: column !important;
+  flex: none !important;
+  justify-content: space-between !important;
+  height: 100%;
+  padding-top: 15%;
+  padding-bottom: 15%;
+  animation: inovisVerticalScroll 18s linear infinite;
   will-change: transform;
 }
 
@@ -8697,48 +8703,47 @@ textarea:focus-visible {
 }
 
 .btn-wrap-left {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  width: 100%;
+  display: flex !important;
+  justify-content: flex-start !important;
+  align-items: center !important;
+  width: 100% !important;
 }
 
 .btn-wrap-right {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  width: 100%;
+  display: flex !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  width: 100% !important;
 }
 
 .hero-service-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   gap: .5rem;
-  border: 1px solid #EBEBEB;
-  background-color: rgba(247, 247, 247, 0.88);
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
+  border: 1px solid #ECECEC;
+  background-color: #F7F7F7;
+  -webkit-backdrop-filter: blur(186.9px);
+  backdrop-filter: blur(186.9px);
   color: #0F0F0F;
   border-radius: 2.375rem;
-  min-width: 10.5rem;
-  padding: .75rem 1.15rem;
-  font-family: 'Poppins', var(--font-sans), sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.4;
+  min-width: 11.1875rem;
+  padding: .75rem 1rem;
+  font-family: 'Poppins', Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
   text-decoration: none;
-  transition: all .3s cubic-bezier(0.16, 1, 0.3, 1);
-  
+  transition: background-color .3s, transform .3s ease;
+  overflow: hidden;
   cursor: pointer;
   box-sizing: border-box;
 }
 
 .hero-service-btn:hover {
-  background-color: #FFFFFF;
-  color: #000000;
+  background-color: #FFFFFF !important;
+  color: #000000 !important;
   transform: translateY(-2px);
-  
   border-color: #DFDFDF;
 }
 
@@ -8746,8 +8751,8 @@ textarea:focus-visible {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
   flex-shrink: 0;
 }
 
@@ -8759,31 +8764,61 @@ textarea:focus-visible {
 
 .hero-img {
   z-index: 1;
-  width: 50%;
+  width: 50% !important;
   max-width: 294px;
   height: auto;
   position: relative;
   object-fit: contain;
+  flex-shrink: 0;
   filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.08));
-  animation: none !important;
-  transform: none !important;
+  /* animation: heroShapeFloat 6s ease-in-out infinite; */
+}
+
+@keyframes heroShapeFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
 }
 
 .hero-color-shape {
   z-index: 0;
   background-color: #854CFF;
-  opacity: .5;
-  filter: blur(120px);
-  -webkit-filter: blur(120px);
+  opacity: .55;
+  filter: blur(140px);
+  -webkit-filter: blur(140px);
   width: 78%;
   max-width: 28.625rem;
   height: 12.9375rem;
   position: absolute;
-  inset: 15% auto auto 10%;
+  inset: 12% auto auto 8%;
   border-radius: 50%;
   pointer-events: none;
-  animation: none !important;
-  transform: none !important;
+  animation: heroGlowPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlowPulse {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0.7;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes inovisHeroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Responsive Queries for InoVis Hero */
@@ -8817,6 +8852,7 @@ textarea:focus-visible {
   .section.section-bg.inovis-hero-section {
     padding-top: 3rem;
     padding-bottom: 3rem;
+    background-size: 100% 30.0625rem;
   }
 
   .h-hero-user-block {
