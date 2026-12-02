@@ -1306,15 +1306,7 @@ export default function AdminPage() {
                     </div>
                   </div>
 
-                  <div className="admin-tile">
-                    <div className="admin-tile-top">
-                      <span className="admin-tile-label">Dispatches</span>
-                    </div>
-                    <div className="admin-tile-val">{stats?.totalClicks || 384}</div>
-                    <div className="admin-tile-foot">
-                      <span className="kpi-pill kpi-pill-purple">Direct · 0% fees</span>
-                    </div>
-                  </div>
+              
                 </div>
 
                 {/* Operations Hub */}

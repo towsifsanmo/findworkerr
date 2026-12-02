@@ -935,20 +935,7 @@ export default function DashboardPage() {
                     </svg>
                     <span>Account Settings</span>
                   </button>
-                  <a
-                    href={publicProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="dash-dropdown-item"
-                    onClick={() => setIsUserMenuOpen(false)}
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                      <polyline points="15 3 21 3 21 9" />
-                      <line x1="10" y1="14" x2="21" y2="3" />
-                    </svg>
-                    <span>View Public Profile ↗</span>
-                  </a>
+                 
                   <div className="dash-dropdown-divider" />
                   <button
                     type="button"
@@ -1384,18 +1371,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
 
-                <div className="dash-stat-card highlight">
-                  <div className="dash-stat-top">
-                    <span className="dash-stat-label">Direct Advantage</span>
-                    <div className="dash-stat-icon-tile emerald">✦</div>
-                  </div>
-                  <div className="dash-stat-val" style={{ color: 'var(--color-emerald, #10B981)' }}>
-                    0% Fee
-                  </div>
-                  <div className="dash-stat-foot">
-                    <span className="dash-stat-muted">100% direct client retainers kept</span>
-                  </div>
-                </div>
+            
               </div>
 
               {/* 2-Column High-Impact Split */}
