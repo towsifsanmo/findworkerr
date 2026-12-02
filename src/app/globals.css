@@ -8667,8 +8667,8 @@ textarea:focus-visible {
   z-index: 1;
   display: flex !important;
   flex-direction: column !important;
-  width: 48%;
-  max-width: 17.5rem;
+  width: 50% !important;
+  max-width: 20.5rem !important;
   height: 571px;
   position: relative;
   overflow: hidden;
@@ -8680,11 +8680,10 @@ textarea:focus-visible {
   display: flex !important;
   flex-direction: column !important;
   flex: none !important;
-  justify-content: space-between !important;
-  height: 100%;
-  padding-top: 15%;
-  padding-bottom: 15%;
-  animation: inovisVerticalScroll 18s linear infinite;
+  justify-content: flex-start !important;
+  gap: 1.5rem !important;
+  padding-bottom: 1.5rem !important;
+  animation: inovisVerticalScroll 24s linear infinite;
   will-change: transform;
 }
 
@@ -8727,13 +8726,15 @@ textarea:focus-visible {
   backdrop-filter: blur(186.9px);
   color: #0F0F0F;
   border-radius: 2.375rem;
-  min-width: 11.1875rem;
-  padding: .75rem 1rem;
+  min-width: 9.5rem;
+  padding: .7rem 1.15rem;
   font-family: 'Poppins', Arial, sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.5;
   text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
   transition: background-color .3s, transform .3s ease;
   overflow: hidden;
   cursor: pointer;
@@ -8745,6 +8746,7 @@ textarea:focus-visible {
   color: #000000 !important;
   transform: translateY(-2px);
   border-color: #DFDFDF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .service-btn-icon {

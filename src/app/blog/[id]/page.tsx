@@ -105,7 +105,7 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
     return (
       <div className="min-h-screen flex flex-col bg-[#F4F4F4]">
         <Header />
-        <main className="flex-1 py-12 px-4 max-w-4xl mx-auto w-full">
+        <main className="flex-1 py-12 px-4 max-w-7xl mx-auto w-full">
           <div className="w-24 h-6 rounded bg-zinc-200 animate-pulse mb-4"></div>
           <div className="w-3/4 h-10 rounded bg-zinc-200 animate-pulse mb-3"></div>
           <div className="w-1/2 h-8 rounded bg-zinc-200 animate-pulse mb-6"></div>

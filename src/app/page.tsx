@@ -243,6 +243,23 @@ export default function HomePage() {
     window.location.hash = '#freelancers';
   };
 
+  // Dynamic categories for hero infinite vertical marquee
+  const heroCategoryList = useMemo(() => {
+    if (categories && categories.length > 0) {
+      return categories;
+    }
+    return [
+      { id: '1', name: 'UIUX Design' },
+      { id: '2', name: 'Web Design' },
+      { id: '3', name: 'Development' },
+      { id: '4', name: 'Branding' },
+    ];
+  }, [categories]);
+
+  const marqueeSpeed = useMemo(() => {
+    return `${Math.max(20, heroCategoryList.length * 3.5)}s`;
+  }, [heroCategoryList.length]);
+
   const openWorker = (w: Worker) => {
     router.push(`/freelancer/${w.id}`);
   };
@@ -394,14 +411,9 @@ export default function HomePage() {
                 
                 <div className="hero-grid-right">
                   <div className="hero-service-main">
-                   
-                    <div className="hero-service-btns">
-                      {[
-                        { name: 'UIUX Design', targetTrade: 'UI/UX Design' },
-                        { name: 'Web Design', targetTrade: 'Web Development' },
-                        { name: 'Development', targetTrade: 'Software Development' },
-                        { name: 'Branding', targetTrade: 'Brand Strategy' },
-                      ].map((item, idx) => (
+                    {/* Track 1 */}
+                    <div className="hero-service-btns" style={{ animationDuration: marqueeSpeed }}>
+                      {heroCategoryList.map((item, idx) => (
                         <div
                           className={idx % 2 === 0 ? 'btn-wrap-left' : 'btn-wrap-right'}
                           style={{
@@ -410,15 +422,15 @@ export default function HomePage() {
                             alignItems: 'center',
                             width: '100%',
                           }}
-                          key={`hero-srv-1-${item.name}-${idx}`}
+                          key={`hero-srv-1-${item.id || item.name}-${idx}`}
                         >
                           <a
                             href="#roles"
                             className="hero-service-btn"
-                            data-trade={item.targetTrade}
+                            data-trade={item.name}
                             onClick={(e) => {
                               e.preventDefault();
-                              handleCategoryClick(item.targetTrade);
+                              handleCategoryClick(item.name);
                             }}
                           >
                             <div>{item.name}</div>
@@ -436,13 +448,8 @@ export default function HomePage() {
                     </div>
 
                     {/* Track 2 (Seamless loop duplicate) */}
-                    <div className="hero-service-btns" aria-hidden="true">
-                      {[
-                        { name: 'UIUX Design', targetTrade: 'UI/UX Design' },
-                        { name: 'Web Design', targetTrade: 'Web Development' },
-                        { name: 'Development', targetTrade: 'Software Development' },
-                        { name: 'Branding', targetTrade: 'Brand Strategy' },
-                      ].map((item, idx) => (
+                    <div className="hero-service-btns" aria-hidden="true" style={{ animationDuration: marqueeSpeed }}>
+                      {heroCategoryList.map((item, idx) => (
                         <div
                           className={idx % 2 === 0 ? 'btn-wrap-left' : 'btn-wrap-right'}
                           style={{
@@ -451,16 +458,16 @@ export default function HomePage() {
                             alignItems: 'center',
                             width: '100%',
                           }}
-                          key={`hero-srv-2-${item.name}-${idx}`}
+                          key={`hero-srv-2-${item.id || item.name}-${idx}`}
                         >
                           <a
                             href="#roles"
                             className="hero-service-btn"
-                            data-trade={item.targetTrade}
+                            data-trade={item.name}
                             tabIndex={-1}
                             onClick={(e) => {
                               e.preventDefault();
-                              handleCategoryClick(item.targetTrade);
+                              handleCategoryClick(item.name);
                             }}
                           >
                             <div>{item.name}</div>
@@ -1284,7 +1291,7 @@ export default function HomePage() {
           {/* 8. Contributor Voices / Testimonials (#testimonials) */}
           <section
             className="section-padding reveal-on-scroll site-footer"
-            id="testimonials"
+           
           >
             <div className="container">
               <div className="section-header">
