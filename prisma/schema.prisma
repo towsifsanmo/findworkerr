@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
@@ -48,7 +49,7 @@ model Account {
   id                    String    @id @default(cuid())
   userId                String
   accountId             String
-  providerId            String
+  providerId             String
   accessToken           String?
   refreshToken          String?
   idToken               String?
@@ -218,6 +219,7 @@ model Article {
   toc         Json
   proseHtml   String
   tags        String[]
+  status      String         @default("published")
   authorId    String?
   userId      String?
   createdAt   DateTime       @default(now())
@@ -258,4 +260,61 @@ model PlatformClick {
   @@index([workerId])
   @@index([platformName])
   @@map("platform_click")
+}
+
+model Visitor {
+  id               String     @id @default(cuid())
+  visitorId        String     @unique
+  userId           String?
+  userName         String?
+  userEmail        String?
+  userRole         String?
+  ipAddress        String?
+  userAgent        String?    @db.Text
+  browser          String?
+  browserVersion   String?
+  os               String?
+  osVersion        String?
+  deviceType       String?
+  deviceModel      String?
+  screenResolution String?
+  viewport         String?
+  language         String?
+  timezone         String?
+  platform         String?
+  referrer         String?    @db.Text
+  initialLanding   String?
+  totalVisits      Int        @default(1)
+  totalDuration    Int        @default(0)
+  firstSeenAt      DateTime   @default(now())
+  lastActiveAt     DateTime   @default(now())
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  pageViews        PageView[]
+
+  @@index([visitorId])
+  @@index([userId])
+  @@index([userEmail])
+  @@index([lastActiveAt])
+  @@index([deviceType])
+  @@map("visitor")
+}
+
+model PageView {
+  id        String   @id @default(cuid())
+  visitorId String
+  visitor   Visitor  @relation(fields: [visitorId], references: [visitorId], onDelete: Cascade)
+  path      String
+  title     String?
+  referrer  String?  @db.Text
+  duration  Int      @default(0)
+  startedAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([visitorId])
+  @@index([path])
+  @@index([startedAt])
+  @@map("page_view")
 }
