@@ -412,13 +412,13 @@ export type WorkerProfileWhereInput = {
   featured?: Prisma.BoolFilter<"WorkerProfile"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WorkerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkerProfile"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  platforms?: Prisma.PlatformLinkListRelationFilter
+  articles?: Prisma.ArticleListRelationFilter
   experience?: Prisma.ExperienceItemListRelationFilter
+  inquiries?: Prisma.InquiryListRelationFilter
+  platforms?: Prisma.PlatformLinkListRelationFilter
   portfolio?: Prisma.PortfolioItemListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
-  articles?: Prisma.ArticleListRelationFilter
-  inquiries?: Prisma.InquiryListRelationFilter
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
 
 export type WorkerProfileOrderByWithRelationInput = {
@@ -451,13 +451,13 @@ export type WorkerProfileOrderByWithRelationInput = {
   featured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-  user?: Prisma.UserOrderByWithRelationInput
-  platforms?: Prisma.PlatformLinkOrderByRelationAggregateInput
+  articles?: Prisma.ArticleOrderByRelationAggregateInput
   experience?: Prisma.ExperienceItemOrderByRelationAggregateInput
+  inquiries?: Prisma.InquiryOrderByRelationAggregateInput
+  platforms?: Prisma.PlatformLinkOrderByRelationAggregateInput
   portfolio?: Prisma.PortfolioItemOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
-  articles?: Prisma.ArticleOrderByRelationAggregateInput
-  inquiries?: Prisma.InquiryOrderByRelationAggregateInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -493,13 +493,13 @@ export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
   featured?: Prisma.BoolFilter<"WorkerProfile"> | boolean
   createdAt?: Prisma.DateTimeFilter<"WorkerProfile"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"WorkerProfile"> | Date | string
-  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  platforms?: Prisma.PlatformLinkListRelationFilter
+  articles?: Prisma.ArticleListRelationFilter
   experience?: Prisma.ExperienceItemListRelationFilter
+  inquiries?: Prisma.InquiryListRelationFilter
+  platforms?: Prisma.PlatformLinkListRelationFilter
   portfolio?: Prisma.PortfolioItemListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
-  articles?: Prisma.ArticleListRelationFilter
-  inquiries?: Prisma.InquiryListRelationFilter
+  user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id">
 
 export type WorkerProfileOrderByWithAggregationInput = {
@@ -604,13 +604,13 @@ export type WorkerProfileCreateInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateInput = {
@@ -643,13 +643,13 @@ export type WorkerProfileUncheckedCreateInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUpdateInput = {
@@ -682,13 +682,13 @@ export type WorkerProfileUpdateInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateInput = {
@@ -721,13 +721,13 @@ export type WorkerProfileUncheckedUpdateInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateManyInput = {
@@ -1116,12 +1116,12 @@ export type WorkerProfileCreateWithoutUserInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutUserInput = {
@@ -1154,12 +1154,12 @@ export type WorkerProfileUncheckedCreateWithoutUserInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutUserInput = {
@@ -1208,12 +1208,12 @@ export type WorkerProfileUpdateWithoutUserInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutUserInput = {
@@ -1246,12 +1246,12 @@ export type WorkerProfileUncheckedUpdateWithoutUserInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
 }
 
 export type WorkerProfileCreateWithoutPlatformsInput = {
@@ -1284,12 +1284,12 @@ export type WorkerProfileCreateWithoutPlatformsInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutPlatformsInput = {
@@ -1322,12 +1322,12 @@ export type WorkerProfileUncheckedCreateWithoutPlatformsInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutPlatformsInput = {
@@ -1376,12 +1376,12 @@ export type WorkerProfileUpdateWithoutPlatformsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutPlatformsInput = {
@@ -1414,12 +1414,12 @@ export type WorkerProfileUncheckedUpdateWithoutPlatformsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateWithoutPortfolioInput = {
@@ -1452,12 +1452,12 @@ export type WorkerProfileCreateWithoutPortfolioInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
-  experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
-  reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
   articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
   inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutPortfolioInput = {
@@ -1490,12 +1490,12 @@ export type WorkerProfileUncheckedCreateWithoutPortfolioInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
-  experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
-  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
   inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutPortfolioInput = {
@@ -1544,12 +1544,12 @@ export type WorkerProfileUpdateWithoutPortfolioInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
-  experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
-  reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
   inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutPortfolioInput = {
@@ -1582,12 +1582,12 @@ export type WorkerProfileUncheckedUpdateWithoutPortfolioInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
-  experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
-  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
   inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateWithoutExperienceInput = {
@@ -1620,12 +1620,12 @@ export type WorkerProfileCreateWithoutExperienceInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
   platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutExperienceInput = {
@@ -1658,12 +1658,12 @@ export type WorkerProfileUncheckedCreateWithoutExperienceInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
   platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutExperienceInput = {
@@ -1712,12 +1712,12 @@ export type WorkerProfileUpdateWithoutExperienceInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
   platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutExperienceInput = {
@@ -1750,12 +1750,12 @@ export type WorkerProfileUncheckedUpdateWithoutExperienceInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
   platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateWithoutReviewsInput = {
@@ -1788,12 +1788,12 @@ export type WorkerProfileCreateWithoutReviewsInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
-  experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
-  portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
   inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
+  portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutReviewsInput = {
@@ -1826,12 +1826,12 @@ export type WorkerProfileUncheckedCreateWithoutReviewsInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
-  experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
-  portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
   inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
+  portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutReviewsInput = {
@@ -1880,12 +1880,12 @@ export type WorkerProfileUpdateWithoutReviewsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
-  experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
-  portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
   inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
+  portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutReviewsInput = {
@@ -1918,12 +1918,12 @@ export type WorkerProfileUncheckedUpdateWithoutReviewsInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
-  experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
-  portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
   inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
+  portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateWithoutArticlesInput = {
@@ -1956,12 +1956,12 @@ export type WorkerProfileCreateWithoutArticlesInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
   experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
-  inquiries?: Prisma.InquiryCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutArticlesInput = {
@@ -1994,12 +1994,12 @@ export type WorkerProfileUncheckedCreateWithoutArticlesInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
   experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
+  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
-  inquiries?: Prisma.InquiryUncheckedCreateNestedManyWithoutWorkerInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutArticlesInput = {
@@ -2048,12 +2048,12 @@ export type WorkerProfileUpdateWithoutArticlesInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
   experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
-  inquiries?: Prisma.InquiryUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutArticlesInput = {
@@ -2086,12 +2086,12 @@ export type WorkerProfileUncheckedUpdateWithoutArticlesInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
   experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
+  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
-  inquiries?: Prisma.InquiryUncheckedUpdateManyWithoutWorkerNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileCreateWithoutInquiriesInput = {
@@ -2124,12 +2124,12 @@ export type WorkerProfileCreateWithoutInquiriesInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
+  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleCreateNestedManyWithoutAuthorInput
+  user?: Prisma.UserCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileUncheckedCreateWithoutInquiriesInput = {
@@ -2162,12 +2162,12 @@ export type WorkerProfileUncheckedCreateWithoutInquiriesInput = {
   featured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
-  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
-  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
+  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
   experience?: Prisma.ExperienceItemUncheckedCreateNestedManyWithoutWorkerInput
+  platforms?: Prisma.PlatformLinkUncheckedCreateNestedManyWithoutWorkerInput
   portfolio?: Prisma.PortfolioItemUncheckedCreateNestedManyWithoutWorkerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutWorkerInput
-  articles?: Prisma.ArticleUncheckedCreateNestedManyWithoutAuthorInput
+  user?: Prisma.UserUncheckedCreateNestedOneWithoutWorkerProfileInput
 }
 
 export type WorkerProfileCreateOrConnectWithoutInquiriesInput = {
@@ -2216,12 +2216,12 @@ export type WorkerProfileUpdateWithoutInquiriesInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
+  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUpdateManyWithoutAuthorNestedInput
+  user?: Prisma.UserUpdateOneWithoutWorkerProfileNestedInput
 }
 
 export type WorkerProfileUncheckedUpdateWithoutInquiriesInput = {
@@ -2254,12 +2254,12 @@ export type WorkerProfileUncheckedUpdateWithoutInquiriesInput = {
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
-  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
+  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
   experience?: Prisma.ExperienceItemUncheckedUpdateManyWithoutWorkerNestedInput
+  platforms?: Prisma.PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput
   portfolio?: Prisma.PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutWorkerNestedInput
-  articles?: Prisma.ArticleUncheckedUpdateManyWithoutAuthorNestedInput
+  user?: Prisma.UserUncheckedUpdateOneWithoutWorkerProfileNestedInput
 }
 
 
@@ -2268,21 +2268,21 @@ export type WorkerProfileUncheckedUpdateWithoutInquiriesInput = {
  */
 
 export type WorkerProfileCountOutputType = {
-  platforms: number
+  articles: number
   experience: number
+  inquiries: number
+  platforms: number
   portfolio: number
   reviews: number
-  articles: number
-  inquiries: number
 }
 
 export type WorkerProfileCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  platforms?: boolean | WorkerProfileCountOutputTypeCountPlatformsArgs
+  articles?: boolean | WorkerProfileCountOutputTypeCountArticlesArgs
   experience?: boolean | WorkerProfileCountOutputTypeCountExperienceArgs
+  inquiries?: boolean | WorkerProfileCountOutputTypeCountInquiriesArgs
+  platforms?: boolean | WorkerProfileCountOutputTypeCountPlatformsArgs
   portfolio?: boolean | WorkerProfileCountOutputTypeCountPortfolioArgs
   reviews?: boolean | WorkerProfileCountOutputTypeCountReviewsArgs
-  articles?: boolean | WorkerProfileCountOutputTypeCountArticlesArgs
-  inquiries?: boolean | WorkerProfileCountOutputTypeCountInquiriesArgs
 }
 
 /**
@@ -2298,8 +2298,8 @@ export type WorkerProfileCountOutputTypeDefaultArgs<ExtArgs extends runtime.Type
 /**
  * WorkerProfileCountOutputType without action
  */
-export type WorkerProfileCountOutputTypeCountPlatformsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.PlatformLinkWhereInput
+export type WorkerProfileCountOutputTypeCountArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ArticleWhereInput
 }
 
 /**
@@ -2307,6 +2307,20 @@ export type WorkerProfileCountOutputTypeCountPlatformsArgs<ExtArgs extends runti
  */
 export type WorkerProfileCountOutputTypeCountExperienceArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ExperienceItemWhereInput
+}
+
+/**
+ * WorkerProfileCountOutputType without action
+ */
+export type WorkerProfileCountOutputTypeCountInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InquiryWhereInput
+}
+
+/**
+ * WorkerProfileCountOutputType without action
+ */
+export type WorkerProfileCountOutputTypeCountPlatformsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PlatformLinkWhereInput
 }
 
 /**
@@ -2321,20 +2335,6 @@ export type WorkerProfileCountOutputTypeCountPortfolioArgs<ExtArgs extends runti
  */
 export type WorkerProfileCountOutputTypeCountReviewsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReviewWhereInput
-}
-
-/**
- * WorkerProfileCountOutputType without action
- */
-export type WorkerProfileCountOutputTypeCountArticlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ArticleWhereInput
-}
-
-/**
- * WorkerProfileCountOutputType without action
- */
-export type WorkerProfileCountOutputTypeCountInquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.InquiryWhereInput
 }
 
 
@@ -2368,13 +2368,13 @@ export type WorkerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   featured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
-  user?: boolean | Prisma.WorkerProfile$userArgs<ExtArgs>
-  platforms?: boolean | Prisma.WorkerProfile$platformsArgs<ExtArgs>
+  articles?: boolean | Prisma.WorkerProfile$articlesArgs<ExtArgs>
   experience?: boolean | Prisma.WorkerProfile$experienceArgs<ExtArgs>
+  inquiries?: boolean | Prisma.WorkerProfile$inquiriesArgs<ExtArgs>
+  platforms?: boolean | Prisma.WorkerProfile$platformsArgs<ExtArgs>
   portfolio?: boolean | Prisma.WorkerProfile$portfolioArgs<ExtArgs>
   reviews?: boolean | Prisma.WorkerProfile$reviewsArgs<ExtArgs>
-  articles?: boolean | Prisma.WorkerProfile$articlesArgs<ExtArgs>
-  inquiries?: boolean | Prisma.WorkerProfile$inquiriesArgs<ExtArgs>
+  user?: boolean | Prisma.WorkerProfile$userArgs<ExtArgs>
   _count?: boolean | Prisma.WorkerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workerProfile"]>
 
@@ -2476,13 +2476,13 @@ export type WorkerProfileSelectScalar = {
 
 export type WorkerProfileOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "trade" | "craftTitle" | "image" | "badge" | "badgeLabel" | "rating" | "reviewsCount" | "hourlyRate" | "location" | "experienceYears" | "availability" | "instantBooking" | "workPreference" | "responseTime" | "language" | "email" | "phone" | "website" | "bio" | "about" | "skills" | "certifications" | "guarantee" | "status" | "featured" | "createdAt" | "updatedAt", ExtArgs["result"]["workerProfile"]>
 export type WorkerProfileInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.WorkerProfile$userArgs<ExtArgs>
-  platforms?: boolean | Prisma.WorkerProfile$platformsArgs<ExtArgs>
+  articles?: boolean | Prisma.WorkerProfile$articlesArgs<ExtArgs>
   experience?: boolean | Prisma.WorkerProfile$experienceArgs<ExtArgs>
+  inquiries?: boolean | Prisma.WorkerProfile$inquiriesArgs<ExtArgs>
+  platforms?: boolean | Prisma.WorkerProfile$platformsArgs<ExtArgs>
   portfolio?: boolean | Prisma.WorkerProfile$portfolioArgs<ExtArgs>
   reviews?: boolean | Prisma.WorkerProfile$reviewsArgs<ExtArgs>
-  articles?: boolean | Prisma.WorkerProfile$articlesArgs<ExtArgs>
-  inquiries?: boolean | Prisma.WorkerProfile$inquiriesArgs<ExtArgs>
+  user?: boolean | Prisma.WorkerProfile$userArgs<ExtArgs>
   _count?: boolean | Prisma.WorkerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type WorkerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -2491,13 +2491,13 @@ export type WorkerProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Type
 export type $WorkerProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WorkerProfile"
   objects: {
-    user: Prisma.$UserPayload<ExtArgs> | null
-    platforms: Prisma.$PlatformLinkPayload<ExtArgs>[]
+    articles: Prisma.$ArticlePayload<ExtArgs>[]
     experience: Prisma.$ExperienceItemPayload<ExtArgs>[]
+    inquiries: Prisma.$InquiryPayload<ExtArgs>[]
+    platforms: Prisma.$PlatformLinkPayload<ExtArgs>[]
     portfolio: Prisma.$PortfolioItemPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
-    articles: Prisma.$ArticlePayload<ExtArgs>[]
-    inquiries: Prisma.$InquiryPayload<ExtArgs>[]
+    user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -2923,13 +2923,13 @@ readonly fields: WorkerProfileFieldRefs;
  */
 export interface Prisma__WorkerProfileClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  user<T extends Prisma.WorkerProfile$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  platforms<T extends Prisma.WorkerProfile$platformsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$platformsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  articles<T extends Prisma.WorkerProfile$articlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   experience<T extends Prisma.WorkerProfile$experienceArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$experienceArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExperienceItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inquiries<T extends Prisma.WorkerProfile$inquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$inquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  platforms<T extends Prisma.WorkerProfile$platformsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$platformsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   portfolio<T extends Prisma.WorkerProfile$portfolioArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$portfolioArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.WorkerProfile$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  articles<T extends Prisma.WorkerProfile$articlesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  inquiries<T extends Prisma.WorkerProfile$inquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$inquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  user<T extends Prisma.WorkerProfile$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfile$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -3381,46 +3381,27 @@ export type WorkerProfileDeleteManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * WorkerProfile.user
+ * WorkerProfile.articles
  */
-export type WorkerProfile$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type WorkerProfile$articlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the User
+   * Select specific fields to fetch from the Article
    */
-  select?: Prisma.UserSelect<ExtArgs> | null
+  select?: Prisma.ArticleSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the User
+   * Omit specific fields from the Article
    */
-  omit?: Prisma.UserOmit<ExtArgs> | null
+  omit?: Prisma.ArticleOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
-}
-
-/**
- * WorkerProfile.platforms
- */
-export type WorkerProfile$platformsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformLink
-   */
-  select?: Prisma.PlatformLinkSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformLink
-   */
-  omit?: Prisma.PlatformLinkOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformLinkInclude<ExtArgs> | null
-  where?: Prisma.PlatformLinkWhereInput
-  orderBy?: Prisma.PlatformLinkOrderByWithRelationInput | Prisma.PlatformLinkOrderByWithRelationInput[]
-  cursor?: Prisma.PlatformLinkWhereUniqueInput
+  include?: Prisma.ArticleInclude<ExtArgs> | null
+  where?: Prisma.ArticleWhereInput
+  orderBy?: Prisma.ArticleOrderByWithRelationInput | Prisma.ArticleOrderByWithRelationInput[]
+  cursor?: Prisma.ArticleWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.PlatformLinkScalarFieldEnum | Prisma.PlatformLinkScalarFieldEnum[]
+  distinct?: Prisma.ArticleScalarFieldEnum | Prisma.ArticleScalarFieldEnum[]
 }
 
 /**
@@ -3445,6 +3426,54 @@ export type WorkerProfile$experienceArgs<ExtArgs extends runtime.Types.Extension
   take?: number
   skip?: number
   distinct?: Prisma.ExperienceItemScalarFieldEnum | Prisma.ExperienceItemScalarFieldEnum[]
+}
+
+/**
+ * WorkerProfile.inquiries
+ */
+export type WorkerProfile$inquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inquiry
+   */
+  select?: Prisma.InquirySelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inquiry
+   */
+  omit?: Prisma.InquiryOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InquiryInclude<ExtArgs> | null
+  where?: Prisma.InquiryWhereInput
+  orderBy?: Prisma.InquiryOrderByWithRelationInput | Prisma.InquiryOrderByWithRelationInput[]
+  cursor?: Prisma.InquiryWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InquiryScalarFieldEnum | Prisma.InquiryScalarFieldEnum[]
+}
+
+/**
+ * WorkerProfile.platforms
+ */
+export type WorkerProfile$platformsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformLink
+   */
+  select?: Prisma.PlatformLinkSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformLink
+   */
+  omit?: Prisma.PlatformLinkOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformLinkInclude<ExtArgs> | null
+  where?: Prisma.PlatformLinkWhereInput
+  orderBy?: Prisma.PlatformLinkOrderByWithRelationInput | Prisma.PlatformLinkOrderByWithRelationInput[]
+  cursor?: Prisma.PlatformLinkWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PlatformLinkScalarFieldEnum | Prisma.PlatformLinkScalarFieldEnum[]
 }
 
 /**
@@ -3496,51 +3525,22 @@ export type WorkerProfile$reviewsArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * WorkerProfile.articles
+ * WorkerProfile.user
  */
-export type WorkerProfile$articlesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+export type WorkerProfile$userArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the Article
+   * Select specific fields to fetch from the User
    */
-  select?: Prisma.ArticleSelect<ExtArgs> | null
+  select?: Prisma.UserSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the Article
+   * Omit specific fields from the User
    */
-  omit?: Prisma.ArticleOmit<ExtArgs> | null
+  omit?: Prisma.UserOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ArticleInclude<ExtArgs> | null
-  where?: Prisma.ArticleWhereInput
-  orderBy?: Prisma.ArticleOrderByWithRelationInput | Prisma.ArticleOrderByWithRelationInput[]
-  cursor?: Prisma.ArticleWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ArticleScalarFieldEnum | Prisma.ArticleScalarFieldEnum[]
-}
-
-/**
- * WorkerProfile.inquiries
- */
-export type WorkerProfile$inquiriesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Inquiry
-   */
-  select?: Prisma.InquirySelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Inquiry
-   */
-  omit?: Prisma.InquiryOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InquiryInclude<ExtArgs> | null
-  where?: Prisma.InquiryWhereInput
-  orderBy?: Prisma.InquiryOrderByWithRelationInput | Prisma.InquiryOrderByWithRelationInput[]
-  cursor?: Prisma.InquiryWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.InquiryScalarFieldEnum | Prisma.InquiryScalarFieldEnum[]
+  include?: Prisma.UserInclude<ExtArgs> | null
+  where?: Prisma.UserWhereInput
 }
 
 /**

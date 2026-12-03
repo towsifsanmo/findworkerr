@@ -1,48 +1,44 @@
-datasource db {
-  provider = "postgresql"
-}
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
-// ---------------------------------------------------------------------------
-// 1. BETTER AUTH MODELS
-// ---------------------------------------------------------------------------
+
+datasource db {
+  provider = "postgresql"
+}
 
 model User {
-  id               String          @id @default(cuid())
+  id               String         @id @default(cuid())
   name             String
-  email            String          @unique
-  emailVerified    Boolean         @default(false)
+  email            String         @unique
+  emailVerified    Boolean        @default(false)
   image            String?
-  role             String          @default("freelancer") // "admin" | "freelancer" | "user"
-  banned           Boolean?        @default(false)
+  role             String         @default("freelancer")
+  banned           Boolean?       @default(false)
   banReason        String?
   banExpires       DateTime?
-  createdAt        DateTime        @default(now())
-  updatedAt        DateTime        @updatedAt
-
-  sessions         Session[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  workerProfileId  String?        @unique
   accounts         Account[]
-  workerProfileId  String?         @unique
-  workerProfile    WorkerProfile?  @relation(fields: [workerProfileId], references: [id], onDelete: SetNull)
   authoredArticles Article[]
+  sessions         Session[]
+  workerProfile    WorkerProfile? @relation(fields: [workerProfileId], references: [id])
 
   @@map("user")
 }
 
 model Session {
-  id             String    @id @default(cuid())
+  id             String   @id @default(cuid())
   userId         String
-  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  token          String    @unique
+  token          String   @unique
   expiresAt      DateTime
   ipAddress      String?
   userAgent      String?
   impersonatedBy String?
-  createdAt      DateTime  @default(now())
-  updatedAt      DateTime  @updatedAt
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("session")
@@ -51,7 +47,6 @@ model Session {
 model Account {
   id                    String    @id @default(cuid())
   userId                String
-  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   accountId             String
   providerId            String
   accessToken           String?
@@ -63,6 +58,7 @@ model Account {
   password              String?
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
+  user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@index([userId])
   @@map("account")
@@ -79,10 +75,6 @@ model Verification {
   @@index([identifier])
   @@map("verification")
 }
-
-// ---------------------------------------------------------------------------
-// 2. CORE DOMAIN MODELS
-// ---------------------------------------------------------------------------
 
 model WorkerProfile {
   id              String           @id
@@ -105,23 +97,22 @@ model WorkerProfile {
   email           String?
   phone           String?
   website         String?
-  bio             String           @db.Text
-  about           String?          @db.Text
+  bio             String
+  about           String?
   skills          String[]
   certifications  String[]
   guarantee       String?          @default("Direct contact, 0% platform intermediary commission.")
-  status          String           @default("published") // "published" | "draft"
+  status          String           @default("published")
   featured        Boolean          @default(false)
   createdAt       DateTime         @default(now())
   updatedAt       DateTime         @updatedAt
-
-  user            User?
-  platforms       PlatformLink[]
+  articles        Article[]
   experience      ExperienceItem[]
+  inquiries       Inquiry[]
+  platforms       PlatformLink[]
   portfolio       PortfolioItem[]
   reviews         Review[]
-  articles        Article[]
-  inquiries       Inquiry[]
+  user            User?
 
   @@index([status])
   @@index([trade])
@@ -133,7 +124,6 @@ model WorkerProfile {
 model PlatformLink {
   id         String        @id @default(cuid())
   workerId   String
-  worker     WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
   name       String
   url        String
   icon       String
@@ -143,6 +133,7 @@ model PlatformLink {
   clicks     Int           @default(0)
   createdAt  DateTime      @default(now())
   updatedAt  DateTime      @updatedAt
+  worker     WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
 
   @@index([workerId])
   @@map("platform_link")
@@ -151,15 +142,15 @@ model PlatformLink {
 model PortfolioItem {
   id          String        @id @default(cuid())
   workerId    String
-  worker      WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
   title       String
   category    String
   year        String?
   image       String
-  description String?       @db.Text
+  description String?
   tags        String[]
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+  worker      WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
 
   @@index([workerId])
   @@map("portfolio_item")
@@ -168,13 +159,13 @@ model PortfolioItem {
 model ExperienceItem {
   id          String        @id @default(cuid())
   workerId    String
-  worker      WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
   role        String
   company     String
   period      String
-  description String?       @db.Text
+  description String?
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+  worker      WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
 
   @@index([workerId])
   @@map("experience_item")
@@ -183,16 +174,16 @@ model ExperienceItem {
 model Review {
   id        String        @id @default(cuid())
   workerId  String
-  worker    WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
   author    String
   rating    Int           @default(5)
   title     String
-  comment   String        @db.Text
+  comment   String
   deviceId  String?
   flagged   Boolean       @default(false)
   approved  Boolean       @default(true)
   createdAt DateTime      @default(now())
   updatedAt DateTime      @updatedAt
+  worker    WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
 
   @@index([workerId])
   @@index([deviceId])
@@ -204,7 +195,7 @@ model Category {
   id          String   @id @default(cuid())
   name        String   @unique
   slug        String   @unique
-  description String?  @db.Text
+  description String?
   icon        String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
@@ -216,24 +207,23 @@ model Article {
   id          String         @id
   slug        String         @unique
   title       String
-  standfirst  String         @db.Text
+  standfirst  String
   category    String
   date        String
   readTime    String
   readMinutes Int            @default(5)
   claps       Int            @default(140)
   heroImage   String
-  caption     String         @db.Text
+  caption     String
   toc         Json
-  proseHtml   String         @db.Text
+  proseHtml   String
   tags        String[]
-  status      String         @default("published")
   authorId    String?
-  author      WorkerProfile? @relation(fields: [authorId], references: [id], onDelete: SetNull)
   userId      String?
-  userAuthor  User?          @relation(fields: [userId], references: [id], onDelete: SetNull)
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
+  author      WorkerProfile? @relation(fields: [authorId], references: [id])
+  userAuthor  User?          @relation(fields: [userId], references: [id])
 
   @@index([category])
   @@index([slug])
@@ -243,15 +233,15 @@ model Article {
 model Inquiry {
   id            String        @id @default(cuid())
   workerId      String
-  worker        WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
   clientName    String
   clientContact String
   targetDate    String?
   hours         String?       @default("4")
-  description   String        @db.Text
-  status        String        @default("pending") // pending | replied | archived
+  description   String
+  status        String        @default("pending")
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
+  worker        WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
 
   @@index([workerId])
   @@map("inquiry")
@@ -269,61 +259,3 @@ model PlatformClick {
   @@index([platformName])
   @@map("platform_click")
 }
-
-model Visitor {
-  id               String     @id @default(cuid())
-  visitorId        String     @unique
-  userId           String?    // Authentic logged-in User ID if authenticated
-  userName         String?    // Authentic user full name
-  userEmail        String?    // Authentic user email
-  userRole         String?    // "admin" | "freelancer" | "user"
-  ipAddress        String?
-  userAgent        String?    @db.Text
-  browser          String?
-  browserVersion   String?
-  os               String?
-  osVersion        String?
-  deviceType       String?    // "Desktop" | "Mobile" | "Tablet"
-  deviceModel      String?
-  screenResolution String?
-  viewport         String?
-  language         String?
-  timezone         String?
-  platform         String?
-  referrer         String?    @db.Text
-  initialLanding   String?
-  totalVisits      Int        @default(1)
-  totalDuration    Int        @default(0) // total seconds spent on website
-  firstSeenAt      DateTime   @default(now())
-  lastActiveAt     DateTime   @default(now())
-  createdAt        DateTime   @default(now())
-  updatedAt        DateTime   @updatedAt
-
-  pageViews        PageView[]
-
-  @@index([visitorId])
-  @@index([userId])
-  @@index([userEmail])
-  @@index([lastActiveAt])
-  @@index([deviceType])
-  @@map("visitor")
-}
-
-model PageView {
-  id          String   @id @default(cuid())
-  visitorId   String
-  visitor     Visitor  @relation(fields: [visitorId], references: [visitorId], onDelete: Cascade)
-  path        String
-  title       String?
-  referrer    String?  @db.Text
-  duration    Int      @default(0) // seconds spent on this page
-  startedAt   DateTime @default(now())
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
-
-  @@index([visitorId])
-  @@index([path])
-  @@index([startedAt])
-  @@map("page_view")
-}
-
