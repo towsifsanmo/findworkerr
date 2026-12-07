@@ -34,7 +34,7 @@ export async function updateCategory(
   try {
     const existing = await prisma.category.findFirst({
       where: {
-        OR: [{ id: idOrName }, { name: { equals: idOrName, mode: 'insensitive' } }],
+        OR: [{ id: idOrName }, { name: { equals: idOrName } }],
       },
     });
 
@@ -57,7 +57,7 @@ export async function updateCategory(
 
       // Update worker profiles assigned to old category trade name
       await prisma.workerProfile.updateMany({
-        where: { trade: { equals: oldName, mode: 'insensitive' } },
+        where: { trade: { equals: oldName } },
         data: { trade: newName },
       });
     }
@@ -79,7 +79,7 @@ export async function deleteCategory(nameOrId: string) {
   try {
     const deleted = await prisma.category.deleteMany({
       where: {
-        OR: [{ id: nameOrId }, { name: { equals: nameOrId, mode: 'insensitive' } }],
+        OR: [{ id: nameOrId }, { name: { equals: nameOrId } }],
       },
     });
     logger.info({ target: nameOrId }, 'Category deleted');

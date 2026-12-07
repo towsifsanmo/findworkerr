@@ -1,11 +1,38 @@
-
 generator client {
   provider = "prisma-client"
   output   = "../src/generated/prisma"
 }
 
 datasource db {
-  provider = "postgresql"
+  provider = "mysql"
+}
+
+model Admin {
+  id        String         @id @default(cuid())
+  name      String
+  email     String         @unique
+  password  String         @db.Text
+  image     String?        @db.Text
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  sessions  AdminSession[]
+
+  @@map("admin")
+}
+
+model AdminSession {
+  id        String   @id @default(cuid())
+  adminId   String
+  token     String   @unique
+  expiresAt DateTime
+  ipAddress String?
+  userAgent String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  admin     Admin    @relation(fields: [adminId], references: [id], onDelete: Cascade)
+
+  @@index([adminId])
+  @@map("admin_session")
 }
 
 model User {
@@ -13,10 +40,10 @@ model User {
   name             String
   email            String         @unique
   emailVerified    Boolean        @default(false)
-  image            String?
+  image            String?        @db.Text
   role             String         @default("freelancer")
   banned           Boolean?       @default(false)
-  banReason        String?
+  banReason        String?        @db.Text
   banExpires       DateTime?
   createdAt        DateTime       @default(now())
   updatedAt        DateTime       @updatedAt
@@ -35,7 +62,7 @@ model Session {
   token          String   @unique
   expiresAt      DateTime
   ipAddress      String?
-  userAgent      String?
+  userAgent      String?  @db.Text
   impersonatedBy String?
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
@@ -49,14 +76,14 @@ model Account {
   id                    String    @id @default(cuid())
   userId                String
   accountId             String
-  providerId             String
-  accessToken           String?
-  refreshToken          String?
-  idToken               String?
+  providerId            String
+  accessToken           String?   @db.Text
+  refreshToken          String?   @db.Text
+  idToken               String?   @db.Text
   accessTokenExpiresAt  DateTime?
   refreshTokenExpiresAt DateTime?
-  scope                 String?
-  password              String?
+  scope                 String?   @db.Text
+  password              String?   @db.Text
   createdAt             DateTime  @default(now())
   updatedAt             DateTime  @updatedAt
   user                  User      @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -68,7 +95,7 @@ model Account {
 model Verification {
   id         String   @id @default(cuid())
   identifier String
-  value      String
+  value      String   @db.Text
   expiresAt  DateTime
   createdAt  DateTime @default(now())
   updatedAt  DateTime @updatedAt
@@ -82,7 +109,7 @@ model WorkerProfile {
   name            String
   trade           String
   craftTitle      String
-  image           String           @default("/assets/images/hero_craftsman.jpg")
+  image           String           @default("/assets/images/hero_craftsman.jpg") @db.Text
   badge           String           @default("PRO")
   badgeLabel      String           @default("Independent Professional")
   rating          Float            @default(5.0)
@@ -97,12 +124,12 @@ model WorkerProfile {
   language        String           @default("English")
   email           String?
   phone           String?
-  website         String?
-  bio             String
-  about           String?
-  skills          String[]
-  certifications  String[]
-  guarantee       String?          @default("Direct contact, 0% platform intermediary commission.")
+  website         String?          @db.Text
+  bio             String           @db.Text
+  about           String?          @db.Text
+  skills          Json
+  certifications  Json
+  guarantee       String?          @default("Direct contact, 0% platform intermediary commission.") @db.Text
   status          String           @default("published")
   featured        Boolean          @default(false)
   createdAt       DateTime         @default(now())
@@ -126,8 +153,8 @@ model PlatformLink {
   id         String        @id @default(cuid())
   workerId   String
   name       String
-  url        String
-  icon       String
+  url        String        @db.Text
+  icon       String        @db.Text
   badge      String?
   actionText String?
   active     Boolean       @default(true)
@@ -146,9 +173,9 @@ model PortfolioItem {
   title       String
   category    String
   year        String?
-  image       String
-  description String?
-  tags        String[]
+  image       String        @db.Text
+  description String?       @db.Text
+  tags        Json
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   worker      WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
@@ -163,7 +190,7 @@ model ExperienceItem {
   role        String
   company     String
   period      String
-  description String?
+  description String?       @db.Text
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
   worker      WorkerProfile @relation(fields: [workerId], references: [id], onDelete: Cascade)
@@ -178,7 +205,7 @@ model Review {
   author    String
   rating    Int           @default(5)
   title     String
-  comment   String
+  comment   String        @db.Text
   deviceId  String?
   flagged   Boolean       @default(false)
   approved  Boolean       @default(true)
@@ -196,8 +223,8 @@ model Category {
   id          String   @id @default(cuid())
   name        String   @unique
   slug        String   @unique
-  description String?
-  icon        String?
+  description String?  @db.Text
+  icon        String?  @db.Text
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -207,18 +234,18 @@ model Category {
 model Article {
   id          String         @id
   slug        String         @unique
-  title       String
-  standfirst  String
+  title       String         @db.Text
+  standfirst  String         @db.Text
   category    String
   date        String
   readTime    String
   readMinutes Int            @default(5)
   claps       Int            @default(140)
-  heroImage   String
-  caption     String
+  heroImage   String         @db.Text
+  caption     String         @db.Text
   toc         Json
-  proseHtml   String
-  tags        String[]
+  proseHtml   String         @db.LongText
+  tags        Json
   status      String         @default("published")
   authorId    String?
   userId      String?
@@ -239,7 +266,7 @@ model Inquiry {
   clientContact String
   targetDate    String?
   hours         String?       @default("4")
-  description   String
+  description   String        @db.Text
   status        String        @default("pending")
   createdAt     DateTime      @default(now())
   updatedAt     DateTime      @updatedAt
@@ -283,7 +310,7 @@ model Visitor {
   timezone         String?
   platform         String?
   referrer         String?    @db.Text
-  initialLanding   String?
+  initialLanding   String?    @db.Text
   totalVisits      Int        @default(1)
   totalDuration    Int        @default(0)
   firstSeenAt      DateTime   @default(now())
@@ -306,7 +333,7 @@ model PageView {
   visitorId String
   visitor   Visitor  @relation(fields: [visitorId], references: [visitorId], onDelete: Cascade)
   path      String
-  title     String?
+  title     String?  @db.Text
   referrer  String?  @db.Text
   duration  Int      @default(0)
   startedAt DateTime @default(now())

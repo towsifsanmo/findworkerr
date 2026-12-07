@@ -262,6 +262,7 @@ export type PageViewOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   visitor?: Prisma.VisitorOrderByWithRelationInput
+  _relevance?: Prisma.PageViewOrderByRelevanceInput
 }
 
 export type PageViewWhereUniqueInput = Prisma.AtLeast<{
@@ -403,6 +404,12 @@ export type PageViewListRelationFilter = {
 
 export type PageViewOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PageViewOrderByRelevanceInput = {
+  fields: Prisma.PageViewOrderByRelevanceFieldEnum | Prisma.PageViewOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PageViewCountOrderByAggregateInput = {
@@ -613,31 +620,7 @@ export type PageViewSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   visitor?: boolean | Prisma.VisitorDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pageView"]>
 
-export type PageViewSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  visitorId?: boolean
-  path?: boolean
-  title?: boolean
-  referrer?: boolean
-  duration?: boolean
-  startedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  visitor?: boolean | Prisma.VisitorDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["pageView"]>
 
-export type PageViewSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  visitorId?: boolean
-  path?: boolean
-  title?: boolean
-  referrer?: boolean
-  duration?: boolean
-  startedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  visitor?: boolean | Prisma.VisitorDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["pageView"]>
 
 export type PageViewSelectScalar = {
   id?: boolean
@@ -653,12 +636,6 @@ export type PageViewSelectScalar = {
 
 export type PageViewOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "visitorId" | "path" | "title" | "referrer" | "duration" | "startedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["pageView"]>
 export type PageViewInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  visitor?: boolean | Prisma.VisitorDefaultArgs<ExtArgs>
-}
-export type PageViewIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  visitor?: boolean | Prisma.VisitorDefaultArgs<ExtArgs>
-}
-export type PageViewIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   visitor?: boolean | Prisma.VisitorDefaultArgs<ExtArgs>
 }
 
@@ -795,30 +772,6 @@ export interface PageViewDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends PageViewCreateManyArgs>(args?: Prisma.SelectSubset<T, PageViewCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PageViews and returns the data saved in the database.
-   * @param {PageViewCreateManyAndReturnArgs} args - Arguments to create many PageViews.
-   * @example
-   * // Create many PageViews
-   * const pageView = await prisma.pageView.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PageViews and only return the `id`
-   * const pageViewWithIdOnly = await prisma.pageView.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PageViewCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PageViewCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PageViewPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PageView.
    * @param {PageViewDeleteArgs} args - Arguments to delete one PageView.
    * @example
@@ -881,36 +834,6 @@ export interface PageViewDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends PageViewUpdateManyArgs>(args: Prisma.SelectSubset<T, PageViewUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PageViews and returns the data updated in the database.
-   * @param {PageViewUpdateManyAndReturnArgs} args - Arguments to update many PageViews.
-   * @example
-   * // Update many PageViews
-   * const pageView = await prisma.pageView.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PageViews and only return the `id`
-   * const pageViewWithIdOnly = await prisma.pageView.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PageViewUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PageViewUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PageViewPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PageView.
@@ -1348,29 +1271,6 @@ export type PageViewCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * PageView createManyAndReturn
- */
-export type PageViewCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PageView
-   */
-  select?: Prisma.PageViewSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PageView
-   */
-  omit?: Prisma.PageViewOmit<ExtArgs> | null
-  /**
-   * The data used to create many PageViews.
-   */
-  data: Prisma.PageViewCreateManyInput | Prisma.PageViewCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PageViewIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PageView update
  */
 export type PageViewUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1412,36 +1312,6 @@ export type PageViewUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many PageViews to update.
    */
   limit?: number
-}
-
-/**
- * PageView updateManyAndReturn
- */
-export type PageViewUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PageView
-   */
-  select?: Prisma.PageViewSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PageView
-   */
-  omit?: Prisma.PageViewOmit<ExtArgs> | null
-  /**
-   * The data used to update PageViews.
-   */
-  data: Prisma.XOR<Prisma.PageViewUpdateManyMutationInput, Prisma.PageViewUncheckedUpdateManyInput>
-  /**
-   * Filter which PageViews to update
-   */
-  where?: Prisma.PageViewWhereInput
-  /**
-   * Limit how many PageViews to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PageViewIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

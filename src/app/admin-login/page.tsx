@@ -4,7 +4,7 @@ import React, { useState, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Shield, Lock, Mail, Eye, EyeOff, Sparkles, Loader2, ArrowLeft } from 'lucide-react';
-import { login } from '@/lib/auth';
+import { adminLogin } from '@/lib/auth';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
 
@@ -51,14 +51,6 @@ export default function AdminLoginPage() {
     setCardMousePos({ x: -1000, y: -1000 });
   };
 
-  // Only fill the credentials into the input fields, do NOT auto-login
-  const handleDemoFill = () => {
-    setEmail('admin@findworker.io');
-    setPassword('admin123');
-    setErrorMsg('');
-    showToast('Demo credentials filled. Click Sign In to continue.');
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg('');
@@ -69,7 +61,7 @@ export default function AdminLoginPage() {
     }
 
     setIsLoading(true);
-    const res = await login(email, password);
+    const res = await adminLogin(email, password);
     setIsLoading(false);
 
     if (!res.success) {
@@ -154,21 +146,6 @@ export default function AdminLoginPage() {
             <p className="text-xs text-zinc-400 mt-1">
               Sign in to access platform controls
             </p>
-          </div>
-
-          {/* 1-Click Demo Fill (Only fills fields, does NOT auto login) */}
-          <div className="mb-5 flex justify-center">
-            <button
-              type="button"
-              onClick={handleDemoFill}
-              className="w-1/2 flex items-center justify-center px-3.5 py-2.5 rounded-xl bg-indigo-500/[0.07] hover:bg-indigo-500/[0.13] border border-indigo-500/20 hover:border-indigo-500/35 text-indigo-300 transition-all duration-200 group cursor-pointer"
-            >
-              <div className="flex items-center gap-2">
-                
-                <span className="text-xs font-medium">Fill Demo Credentials</span>
-              </div>
-          
-            </button>
           </div>
 
           {errorMsg && (

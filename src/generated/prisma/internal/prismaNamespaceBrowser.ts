@@ -51,6 +51,8 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  Admin: 'Admin',
+  AdminSession: 'AdminSession',
   User: 'User',
   Session: 'Session',
   Account: 'Account',
@@ -82,6 +84,33 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const AdminScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  password: 'password',
+  image: 'image',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdminScalarFieldEnum = (typeof AdminScalarFieldEnum)[keyof typeof AdminScalarFieldEnum]
+
+
+export const AdminSessionScalarFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  token: 'token',
+  expiresAt: 'expiresAt',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type AdminSessionScalarFieldEnum = (typeof AdminSessionScalarFieldEnum)[keyof typeof AdminSessionScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -376,20 +405,83 @@ export const JsonNullValueInput = {
 export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
-
-
 export const NullsOrder = {
   first: 'first',
   last: 'last'
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const AdminOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  password: 'password',
+  image: 'image'
+} as const
+
+export type AdminOrderByRelevanceFieldEnum = (typeof AdminOrderByRelevanceFieldEnum)[keyof typeof AdminOrderByRelevanceFieldEnum]
+
+
+export const AdminSessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  adminId: 'adminId',
+  token: 'token',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent'
+} as const
+
+export type AdminSessionOrderByRelevanceFieldEnum = (typeof AdminSessionOrderByRelevanceFieldEnum)[keyof typeof AdminSessionOrderByRelevanceFieldEnum]
+
+
+export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  email: 'email',
+  image: 'image',
+  role: 'role',
+  banReason: 'banReason',
+  workerProfileId: 'workerProfileId'
+} as const
+
+export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const SessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  token: 'token',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  impersonatedBy: 'impersonatedBy'
+} as const
+
+export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
+
+
+export const AccountOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  accountId: 'accountId',
+  providerId: 'providerId',
+  accessToken: 'accessToken',
+  refreshToken: 'refreshToken',
+  idToken: 'idToken',
+  scope: 'scope',
+  password: 'password'
+} as const
+
+export type AccountOrderByRelevanceFieldEnum = (typeof AccountOrderByRelevanceFieldEnum)[keyof typeof AccountOrderByRelevanceFieldEnum]
+
+
+export const VerificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  identifier: 'identifier',
+  value: 'value'
+} as const
+
+export type VerificationOrderByRelevanceFieldEnum = (typeof VerificationOrderByRelevanceFieldEnum)[keyof typeof VerificationOrderByRelevanceFieldEnum]
 
 
 export const JsonNullValueFilter = {
@@ -399,4 +491,180 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const WorkerProfileOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  trade: 'trade',
+  craftTitle: 'craftTitle',
+  image: 'image',
+  badge: 'badge',
+  badgeLabel: 'badgeLabel',
+  location: 'location',
+  availability: 'availability',
+  workPreference: 'workPreference',
+  responseTime: 'responseTime',
+  language: 'language',
+  email: 'email',
+  phone: 'phone',
+  website: 'website',
+  bio: 'bio',
+  about: 'about',
+  guarantee: 'guarantee',
+  status: 'status'
+} as const
+
+export type WorkerProfileOrderByRelevanceFieldEnum = (typeof WorkerProfileOrderByRelevanceFieldEnum)[keyof typeof WorkerProfileOrderByRelevanceFieldEnum]
+
+
+export const PlatformLinkOrderByRelevanceFieldEnum = {
+  id: 'id',
+  workerId: 'workerId',
+  name: 'name',
+  url: 'url',
+  icon: 'icon',
+  badge: 'badge',
+  actionText: 'actionText'
+} as const
+
+export type PlatformLinkOrderByRelevanceFieldEnum = (typeof PlatformLinkOrderByRelevanceFieldEnum)[keyof typeof PlatformLinkOrderByRelevanceFieldEnum]
+
+
+export const PortfolioItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  workerId: 'workerId',
+  title: 'title',
+  category: 'category',
+  year: 'year',
+  image: 'image',
+  description: 'description'
+} as const
+
+export type PortfolioItemOrderByRelevanceFieldEnum = (typeof PortfolioItemOrderByRelevanceFieldEnum)[keyof typeof PortfolioItemOrderByRelevanceFieldEnum]
+
+
+export const ExperienceItemOrderByRelevanceFieldEnum = {
+  id: 'id',
+  workerId: 'workerId',
+  role: 'role',
+  company: 'company',
+  period: 'period',
+  description: 'description'
+} as const
+
+export type ExperienceItemOrderByRelevanceFieldEnum = (typeof ExperienceItemOrderByRelevanceFieldEnum)[keyof typeof ExperienceItemOrderByRelevanceFieldEnum]
+
+
+export const ReviewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  workerId: 'workerId',
+  author: 'author',
+  title: 'title',
+  comment: 'comment',
+  deviceId: 'deviceId'
+} as const
+
+export type ReviewOrderByRelevanceFieldEnum = (typeof ReviewOrderByRelevanceFieldEnum)[keyof typeof ReviewOrderByRelevanceFieldEnum]
+
+
+export const CategoryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  icon: 'icon'
+} as const
+
+export type CategoryOrderByRelevanceFieldEnum = (typeof CategoryOrderByRelevanceFieldEnum)[keyof typeof CategoryOrderByRelevanceFieldEnum]
+
+
+export const ArticleOrderByRelevanceFieldEnum = {
+  id: 'id',
+  slug: 'slug',
+  title: 'title',
+  standfirst: 'standfirst',
+  category: 'category',
+  date: 'date',
+  readTime: 'readTime',
+  heroImage: 'heroImage',
+  caption: 'caption',
+  proseHtml: 'proseHtml',
+  status: 'status',
+  authorId: 'authorId',
+  userId: 'userId'
+} as const
+
+export type ArticleOrderByRelevanceFieldEnum = (typeof ArticleOrderByRelevanceFieldEnum)[keyof typeof ArticleOrderByRelevanceFieldEnum]
+
+
+export const InquiryOrderByRelevanceFieldEnum = {
+  id: 'id',
+  workerId: 'workerId',
+  clientName: 'clientName',
+  clientContact: 'clientContact',
+  targetDate: 'targetDate',
+  hours: 'hours',
+  description: 'description',
+  status: 'status'
+} as const
+
+export type InquiryOrderByRelevanceFieldEnum = (typeof InquiryOrderByRelevanceFieldEnum)[keyof typeof InquiryOrderByRelevanceFieldEnum]
+
+
+export const PlatformClickOrderByRelevanceFieldEnum = {
+  id: 'id',
+  workerId: 'workerId',
+  platformName: 'platformName',
+  ipAddress: 'ipAddress',
+  deviceId: 'deviceId'
+} as const
+
+export type PlatformClickOrderByRelevanceFieldEnum = (typeof PlatformClickOrderByRelevanceFieldEnum)[keyof typeof PlatformClickOrderByRelevanceFieldEnum]
+
+
+export const VisitorOrderByRelevanceFieldEnum = {
+  id: 'id',
+  visitorId: 'visitorId',
+  userId: 'userId',
+  userName: 'userName',
+  userEmail: 'userEmail',
+  userRole: 'userRole',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  browser: 'browser',
+  browserVersion: 'browserVersion',
+  os: 'os',
+  osVersion: 'osVersion',
+  deviceType: 'deviceType',
+  deviceModel: 'deviceModel',
+  screenResolution: 'screenResolution',
+  viewport: 'viewport',
+  language: 'language',
+  timezone: 'timezone',
+  platform: 'platform',
+  referrer: 'referrer',
+  initialLanding: 'initialLanding'
+} as const
+
+export type VisitorOrderByRelevanceFieldEnum = (typeof VisitorOrderByRelevanceFieldEnum)[keyof typeof VisitorOrderByRelevanceFieldEnum]
+
+
+export const PageViewOrderByRelevanceFieldEnum = {
+  id: 'id',
+  visitorId: 'visitorId',
+  path: 'path',
+  title: 'title',
+  referrer: 'referrer'
+} as const
+
+export type PageViewOrderByRelevanceFieldEnum = (typeof PageViewOrderByRelevanceFieldEnum)[keyof typeof PageViewOrderByRelevanceFieldEnum]
 

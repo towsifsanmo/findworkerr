@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import prisma from '../src/lib/prisma';
 import { auth } from '../src/lib/auth-server';
+import { hashAdminPassword } from '../src/lib/admin-auth';
 import initialWorkersData from './fixtures/initial-workers.json';
 import initialCategoriesData from './fixtures/initial-categories.json';
 import initialArticlesData from './fixtures/initial-articles.json';
@@ -243,33 +244,25 @@ async function seed() {
   }
   console.log(`✓ Seeded ${articles.length} articles.`);
 
-  // 4. Seed Better Auth Accounts
-  console.log('Seeding authentication accounts (Admin and Julian Vance)...');
-  
-  // Create Admin
+  // 4. Seed Dedicated Admin Table & User Accounts
+  console.log('Seeding authentication accounts (Admin table and User table)...');
+
+  // Create Admin in dedicated Admin table (separate from User table)
   const adminEmail = 'admin@findworker.io';
-  const existingAdmin = await prisma.user.findUnique({ where: { email: adminEmail } });
-  if (!existingAdmin) {
-    await auth.api.signUpEmail({
-      body: {
-        name: 'Platform Administrator',
-        email: adminEmail,
-        password: 'admin123',
-      },
-    });
-    // Elevate role to admin
-    await prisma.user.update({
-      where: { email: adminEmail },
-      data: { role: 'admin' },
-    });
-    console.log(`✓ Created Admin Account: ${adminEmail} (password: admin123)`);
-  } else {
-    await prisma.user.update({
-      where: { email: adminEmail },
-      data: { role: 'admin' },
-    });
-    console.log(`✓ Verified existing Admin Account: ${adminEmail}`);
-  }
+  await prisma.admin.upsert({
+    where: { email: adminEmail },
+    update: {
+      name: 'Platform Administrator',
+      password: hashAdminPassword('admin123'),
+    },
+    create: {
+      name: 'Platform Administrator',
+      email: adminEmail,
+      password: hashAdminPassword('admin123'),
+      image: '/assets/images/hero_craftsman.jpg',
+    },
+  });
+  console.log(`✓ Seeded Admin Account in dedicated admin table: ${adminEmail}`);
 
   // Create Freelancer (Julian Vance)
   const freelancerEmail = 'julian@findworker.io';

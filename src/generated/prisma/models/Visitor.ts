@@ -428,6 +428,7 @@ export type VisitorOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   pageViews?: Prisma.PageViewOrderByRelationAggregateInput
+  _relevance?: Prisma.VisitorOrderByRelevanceInput
 }
 
 export type VisitorWhereUniqueInput = Prisma.AtLeast<{
@@ -744,6 +745,12 @@ export type VisitorUncheckedUpdateManyInput = {
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type VisitorOrderByRelevanceInput = {
+  fields: Prisma.VisitorOrderByRelevanceFieldEnum | Prisma.VisitorOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type VisitorCountOrderByAggregateInput = {
@@ -1064,65 +1071,7 @@ export type VisitorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   _count?: boolean | Prisma.VisitorCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["visitor"]>
 
-export type VisitorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  visitorId?: boolean
-  userId?: boolean
-  userName?: boolean
-  userEmail?: boolean
-  userRole?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  browser?: boolean
-  browserVersion?: boolean
-  os?: boolean
-  osVersion?: boolean
-  deviceType?: boolean
-  deviceModel?: boolean
-  screenResolution?: boolean
-  viewport?: boolean
-  language?: boolean
-  timezone?: boolean
-  platform?: boolean
-  referrer?: boolean
-  initialLanding?: boolean
-  totalVisits?: boolean
-  totalDuration?: boolean
-  firstSeenAt?: boolean
-  lastActiveAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["visitor"]>
 
-export type VisitorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  visitorId?: boolean
-  userId?: boolean
-  userName?: boolean
-  userEmail?: boolean
-  userRole?: boolean
-  ipAddress?: boolean
-  userAgent?: boolean
-  browser?: boolean
-  browserVersion?: boolean
-  os?: boolean
-  osVersion?: boolean
-  deviceType?: boolean
-  deviceModel?: boolean
-  screenResolution?: boolean
-  viewport?: boolean
-  language?: boolean
-  timezone?: boolean
-  platform?: boolean
-  referrer?: boolean
-  initialLanding?: boolean
-  totalVisits?: boolean
-  totalDuration?: boolean
-  firstSeenAt?: boolean
-  lastActiveAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["visitor"]>
 
 export type VisitorSelectScalar = {
   id?: boolean
@@ -1159,8 +1108,6 @@ export type VisitorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   pageViews?: boolean | Prisma.Visitor$pageViewsArgs<ExtArgs>
   _count?: boolean | Prisma.VisitorCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type VisitorIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type VisitorIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $VisitorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Visitor"
@@ -1313,30 +1260,6 @@ export interface VisitorDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends VisitorCreateManyArgs>(args?: Prisma.SelectSubset<T, VisitorCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Visitors and returns the data saved in the database.
-   * @param {VisitorCreateManyAndReturnArgs} args - Arguments to create many Visitors.
-   * @example
-   * // Create many Visitors
-   * const visitor = await prisma.visitor.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Visitors and only return the `id`
-   * const visitorWithIdOnly = await prisma.visitor.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends VisitorCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, VisitorCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitorPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Visitor.
    * @param {VisitorDeleteArgs} args - Arguments to delete one Visitor.
    * @example
@@ -1399,36 +1322,6 @@ export interface VisitorDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends VisitorUpdateManyArgs>(args: Prisma.SelectSubset<T, VisitorUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Visitors and returns the data updated in the database.
-   * @param {VisitorUpdateManyAndReturnArgs} args - Arguments to update many Visitors.
-   * @example
-   * // Update many Visitors
-   * const visitor = await prisma.visitor.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Visitors and only return the `id`
-   * const visitorWithIdOnly = await prisma.visitor.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends VisitorUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, VisitorUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VisitorPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Visitor.
@@ -1884,25 +1777,6 @@ export type VisitorCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Visitor createManyAndReturn
- */
-export type VisitorCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Visitor
-   */
-  select?: Prisma.VisitorSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Visitor
-   */
-  omit?: Prisma.VisitorOmit<ExtArgs> | null
-  /**
-   * The data used to create many Visitors.
-   */
-  data: Prisma.VisitorCreateManyInput | Prisma.VisitorCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * Visitor update
  */
 export type VisitorUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1932,32 +1806,6 @@ export type VisitorUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalA
  * Visitor updateMany
  */
 export type VisitorUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Visitors.
-   */
-  data: Prisma.XOR<Prisma.VisitorUpdateManyMutationInput, Prisma.VisitorUncheckedUpdateManyInput>
-  /**
-   * Filter which Visitors to update
-   */
-  where?: Prisma.VisitorWhereInput
-  /**
-   * Limit how many Visitors to update.
-   */
-  limit?: number
-}
-
-/**
- * Visitor updateManyAndReturn
- */
-export type VisitorUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Visitor
-   */
-  select?: Prisma.VisitorSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Visitor
-   */
-  omit?: Prisma.VisitorOmit<ExtArgs> | null
   /**
    * The data used to update Visitors.
    */

@@ -48,6 +48,7 @@ export async function GET() {
           bio: 'Independent digital specialist delivering high quality solutions.',
           about: 'Independent digital specialist delivering high quality solutions.',
           skills: ['Web Development', 'System Architecture'],
+          certifications: [],
           status: 'published',
           rating: 5.0,
           reviewsCount: 0,

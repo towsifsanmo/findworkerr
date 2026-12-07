@@ -244,21 +244,20 @@ export async function getVisitorsList(options: {
   if (deviceType && deviceType !== 'all') {
     where.deviceType = {
       equals: deviceType,
-      mode: 'insensitive',
     };
   }
 
   if (search && search.trim()) {
     const q = search.trim();
     where.OR = [
-      { visitorId: { contains: q, mode: 'insensitive' } },
-      { userName: { contains: q, mode: 'insensitive' } },
-      { userEmail: { contains: q, mode: 'insensitive' } },
-      { ipAddress: { contains: q, mode: 'insensitive' } },
-      { browser: { contains: q, mode: 'insensitive' } },
-      { os: { contains: q, mode: 'insensitive' } },
-      { initialLanding: { contains: q, mode: 'insensitive' } },
-      { referrer: { contains: q, mode: 'insensitive' } },
+      { visitorId: { contains: q } },
+      { userName: { contains: q } },
+      { userEmail: { contains: q } },
+      { ipAddress: { contains: q } },
+      { browser: { contains: q } },
+      { os: { contains: q } },
+      { initialLanding: { contains: q } },
+      { referrer: { contains: q } },
     ];
   }
 

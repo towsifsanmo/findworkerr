@@ -34,22 +34,21 @@ export async function getWorkers(params: GetWorkersParams = {}) {
   }
 
   if (categories && categories.length > 0) {
-    where.trade = { in: categories, mode: 'insensitive' };
+    where.trade = { in: categories };
   }
 
   if (search && search.trim()) {
     const q = search.trim();
     where.OR = [
-      { name: { contains: q, mode: 'insensitive' } },
-      { trade: { contains: q, mode: 'insensitive' } },
-      { craftTitle: { contains: q, mode: 'insensitive' } },
-      { location: { contains: q, mode: 'insensitive' } },
-      { skills: { hasSome: [q] } },
+      { name: { contains: q } },
+      { trade: { contains: q } },
+      { craftTitle: { contains: q } },
+      { location: { contains: q } },
     ];
   }
 
   if (languages && languages.length > 0) {
-    where.language = { in: languages, mode: 'insensitive' };
+    where.language = { in: languages };
   }
 
   let orderBy: Prisma.WorkerProfileOrderByWithRelationInput = { rating: 'desc' };
@@ -87,9 +86,12 @@ export async function getWorkers(params: GetWorkersParams = {}) {
 
   // If skills array filter is given
   if (skills && skills.length > 0) {
-    filtered = filtered.filter((w) =>
-      skills.some((sk) => w.skills.some((s) => s.toLowerCase() === sk.toLowerCase()))
-    );
+    filtered = filtered.filter((w) => {
+      const workerSkills = Array.isArray(w.skills) ? (w.skills as string[]) : [];
+      return skills.some((sk) =>
+        workerSkills.some((s) => String(s).toLowerCase() === sk.toLowerCase())
+      );
+    });
   }
 
   return {

@@ -2,6 +2,99 @@ import { User } from '@/types';
 import { apiGetCurrentUser, apiUpdateCredentials } from './api-client';
 
 const STORAGE_SESSION = 'findworker_auth_session';
+const STORAGE_ADMIN_SESSION = 'findworker_admin_session';
+
+export function getCurrentAdmin(): User | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const raw = localStorage.getItem(STORAGE_ADMIN_SESSION);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) {
+    return null;
+  }
+}
+
+export function setCurrentAdminSession(admin: User | null): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    if (!admin) {
+      localStorage.removeItem(STORAGE_ADMIN_SESSION);
+    } else {
+      localStorage.setItem(STORAGE_ADMIN_SESSION, JSON.stringify(admin));
+    }
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+export async function adminLogin(email?: string, password?: string): Promise<{ success: boolean; message?: string; user?: User }> {
+  if (!email || !password) {
+    return { success: false, message: 'Please enter both email and password.' };
+  }
+
+  try {
+    const res = await fetch('/api/admin/auth/signin', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: email.trim().toLowerCase(), password: password.trim() }),
+      credentials: 'include',
+    });
+
+    const data = await res.json().catch(() => null);
+
+    if (!res.ok || !data?.success) {
+      return {
+        success: false,
+        message: data?.error || data?.message || 'Invalid administrator email or password.',
+      };
+    }
+
+    const adminUser: User = data.user;
+    setCurrentAdminSession(adminUser);
+    return { success: true, user: adminUser };
+  } catch (err: any) {
+    return { success: false, message: err?.message || 'Admin authentication error.' };
+  }
+}
+
+export async function adminLogout(redirectTo = '/admin-login'): Promise<void> {
+  try {
+    await fetch('/api/admin/auth/signout', {
+      method: 'POST',
+      credentials: 'include',
+    });
+  } catch (e) {}
+  setCurrentAdminSession(null);
+  if (typeof window !== 'undefined') {
+    if (redirectTo) {
+      window.location.href = redirectTo;
+    } else {
+      window.location.reload();
+    }
+  }
+}
+
+export async function syncAdminSessionFromBackend(): Promise<User | null> {
+  try {
+    const res = await fetch('/api/admin/auth/me', {
+      method: 'GET',
+      credentials: 'include',
+      cache: 'no-store',
+    });
+    if (!res.ok) {
+      setCurrentAdminSession(null);
+      return null;
+    }
+    const json = await res.json().catch(() => null);
+    const adminUser = json?.data || null;
+    setCurrentAdminSession(adminUser);
+    return adminUser;
+  } catch (e) {
+    return null;
+  }
+}
 
 export function getCurrentUser(): User | null {
   if (typeof window === 'undefined') return null;
@@ -157,30 +250,42 @@ export async function updateAdminCredentials(data: {
   newName?: string;
   newImage?: string;
 }): Promise<{ success: boolean; message: string; user?: User }> {
-  const res = await apiUpdateCredentials({
-    currentPassword: data.currentPassword,
-    newEmail: data.newEmail,
-    newName: data.newName,
-    newPassword: data.newPassword,
-    newImage: data.newImage,
-    adminUpdate: true,
-  });
+  try {
+    const res = await fetch('/api/admin/auth/credentials', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',
+      body: JSON.stringify({
+        currentPassword: data.currentPassword,
+        newEmail: data.newEmail,
+        newName: data.newName,
+        newPassword: data.newPassword,
+        newImage: data.newImage,
+        adminUpdate: true,
+      }),
+    });
 
-  if (res.success && res.user) {
-    const session = getCurrentUser();
-    if (session) {
-      const updated: User = {
-        ...session,
-        name: res.user.name || session.name,
-        email: res.user.email || session.email,
-        image: res.user.image !== undefined ? res.user.image : session.image,
-        avatar: res.user.avatar || res.user.image || session.avatar,
+    const json = await res.json().catch(() => null);
+    if (!res.ok || !json?.success) {
+      return {
+        success: false,
+        message: json?.error || json?.message || 'Failed to update admin credentials.',
       };
-      setCurrentSession(updated);
     }
-  }
 
-  return res;
+    const updatedUser = json.data as User;
+    if (updatedUser) {
+      setCurrentAdminSession(updatedUser);
+    }
+
+    return {
+      success: true,
+      message: json.message || 'Admin profile updated successfully.',
+      user: updatedUser,
+    };
+  } catch (err: any) {
+    return { success: false, message: err?.message || 'Error updating admin credentials.' };
+  }
 }
 
 export async function syncSessionFromBackend(): Promise<User | null> {

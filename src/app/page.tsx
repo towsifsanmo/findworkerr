@@ -293,29 +293,6 @@ export default function HomePage() {
     return list;
   }, [spotlightWorkersList, specCarouselOffset]);
 
-  // Quick Demo Login Handler
-  const handleQuickDemoLogin = async (role: 'freelancer' | 'admin') => {
-    if (role === 'freelancer') {
-      const res = await login('julian@findworker.io', 'freelancer123');
-      if (res.success) {
-        refreshUser();
-        showToast('Signed in successfully as Julian Vance');
-        router.push('/dashboard');
-      } else {
-        showToast(res.message || 'Login failed.');
-      }
-    } else {
-      const res = await login('admin@findworker.io', 'admin123');
-      if (res.success) {
-        refreshUser();
-        showToast('Signed in successfully as Platform Administrator');
-        router.push('/admin');
-      } else {
-        showToast(res.message || 'Login failed.');
-      }
-    }
-  };
-
   // Signin View Submit
   const handleSigninSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -2021,48 +1998,6 @@ export default function HomePage() {
                 </div>
 
                 {/* 1-Click Role Access Helper */}
-                <div
-                  style={{
-                    background: '#FAFAFA',
-                    border: '1px solid var(--color-border)',
-                    borderRadius: 'var(--radius-md)',
-                    padding: '14px 16px',
-                    marginBottom: '20px',
-                  }}
-                >
-                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm quick-demo-login-btn"
-                      data-role="freelancer"
-                      style={{
-                        fontSize: '0.8rem',
-                        padding: '6px 14px',
-                        background: '#FFFFFF',
-                        borderColor: 'var(--color-border)',
-                      }}
-                      onClick={() => handleQuickDemoLogin('freelancer')}
-                    >
-                      👤 Freelancer (Julian Vance)
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-outline btn-sm quick-demo-login-btn"
-                      data-role="admin"
-                      style={{
-                        fontSize: '0.8rem',
-                        padding: '6px 14px',
-                        background: '#FFFFFF',
-                        borderColor: 'var(--color-border)',
-                        color: '#854CFF',
-                      }}
-                      onClick={() => handleQuickDemoLogin('admin')}
-                    >
-                      🛡️ Admin Portal (Different Sign In)
-                    </button>
-                  </div>
-                </div>
-
                 {signinError && (
                   <div
                     style={{

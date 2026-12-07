@@ -1,5 +1,6 @@
 import { headers } from 'next/headers';
 import { auth } from '@/lib/auth-server';
+import { getAdminSessionFromCookie } from '@/lib/admin-auth';
 import prisma from '@/lib/prisma';
 
 export async function getServerSession() {
@@ -23,37 +24,29 @@ export async function requireAuth() {
 }
 
 export async function requireAdmin() {
-  const session = await getServerSession();
-  if (session && session.user) {
-    const dbUser = await prisma.user.findUnique({
-      where: { id: session.user.id },
-      select: { id: true, role: true, email: true, name: true, workerProfileId: true },
-    });
-
-    if (dbUser && dbUser.role === 'admin') {
-      return { session, user: dbUser };
-    }
+  const adminSession = await getAdminSessionFromCookie();
+  if (adminSession && adminSession.admin) {
+    return {
+      session: adminSession,
+      user: {
+        id: adminSession.admin.id,
+        role: 'admin',
+        email: adminSession.admin.email,
+        name: adminSession.admin.name,
+        workerProfileId: null as string | null,
+      },
+    };
   }
-
-  // Header verification fallback (always verified against PostgreSQL)
-  try {
-    const headerList = await headers();
-    const adminEmail = headerList.get('x-admin-email');
-    if (adminEmail) {
-      const dbAdmin = await prisma.user.findUnique({
-        where: { email: adminEmail.trim().toLowerCase() },
-        select: { id: true, role: true, email: true, name: true, workerProfileId: true },
-      });
-      if (dbAdmin && dbAdmin.role === 'admin') {
-        return { session: { user: dbAdmin } as any, user: dbAdmin };
-      }
-    }
-  } catch (e) {}
 
   return null;
 }
 
 export async function requireFreelancerOrAdmin(allowedWorkerId?: string) {
+  const adminCheck = await requireAdmin();
+  if (adminCheck) {
+    return { session: adminCheck.session, user: adminCheck.user, isAdmin: true };
+  }
+
   const session = await getServerSession();
   if (!session || !session.user) {
     return null;
@@ -66,14 +59,9 @@ export async function requireFreelancerOrAdmin(allowedWorkerId?: string) {
 
   if (!dbUser) return null;
 
-  if (dbUser.role === 'admin') {
-    return { session, user: dbUser, isAdmin: true };
-  }
-
   if (allowedWorkerId && dbUser.workerProfileId && dbUser.workerProfileId !== allowedWorkerId) {
     return null;
   }
 
   return { session, user: dbUser, isAdmin: false };
 }
-

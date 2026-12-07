@@ -237,6 +237,7 @@ export type InquiryOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   worker?: Prisma.WorkerProfileOrderByWithRelationInput
+  _relevance?: Prisma.InquiryOrderByRelevanceInput
 }
 
 export type InquiryWhereUniqueInput = Prisma.AtLeast<{
@@ -386,6 +387,12 @@ export type InquiryListRelationFilter = {
 
 export type InquiryOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type InquiryOrderByRelevanceInput = {
+  fields: Prisma.InquiryOrderByRelevanceFieldEnum | Prisma.InquiryOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type InquiryCountOrderByAggregateInput = {
@@ -599,33 +606,7 @@ export type InquirySelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["inquiry"]>
 
-export type InquirySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  clientName?: boolean
-  clientContact?: boolean
-  targetDate?: boolean
-  hours?: boolean
-  description?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["inquiry"]>
 
-export type InquirySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  clientName?: boolean
-  clientContact?: boolean
-  targetDate?: boolean
-  hours?: boolean
-  description?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["inquiry"]>
 
 export type InquirySelectScalar = {
   id?: boolean
@@ -642,12 +623,6 @@ export type InquirySelectScalar = {
 
 export type InquiryOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerId" | "clientName" | "clientContact" | "targetDate" | "hours" | "description" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["inquiry"]>
 export type InquiryInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type InquiryIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type InquiryIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }
 
@@ -785,30 +760,6 @@ export interface InquiryDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends InquiryCreateManyArgs>(args?: Prisma.SelectSubset<T, InquiryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Inquiries and returns the data saved in the database.
-   * @param {InquiryCreateManyAndReturnArgs} args - Arguments to create many Inquiries.
-   * @example
-   * // Create many Inquiries
-   * const inquiry = await prisma.inquiry.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Inquiries and only return the `id`
-   * const inquiryWithIdOnly = await prisma.inquiry.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends InquiryCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, InquiryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Inquiry.
    * @param {InquiryDeleteArgs} args - Arguments to delete one Inquiry.
    * @example
@@ -871,36 +822,6 @@ export interface InquiryDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends InquiryUpdateManyArgs>(args: Prisma.SelectSubset<T, InquiryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Inquiries and returns the data updated in the database.
-   * @param {InquiryUpdateManyAndReturnArgs} args - Arguments to update many Inquiries.
-   * @example
-   * // Update many Inquiries
-   * const inquiry = await prisma.inquiry.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Inquiries and only return the `id`
-   * const inquiryWithIdOnly = await prisma.inquiry.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends InquiryUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, InquiryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InquiryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Inquiry.
@@ -1339,29 +1260,6 @@ export type InquiryCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Inquiry createManyAndReturn
- */
-export type InquiryCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Inquiry
-   */
-  select?: Prisma.InquirySelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Inquiry
-   */
-  omit?: Prisma.InquiryOmit<ExtArgs> | null
-  /**
-   * The data used to create many Inquiries.
-   */
-  data: Prisma.InquiryCreateManyInput | Prisma.InquiryCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InquiryIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Inquiry update
  */
 export type InquiryUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1403,36 +1301,6 @@ export type InquiryUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Inquiries to update.
    */
   limit?: number
-}
-
-/**
- * Inquiry updateManyAndReturn
- */
-export type InquiryUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Inquiry
-   */
-  select?: Prisma.InquirySelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Inquiry
-   */
-  omit?: Prisma.InquiryOmit<ExtArgs> | null
-  /**
-   * The data used to update Inquiries.
-   */
-  data: Prisma.XOR<Prisma.InquiryUpdateManyMutationInput, Prisma.InquiryUncheckedUpdateManyInput>
-  /**
-   * Filter which Inquiries to update
-   */
-  where?: Prisma.InquiryWhereInput
-  /**
-   * Limit how many Inquiries to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.InquiryIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

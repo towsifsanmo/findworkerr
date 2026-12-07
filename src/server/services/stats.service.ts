@@ -51,7 +51,7 @@ export async function trackPlatformClick(workerId: string, platformName: string,
         },
       }),
       prisma.platformLink.updateMany({
-        where: { workerId, name: { equals: platformName, mode: 'insensitive' } },
+        where: { workerId, name: { equals: platformName } },
         data: { clicks: { increment: 1 } },
       }),
     ]);

@@ -219,6 +219,7 @@ export type ExperienceItemOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   worker?: Prisma.WorkerProfileOrderByWithRelationInput
+  _relevance?: Prisma.ExperienceItemOrderByRelevanceInput
 }
 
 export type ExperienceItemWhereUniqueInput = Prisma.AtLeast<{
@@ -348,6 +349,12 @@ export type ExperienceItemListRelationFilter = {
 
 export type ExperienceItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ExperienceItemOrderByRelevanceInput = {
+  fields: Prisma.ExperienceItemOrderByRelevanceFieldEnum | Prisma.ExperienceItemOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ExperienceItemCountOrderByAggregateInput = {
@@ -539,29 +546,7 @@ export type ExperienceItemSelect<ExtArgs extends runtime.Types.Extensions.Intern
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["experienceItem"]>
 
-export type ExperienceItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  role?: boolean
-  company?: boolean
-  period?: boolean
-  description?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["experienceItem"]>
 
-export type ExperienceItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  role?: boolean
-  company?: boolean
-  period?: boolean
-  description?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["experienceItem"]>
 
 export type ExperienceItemSelectScalar = {
   id?: boolean
@@ -576,12 +561,6 @@ export type ExperienceItemSelectScalar = {
 
 export type ExperienceItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerId" | "role" | "company" | "period" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["experienceItem"]>
 export type ExperienceItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type ExperienceItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type ExperienceItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }
 
@@ -717,30 +696,6 @@ export interface ExperienceItemDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends ExperienceItemCreateManyArgs>(args?: Prisma.SelectSubset<T, ExperienceItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many ExperienceItems and returns the data saved in the database.
-   * @param {ExperienceItemCreateManyAndReturnArgs} args - Arguments to create many ExperienceItems.
-   * @example
-   * // Create many ExperienceItems
-   * const experienceItem = await prisma.experienceItem.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many ExperienceItems and only return the `id`
-   * const experienceItemWithIdOnly = await prisma.experienceItem.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ExperienceItemCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ExperienceItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExperienceItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a ExperienceItem.
    * @param {ExperienceItemDeleteArgs} args - Arguments to delete one ExperienceItem.
    * @example
@@ -803,36 +758,6 @@ export interface ExperienceItemDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends ExperienceItemUpdateManyArgs>(args: Prisma.SelectSubset<T, ExperienceItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more ExperienceItems and returns the data updated in the database.
-   * @param {ExperienceItemUpdateManyAndReturnArgs} args - Arguments to update many ExperienceItems.
-   * @example
-   * // Update many ExperienceItems
-   * const experienceItem = await prisma.experienceItem.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more ExperienceItems and only return the `id`
-   * const experienceItemWithIdOnly = await prisma.experienceItem.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ExperienceItemUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ExperienceItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ExperienceItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ExperienceItem.
@@ -1269,29 +1194,6 @@ export type ExperienceItemCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * ExperienceItem createManyAndReturn
- */
-export type ExperienceItemCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ExperienceItem
-   */
-  select?: Prisma.ExperienceItemSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ExperienceItem
-   */
-  omit?: Prisma.ExperienceItemOmit<ExtArgs> | null
-  /**
-   * The data used to create many ExperienceItems.
-   */
-  data: Prisma.ExperienceItemCreateManyInput | Prisma.ExperienceItemCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ExperienceItemIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * ExperienceItem update
  */
 export type ExperienceItemUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1333,36 +1235,6 @@ export type ExperienceItemUpdateManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many ExperienceItems to update.
    */
   limit?: number
-}
-
-/**
- * ExperienceItem updateManyAndReturn
- */
-export type ExperienceItemUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ExperienceItem
-   */
-  select?: Prisma.ExperienceItemSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ExperienceItem
-   */
-  omit?: Prisma.ExperienceItemOmit<ExtArgs> | null
-  /**
-   * The data used to update ExperienceItems.
-   */
-  data: Prisma.XOR<Prisma.ExperienceItemUpdateManyMutationInput, Prisma.ExperienceItemUncheckedUpdateManyInput>
-  /**
-   * Filter which ExperienceItems to update
-   */
-  where?: Prisma.ExperienceItemWhereInput
-  /**
-   * Limit how many ExperienceItems to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ExperienceItemIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

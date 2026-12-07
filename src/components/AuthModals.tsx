@@ -32,34 +32,6 @@ export const AuthModals: React.FC = () => {
 
   if (!isAuthModalOpen) return null;
 
-  const handleQuickDemoLogin = async (role: 'freelancer' | 'admin') => {
-    if (role === 'freelancer') {
-      setLoginEmail('julian@findworker.io');
-      setLoginPassword('freelancer123');
-      const res = await login('julian@findworker.io', 'freelancer123');
-      if (res.success) {
-        refreshUser();
-        closeAuthModal();
-        showToast('Signed in successfully as Julian Vance');
-        router.push('/dashboard');
-      } else {
-        showToast(res.message || 'Login failed.');
-      }
-    } else {
-      setLoginEmail('admin@findworker.io');
-      setLoginPassword('admin123');
-      const res = await login('admin@findworker.io', 'admin123');
-      if (res.success) {
-        refreshUser();
-        closeAuthModal();
-        showToast('Signed in successfully as Platform Administrator');
-        router.push('/admin');
-      } else {
-        showToast(res.message || 'Login failed.');
-      }
-    }
-  };
-
   const handleLoginSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoginError('');
@@ -142,51 +114,6 @@ export const AuthModals: React.FC = () => {
               <p style={{ fontSize: '0.88rem', color: 'var(--color-secondary-muted)', marginBottom: '24px' }}>
                 Access your specialist profile, portfolio galleries, and direct client inquiries.
               </p>
-
-              {/* 1-Click Demo Access Helper */}
-              <div
-                style={{
-                  background: '#FAFAFA',
-                  border: '1px solid var(--color-border)',
-                  borderRadius: 'var(--radius-md)',
-                  padding: '12px 14px',
-                  marginBottom: '18px'
-                }}
-              >
-                <span
-                  style={{
-                    fontSize: '0.72rem',
-                    fontWeight: 700,
-                    color: 'var(--color-secondary-muted)',
-                    textTransform: 'uppercase',
-                    letterSpacing: '0.05em',
-                    display: 'block',
-                    marginBottom: '6px'
-                  }}
-                >
-                  ⚡ Instant 1-Click Demo Login:
-                </span>
-                <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm quick-demo-login-btn"
-                    data-role="freelancer"
-                    style={{ fontSize: '0.78rem', padding: '5px 10px', background: '#FFFFFF' }}
-                    onClick={() => handleQuickDemoLogin('freelancer')}
-                  >
-                    👤 Freelancer (Julian)
-                  </button>
-                  <button
-                    type="button"
-                    className="btn btn-outline btn-sm quick-demo-login-btn"
-                    data-role="admin"
-                    style={{ fontSize: '0.78rem', padding: '5px 10px', background: '#FFFFFF', color: '#854CFF' }}
-                    onClick={() => handleQuickDemoLogin('admin')}
-                  >
-                    🛡️ Admin Portal (Different Sign In)
-                  </button>
-                </div>
-              </div>
 
               {loginError && (
                 <div

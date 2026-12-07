@@ -199,6 +199,7 @@ export type PlatformClickOrderByWithRelationInput = {
   ipAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   deviceId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  _relevance?: Prisma.PlatformClickOrderByRelevanceInput
 }
 
 export type PlatformClickWhereUniqueInput = Prisma.AtLeast<{
@@ -300,6 +301,12 @@ export type PlatformClickUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+export type PlatformClickOrderByRelevanceInput = {
+  fields: Prisma.PlatformClickOrderByRelevanceFieldEnum | Prisma.PlatformClickOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
+}
+
 export type PlatformClickCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
@@ -338,23 +345,7 @@ export type PlatformClickSelect<ExtArgs extends runtime.Types.Extensions.Interna
   createdAt?: boolean
 }, ExtArgs["result"]["platformClick"]>
 
-export type PlatformClickSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  platformName?: boolean
-  ipAddress?: boolean
-  deviceId?: boolean
-  createdAt?: boolean
-}, ExtArgs["result"]["platformClick"]>
 
-export type PlatformClickSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  platformName?: boolean
-  ipAddress?: boolean
-  deviceId?: boolean
-  createdAt?: boolean
-}, ExtArgs["result"]["platformClick"]>
 
 export type PlatformClickSelectScalar = {
   id?: boolean
@@ -495,30 +486,6 @@ export interface PlatformClickDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends PlatformClickCreateManyArgs>(args?: Prisma.SelectSubset<T, PlatformClickCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlatformClicks and returns the data saved in the database.
-   * @param {PlatformClickCreateManyAndReturnArgs} args - Arguments to create many PlatformClicks.
-   * @example
-   * // Create many PlatformClicks
-   * const platformClick = await prisma.platformClick.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlatformClicks and only return the `id`
-   * const platformClickWithIdOnly = await prisma.platformClick.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlatformClickCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlatformClickCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformClickPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlatformClick.
    * @param {PlatformClickDeleteArgs} args - Arguments to delete one PlatformClick.
    * @example
@@ -581,36 +548,6 @@ export interface PlatformClickDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends PlatformClickUpdateManyArgs>(args: Prisma.SelectSubset<T, PlatformClickUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlatformClicks and returns the data updated in the database.
-   * @param {PlatformClickUpdateManyAndReturnArgs} args - Arguments to update many PlatformClicks.
-   * @example
-   * // Update many PlatformClicks
-   * const platformClick = await prisma.platformClick.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlatformClicks and only return the `id`
-   * const platformClickWithIdOnly = await prisma.platformClick.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlatformClickUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlatformClickUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformClickPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlatformClick.
@@ -1020,25 +957,6 @@ export type PlatformClickCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * PlatformClick createManyAndReturn
- */
-export type PlatformClickCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformClick
-   */
-  select?: Prisma.PlatformClickSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformClick
-   */
-  omit?: Prisma.PlatformClickOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlatformClicks.
-   */
-  data: Prisma.PlatformClickCreateManyInput | Prisma.PlatformClickCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * PlatformClick update
  */
 export type PlatformClickUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1064,32 +982,6 @@ export type PlatformClickUpdateArgs<ExtArgs extends runtime.Types.Extensions.Int
  * PlatformClick updateMany
  */
 export type PlatformClickUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update PlatformClicks.
-   */
-  data: Prisma.XOR<Prisma.PlatformClickUpdateManyMutationInput, Prisma.PlatformClickUncheckedUpdateManyInput>
-  /**
-   * Filter which PlatformClicks to update
-   */
-  where?: Prisma.PlatformClickWhereInput
-  /**
-   * Limit how many PlatformClicks to update.
-   */
-  limit?: number
-}
-
-/**
- * PlatformClick updateManyAndReturn
- */
-export type PlatformClickUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformClick
-   */
-  select?: Prisma.PlatformClickSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformClick
-   */
-  omit?: Prisma.PlatformClickOmit<ExtArgs> | null
   /**
    * The data used to update PlatformClicks.
    */

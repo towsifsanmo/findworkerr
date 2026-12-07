@@ -273,7 +273,7 @@ export type ArticleGroupByOutputType = {
   caption: string
   toc: runtime.JsonValue
   proseHtml: string
-  tags: string[]
+  tags: runtime.JsonValue
   status: string
   authorId: string | null
   userId: string | null
@@ -318,7 +318,7 @@ export type ArticleWhereInput = {
   caption?: Prisma.StringFilter<"Article"> | string
   toc?: Prisma.JsonFilter<"Article">
   proseHtml?: Prisma.StringFilter<"Article"> | string
-  tags?: Prisma.StringNullableListFilter<"Article">
+  tags?: Prisma.JsonFilter<"Article">
   status?: Prisma.StringFilter<"Article"> | string
   authorId?: Prisma.StringNullableFilter<"Article"> | string | null
   userId?: Prisma.StringNullableFilter<"Article"> | string | null
@@ -350,6 +350,7 @@ export type ArticleOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   author?: Prisma.WorkerProfileOrderByWithRelationInput
   userAuthor?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.ArticleOrderByRelevanceInput
 }
 
 export type ArticleWhereUniqueInput = Prisma.AtLeast<{
@@ -369,7 +370,7 @@ export type ArticleWhereUniqueInput = Prisma.AtLeast<{
   caption?: Prisma.StringFilter<"Article"> | string
   toc?: Prisma.JsonFilter<"Article">
   proseHtml?: Prisma.StringFilter<"Article"> | string
-  tags?: Prisma.StringNullableListFilter<"Article">
+  tags?: Prisma.JsonFilter<"Article">
   status?: Prisma.StringFilter<"Article"> | string
   authorId?: Prisma.StringNullableFilter<"Article"> | string | null
   userId?: Prisma.StringNullableFilter<"Article"> | string | null
@@ -423,7 +424,7 @@ export type ArticleScalarWhereWithAggregatesInput = {
   caption?: Prisma.StringWithAggregatesFilter<"Article"> | string
   toc?: Prisma.JsonWithAggregatesFilter<"Article">
   proseHtml?: Prisma.StringWithAggregatesFilter<"Article"> | string
-  tags?: Prisma.StringNullableListFilter<"Article">
+  tags?: Prisma.JsonWithAggregatesFilter<"Article">
   status?: Prisma.StringWithAggregatesFilter<"Article"> | string
   authorId?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
   userId?: Prisma.StringNullableWithAggregatesFilter<"Article"> | string | null
@@ -445,7 +446,7 @@ export type ArticleCreateInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -467,7 +468,7 @@ export type ArticleUncheckedCreateInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   authorId?: string | null
   userId?: string | null
@@ -489,7 +490,7 @@ export type ArticleUpdateInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -511,7 +512,7 @@ export type ArticleUncheckedUpdateInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -533,7 +534,7 @@ export type ArticleCreateManyInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   authorId?: string | null
   userId?: string | null
@@ -555,7 +556,7 @@ export type ArticleUpdateManyMutationInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -575,7 +576,7 @@ export type ArticleUncheckedUpdateManyInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -591,6 +592,12 @@ export type ArticleListRelationFilter = {
 
 export type ArticleOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ArticleOrderByRelevanceInput = {
+  fields: Prisma.ArticleOrderByRelevanceFieldEnum | Prisma.ArticleOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ArticleCountOrderByAggregateInput = {
@@ -749,15 +756,6 @@ export type ArticleUncheckedUpdateManyWithoutAuthorNestedInput = {
   deleteMany?: Prisma.ArticleScalarWhereInput | Prisma.ArticleScalarWhereInput[]
 }
 
-export type ArticleCreatetagsInput = {
-  set: string[]
-}
-
-export type ArticleUpdatetagsInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
 export type ArticleCreateWithoutUserAuthorInput = {
   id: string
   slug: string
@@ -772,7 +770,7 @@ export type ArticleCreateWithoutUserAuthorInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -793,7 +791,7 @@ export type ArticleUncheckedCreateWithoutUserAuthorInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   authorId?: string | null
   createdAt?: Date | string
@@ -843,7 +841,7 @@ export type ArticleScalarWhereInput = {
   caption?: Prisma.StringFilter<"Article"> | string
   toc?: Prisma.JsonFilter<"Article">
   proseHtml?: Prisma.StringFilter<"Article"> | string
-  tags?: Prisma.StringNullableListFilter<"Article">
+  tags?: Prisma.JsonFilter<"Article">
   status?: Prisma.StringFilter<"Article"> | string
   authorId?: Prisma.StringNullableFilter<"Article"> | string | null
   userId?: Prisma.StringNullableFilter<"Article"> | string | null
@@ -865,7 +863,7 @@ export type ArticleCreateWithoutAuthorInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -886,7 +884,7 @@ export type ArticleUncheckedCreateWithoutAuthorInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   userId?: string | null
   createdAt?: Date | string
@@ -933,7 +931,7 @@ export type ArticleCreateManyUserAuthorInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   authorId?: string | null
   createdAt?: Date | string
@@ -954,7 +952,7 @@ export type ArticleUpdateWithoutUserAuthorInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -975,7 +973,7 @@ export type ArticleUncheckedUpdateWithoutUserAuthorInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -996,7 +994,7 @@ export type ArticleUncheckedUpdateManyWithoutUserAuthorInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   authorId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1017,7 +1015,7 @@ export type ArticleCreateManyAuthorInput = {
   caption: string
   toc: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml: string
-  tags?: Prisma.ArticleCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: string
   userId?: string | null
   createdAt?: Date | string
@@ -1038,7 +1036,7 @@ export type ArticleUpdateWithoutAuthorInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1059,7 +1057,7 @@ export type ArticleUncheckedUpdateWithoutAuthorInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1080,7 +1078,7 @@ export type ArticleUncheckedUpdateManyWithoutAuthorInput = {
   caption?: Prisma.StringFieldUpdateOperationsInput | string
   toc?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   proseHtml?: Prisma.StringFieldUpdateOperationsInput | string
-  tags?: Prisma.ArticleUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   status?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1113,53 +1111,7 @@ export type ArticleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   userAuthor?: boolean | Prisma.Article$userAuthorArgs<ExtArgs>
 }, ExtArgs["result"]["article"]>
 
-export type ArticleSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  slug?: boolean
-  title?: boolean
-  standfirst?: boolean
-  category?: boolean
-  date?: boolean
-  readTime?: boolean
-  readMinutes?: boolean
-  claps?: boolean
-  heroImage?: boolean
-  caption?: boolean
-  toc?: boolean
-  proseHtml?: boolean
-  tags?: boolean
-  status?: boolean
-  authorId?: boolean
-  userId?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  author?: boolean | Prisma.Article$authorArgs<ExtArgs>
-  userAuthor?: boolean | Prisma.Article$userAuthorArgs<ExtArgs>
-}, ExtArgs["result"]["article"]>
 
-export type ArticleSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  slug?: boolean
-  title?: boolean
-  standfirst?: boolean
-  category?: boolean
-  date?: boolean
-  readTime?: boolean
-  readMinutes?: boolean
-  claps?: boolean
-  heroImage?: boolean
-  caption?: boolean
-  toc?: boolean
-  proseHtml?: boolean
-  tags?: boolean
-  status?: boolean
-  authorId?: boolean
-  userId?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  author?: boolean | Prisma.Article$authorArgs<ExtArgs>
-  userAuthor?: boolean | Prisma.Article$userAuthorArgs<ExtArgs>
-}, ExtArgs["result"]["article"]>
 
 export type ArticleSelectScalar = {
   id?: boolean
@@ -1188,14 +1140,6 @@ export type ArticleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   author?: boolean | Prisma.Article$authorArgs<ExtArgs>
   userAuthor?: boolean | Prisma.Article$userAuthorArgs<ExtArgs>
 }
-export type ArticleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.Article$authorArgs<ExtArgs>
-  userAuthor?: boolean | Prisma.Article$userAuthorArgs<ExtArgs>
-}
-export type ArticleIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  author?: boolean | Prisma.Article$authorArgs<ExtArgs>
-  userAuthor?: boolean | Prisma.Article$userAuthorArgs<ExtArgs>
-}
 
 export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Article"
@@ -1217,7 +1161,7 @@ export type $ArticlePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     caption: string
     toc: runtime.JsonValue
     proseHtml: string
-    tags: string[]
+    tags: runtime.JsonValue
     status: string
     authorId: string | null
     userId: string | null
@@ -1341,30 +1285,6 @@ export interface ArticleDelegate<ExtArgs extends runtime.Types.Extensions.Intern
   createMany<T extends ArticleCreateManyArgs>(args?: Prisma.SelectSubset<T, ArticleCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Articles and returns the data saved in the database.
-   * @param {ArticleCreateManyAndReturnArgs} args - Arguments to create many Articles.
-   * @example
-   * // Create many Articles
-   * const article = await prisma.article.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Articles and only return the `id`
-   * const articleWithIdOnly = await prisma.article.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ArticleCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ArticleCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Article.
    * @param {ArticleDeleteArgs} args - Arguments to delete one Article.
    * @example
@@ -1427,36 +1347,6 @@ export interface ArticleDelegate<ExtArgs extends runtime.Types.Extensions.Intern
    * 
    */
   updateMany<T extends ArticleUpdateManyArgs>(args: Prisma.SelectSubset<T, ArticleUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Articles and returns the data updated in the database.
-   * @param {ArticleUpdateManyAndReturnArgs} args - Arguments to update many Articles.
-   * @example
-   * // Update many Articles
-   * const article = await prisma.article.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Articles and only return the `id`
-   * const articleWithIdOnly = await prisma.article.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ArticleUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ArticleUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ArticlePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Article.
@@ -1661,7 +1551,7 @@ export interface ArticleFieldRefs {
   readonly caption: Prisma.FieldRef<"Article", 'String'>
   readonly toc: Prisma.FieldRef<"Article", 'Json'>
   readonly proseHtml: Prisma.FieldRef<"Article", 'String'>
-  readonly tags: Prisma.FieldRef<"Article", 'String[]'>
+  readonly tags: Prisma.FieldRef<"Article", 'Json'>
   readonly status: Prisma.FieldRef<"Article", 'String'>
   readonly authorId: Prisma.FieldRef<"Article", 'String'>
   readonly userId: Prisma.FieldRef<"Article", 'String'>
@@ -1905,29 +1795,6 @@ export type ArticleCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
 }
 
 /**
- * Article createManyAndReturn
- */
-export type ArticleCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Article
-   */
-  select?: Prisma.ArticleSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Article
-   */
-  omit?: Prisma.ArticleOmit<ExtArgs> | null
-  /**
-   * The data used to create many Articles.
-   */
-  data: Prisma.ArticleCreateManyInput | Prisma.ArticleCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ArticleIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Article update
  */
 export type ArticleUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1969,36 +1836,6 @@ export type ArticleUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Articles to update.
    */
   limit?: number
-}
-
-/**
- * Article updateManyAndReturn
- */
-export type ArticleUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Article
-   */
-  select?: Prisma.ArticleSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Article
-   */
-  omit?: Prisma.ArticleOmit<ExtArgs> | null
-  /**
-   * The data used to update Articles.
-   */
-  data: Prisma.XOR<Prisma.ArticleUpdateManyMutationInput, Prisma.ArticleUncheckedUpdateManyInput>
-  /**
-   * Filter which Articles to update
-   */
-  where?: Prisma.ArticleWhereInput
-  /**
-   * Limit how many Articles to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ArticleIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

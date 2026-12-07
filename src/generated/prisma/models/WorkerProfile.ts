@@ -350,8 +350,8 @@ export type WorkerProfileGroupByOutputType = {
   website: string | null
   bio: string
   about: string | null
-  skills: string[]
-  certifications: string[]
+  skills: runtime.JsonValue
+  certifications: runtime.JsonValue
   guarantee: string | null
   status: string
   featured: boolean
@@ -405,8 +405,8 @@ export type WorkerProfileWhereInput = {
   website?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   bio?: Prisma.StringFilter<"WorkerProfile"> | string
   about?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
-  skills?: Prisma.StringNullableListFilter<"WorkerProfile">
-  certifications?: Prisma.StringNullableListFilter<"WorkerProfile">
+  skills?: Prisma.JsonFilter<"WorkerProfile">
+  certifications?: Prisma.JsonFilter<"WorkerProfile">
   guarantee?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   status?: Prisma.StringFilter<"WorkerProfile"> | string
   featured?: Prisma.BoolFilter<"WorkerProfile"> | boolean
@@ -458,6 +458,7 @@ export type WorkerProfileOrderByWithRelationInput = {
   portfolio?: Prisma.PortfolioItemOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.WorkerProfileOrderByRelevanceInput
 }
 
 export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
@@ -486,8 +487,8 @@ export type WorkerProfileWhereUniqueInput = Prisma.AtLeast<{
   website?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   bio?: Prisma.StringFilter<"WorkerProfile"> | string
   about?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
-  skills?: Prisma.StringNullableListFilter<"WorkerProfile">
-  certifications?: Prisma.StringNullableListFilter<"WorkerProfile">
+  skills?: Prisma.JsonFilter<"WorkerProfile">
+  certifications?: Prisma.JsonFilter<"WorkerProfile">
   guarantee?: Prisma.StringNullableFilter<"WorkerProfile"> | string | null
   status?: Prisma.StringFilter<"WorkerProfile"> | string
   featured?: Prisma.BoolFilter<"WorkerProfile"> | boolean
@@ -565,8 +566,8 @@ export type WorkerProfileScalarWhereWithAggregatesInput = {
   website?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
   bio?: Prisma.StringWithAggregatesFilter<"WorkerProfile"> | string
   about?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
-  skills?: Prisma.StringNullableListFilter<"WorkerProfile">
-  certifications?: Prisma.StringNullableListFilter<"WorkerProfile">
+  skills?: Prisma.JsonWithAggregatesFilter<"WorkerProfile">
+  certifications?: Prisma.JsonWithAggregatesFilter<"WorkerProfile">
   guarantee?: Prisma.StringNullableWithAggregatesFilter<"WorkerProfile"> | string | null
   status?: Prisma.StringWithAggregatesFilter<"WorkerProfile"> | string
   featured?: Prisma.BoolWithAggregatesFilter<"WorkerProfile"> | boolean
@@ -597,8 +598,8 @@ export type WorkerProfileCreateInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -636,8 +637,8 @@ export type WorkerProfileUncheckedCreateInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -675,8 +676,8 @@ export type WorkerProfileUpdateInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -714,8 +715,8 @@ export type WorkerProfileUncheckedUpdateInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -753,8 +754,8 @@ export type WorkerProfileCreateManyInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -785,8 +786,8 @@ export type WorkerProfileUpdateManyMutationInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -817,8 +818,8 @@ export type WorkerProfileUncheckedUpdateManyInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -831,12 +832,10 @@ export type WorkerProfileNullableScalarRelationFilter = {
   isNot?: Prisma.WorkerProfileWhereInput | null
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
+export type WorkerProfileOrderByRelevanceInput = {
+  fields: Prisma.WorkerProfileOrderByRelevanceFieldEnum | Prisma.WorkerProfileOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type WorkerProfileCountOrderByAggregateInput = {
@@ -966,14 +965,6 @@ export type WorkerProfileUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.WorkerProfileUpdateToOneWithWhereWithoutUserInput, Prisma.WorkerProfileUpdateWithoutUserInput>, Prisma.WorkerProfileUncheckedUpdateWithoutUserInput>
 }
 
-export type WorkerProfileCreateskillsInput = {
-  set: string[]
-}
-
-export type WorkerProfileCreatecertificationsInput = {
-  set: string[]
-}
-
 export type FloatFieldUpdateOperationsInput = {
   set?: number
   increment?: number
@@ -988,16 +979,6 @@ export type IntFieldUpdateOperationsInput = {
   decrement?: number
   multiply?: number
   divide?: number
-}
-
-export type WorkerProfileUpdateskillsInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
-export type WorkerProfileUpdatecertificationsInput = {
-  set?: string[]
-  push?: string | string[]
 }
 
 export type WorkerProfileCreateNestedOneWithoutPlatformsInput = {
@@ -1109,8 +1090,8 @@ export type WorkerProfileCreateWithoutUserInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1147,8 +1128,8 @@ export type WorkerProfileUncheckedCreateWithoutUserInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1201,8 +1182,8 @@ export type WorkerProfileUpdateWithoutUserInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1239,8 +1220,8 @@ export type WorkerProfileUncheckedUpdateWithoutUserInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1277,8 +1258,8 @@ export type WorkerProfileCreateWithoutPlatformsInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1315,8 +1296,8 @@ export type WorkerProfileUncheckedCreateWithoutPlatformsInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1369,8 +1350,8 @@ export type WorkerProfileUpdateWithoutPlatformsInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1407,8 +1388,8 @@ export type WorkerProfileUncheckedUpdateWithoutPlatformsInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1445,8 +1426,8 @@ export type WorkerProfileCreateWithoutPortfolioInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1483,8 +1464,8 @@ export type WorkerProfileUncheckedCreateWithoutPortfolioInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1537,8 +1518,8 @@ export type WorkerProfileUpdateWithoutPortfolioInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1575,8 +1556,8 @@ export type WorkerProfileUncheckedUpdateWithoutPortfolioInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1613,8 +1594,8 @@ export type WorkerProfileCreateWithoutExperienceInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1651,8 +1632,8 @@ export type WorkerProfileUncheckedCreateWithoutExperienceInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1705,8 +1686,8 @@ export type WorkerProfileUpdateWithoutExperienceInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1743,8 +1724,8 @@ export type WorkerProfileUncheckedUpdateWithoutExperienceInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1781,8 +1762,8 @@ export type WorkerProfileCreateWithoutReviewsInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1819,8 +1800,8 @@ export type WorkerProfileUncheckedCreateWithoutReviewsInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1873,8 +1854,8 @@ export type WorkerProfileUpdateWithoutReviewsInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1911,8 +1892,8 @@ export type WorkerProfileUncheckedUpdateWithoutReviewsInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -1949,8 +1930,8 @@ export type WorkerProfileCreateWithoutArticlesInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -1987,8 +1968,8 @@ export type WorkerProfileUncheckedCreateWithoutArticlesInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -2041,8 +2022,8 @@ export type WorkerProfileUpdateWithoutArticlesInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2079,8 +2060,8 @@ export type WorkerProfileUncheckedUpdateWithoutArticlesInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2117,8 +2098,8 @@ export type WorkerProfileCreateWithoutInquiriesInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -2155,8 +2136,8 @@ export type WorkerProfileUncheckedCreateWithoutInquiriesInput = {
   website?: string | null
   bio: string
   about?: string | null
-  skills?: Prisma.WorkerProfileCreateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileCreatecertificationsInput | string[]
+  skills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: string | null
   status?: string
   featured?: boolean
@@ -2209,8 +2190,8 @@ export type WorkerProfileUpdateWithoutInquiriesInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2247,8 +2228,8 @@ export type WorkerProfileUncheckedUpdateWithoutInquiriesInput = {
   website?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   bio?: Prisma.StringFieldUpdateOperationsInput | string
   about?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  skills?: Prisma.WorkerProfileUpdateskillsInput | string[]
-  certifications?: Prisma.WorkerProfileUpdatecertificationsInput | string[]
+  skills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   guarantee?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.StringFieldUpdateOperationsInput | string
   featured?: Prisma.BoolFieldUpdateOperationsInput | boolean
@@ -2378,69 +2359,7 @@ export type WorkerProfileSelect<ExtArgs extends runtime.Types.Extensions.Interna
   _count?: boolean | Prisma.WorkerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["workerProfile"]>
 
-export type WorkerProfileSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  name?: boolean
-  trade?: boolean
-  craftTitle?: boolean
-  image?: boolean
-  badge?: boolean
-  badgeLabel?: boolean
-  rating?: boolean
-  reviewsCount?: boolean
-  hourlyRate?: boolean
-  location?: boolean
-  experienceYears?: boolean
-  availability?: boolean
-  instantBooking?: boolean
-  workPreference?: boolean
-  responseTime?: boolean
-  language?: boolean
-  email?: boolean
-  phone?: boolean
-  website?: boolean
-  bio?: boolean
-  about?: boolean
-  skills?: boolean
-  certifications?: boolean
-  guarantee?: boolean
-  status?: boolean
-  featured?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["workerProfile"]>
 
-export type WorkerProfileSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  name?: boolean
-  trade?: boolean
-  craftTitle?: boolean
-  image?: boolean
-  badge?: boolean
-  badgeLabel?: boolean
-  rating?: boolean
-  reviewsCount?: boolean
-  hourlyRate?: boolean
-  location?: boolean
-  experienceYears?: boolean
-  availability?: boolean
-  instantBooking?: boolean
-  workPreference?: boolean
-  responseTime?: boolean
-  language?: boolean
-  email?: boolean
-  phone?: boolean
-  website?: boolean
-  bio?: boolean
-  about?: boolean
-  skills?: boolean
-  certifications?: boolean
-  guarantee?: boolean
-  status?: boolean
-  featured?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-}, ExtArgs["result"]["workerProfile"]>
 
 export type WorkerProfileSelectScalar = {
   id?: boolean
@@ -2485,8 +2404,6 @@ export type WorkerProfileInclude<ExtArgs extends runtime.Types.Extensions.Intern
   user?: boolean | Prisma.WorkerProfile$userArgs<ExtArgs>
   _count?: boolean | Prisma.WorkerProfileCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type WorkerProfileIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type WorkerProfileIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $WorkerProfilePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "WorkerProfile"
@@ -2522,8 +2439,8 @@ export type $WorkerProfilePayload<ExtArgs extends runtime.Types.Extensions.Inter
     website: string | null
     bio: string
     about: string | null
-    skills: string[]
-    certifications: string[]
+    skills: runtime.JsonValue
+    certifications: runtime.JsonValue
     guarantee: string | null
     status: string
     featured: boolean
@@ -2647,30 +2564,6 @@ export interface WorkerProfileDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends WorkerProfileCreateManyArgs>(args?: Prisma.SelectSubset<T, WorkerProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many WorkerProfiles and returns the data saved in the database.
-   * @param {WorkerProfileCreateManyAndReturnArgs} args - Arguments to create many WorkerProfiles.
-   * @example
-   * // Create many WorkerProfiles
-   * const workerProfile = await prisma.workerProfile.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many WorkerProfiles and only return the `id`
-   * const workerProfileWithIdOnly = await prisma.workerProfile.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends WorkerProfileCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, WorkerProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkerProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a WorkerProfile.
    * @param {WorkerProfileDeleteArgs} args - Arguments to delete one WorkerProfile.
    * @example
@@ -2733,36 +2626,6 @@ export interface WorkerProfileDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends WorkerProfileUpdateManyArgs>(args: Prisma.SelectSubset<T, WorkerProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more WorkerProfiles and returns the data updated in the database.
-   * @param {WorkerProfileUpdateManyAndReturnArgs} args - Arguments to update many WorkerProfiles.
-   * @example
-   * // Update many WorkerProfiles
-   * const workerProfile = await prisma.workerProfile.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more WorkerProfiles and only return the `id`
-   * const workerProfileWithIdOnly = await prisma.workerProfile.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends WorkerProfileUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, WorkerProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$WorkerProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one WorkerProfile.
@@ -2981,8 +2844,8 @@ export interface WorkerProfileFieldRefs {
   readonly website: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly bio: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly about: Prisma.FieldRef<"WorkerProfile", 'String'>
-  readonly skills: Prisma.FieldRef<"WorkerProfile", 'String[]'>
-  readonly certifications: Prisma.FieldRef<"WorkerProfile", 'String[]'>
+  readonly skills: Prisma.FieldRef<"WorkerProfile", 'Json'>
+  readonly certifications: Prisma.FieldRef<"WorkerProfile", 'Json'>
   readonly guarantee: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly status: Prisma.FieldRef<"WorkerProfile", 'String'>
   readonly featured: Prisma.FieldRef<"WorkerProfile", 'Boolean'>
@@ -3226,25 +3089,6 @@ export type WorkerProfileCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * WorkerProfile createManyAndReturn
- */
-export type WorkerProfileCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the WorkerProfile
-   */
-  select?: Prisma.WorkerProfileSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the WorkerProfile
-   */
-  omit?: Prisma.WorkerProfileOmit<ExtArgs> | null
-  /**
-   * The data used to create many WorkerProfiles.
-   */
-  data: Prisma.WorkerProfileCreateManyInput | Prisma.WorkerProfileCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * WorkerProfile update
  */
 export type WorkerProfileUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -3274,32 +3118,6 @@ export type WorkerProfileUpdateArgs<ExtArgs extends runtime.Types.Extensions.Int
  * WorkerProfile updateMany
  */
 export type WorkerProfileUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update WorkerProfiles.
-   */
-  data: Prisma.XOR<Prisma.WorkerProfileUpdateManyMutationInput, Prisma.WorkerProfileUncheckedUpdateManyInput>
-  /**
-   * Filter which WorkerProfiles to update
-   */
-  where?: Prisma.WorkerProfileWhereInput
-  /**
-   * Limit how many WorkerProfiles to update.
-   */
-  limit?: number
-}
-
-/**
- * WorkerProfile updateManyAndReturn
- */
-export type WorkerProfileUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the WorkerProfile
-   */
-  select?: Prisma.WorkerProfileSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the WorkerProfile
-   */
-  omit?: Prisma.WorkerProfileOmit<ExtArgs> | null
   /**
    * The data used to update WorkerProfiles.
    */

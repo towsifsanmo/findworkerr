@@ -1,30 +1,22 @@
 import 'dotenv/config';
-import { Pool } from 'pg';
-import { PrismaPg } from '@prisma/adapter-pg';
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '@/generated/prisma/client';
 
-
 const connectionString =
-  process.env.DATABASE_URL;
+  process.env.DATABASE_URL || 'mysql://root:@127.0.0.1:3306/findworker';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
-  pgPool: Pool | undefined;
   __connStr: string | undefined;
 };
 
-// If previously cached pool was created with a different or obsolete connection string, reset it
-if (globalForPrisma.pgPool && globalForPrisma.__connStr !== connectionString) {
-  try {
-    globalForPrisma.pgPool.end();
-  } catch (e) {}
-  globalForPrisma.pgPool = undefined;
+// If previously cached client was created with a different connection string, reset it
+if (globalForPrisma.prisma && globalForPrisma.__connStr !== connectionString) {
   globalForPrisma.prisma = undefined;
 }
 globalForPrisma.__connStr = connectionString;
 
-export const pool = globalForPrisma.pgPool ?? new Pool({ connectionString });
-const adapter = new PrismaPg(pool);
+const adapter = new PrismaMariaDb(connectionString);
 
 export const prisma =
   globalForPrisma.prisma ??
@@ -35,8 +27,6 @@ export const prisma =
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
-  globalForPrisma.pgPool = pool;
 }
 
 export default prisma;
-

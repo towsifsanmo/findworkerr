@@ -30,9 +30,11 @@ import {
   apiDeleteVisitor,
 } from '@/lib/api-client';
 import {
-  getCurrentUser,
+  getCurrentAdmin,
+  setCurrentAdminSession,
+  syncAdminSessionFromBackend,
+  adminLogout,
   updateAdminCredentials,
-  setCurrentSession,
 } from '@/lib/auth';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
@@ -181,15 +183,16 @@ export default function AdminPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [settingsFeedback, setSettingsFeedback] = useState<{ type: 'success' | 'error'; msg: string } | null>(null);
 
-  // Load Admin Data & Verify
+  // Load Admin Data & Verify against dedicated Admin table
   useEffect(() => {
     const verifyAndLoad = async () => {
-      let u = getCurrentUser();
-      const backendUser = await apiGetCurrentUser();
-      if (backendUser && backendUser.role === 'admin') {
-        u = backendUser;
-        setCurrentSession(backendUser);
-      } else if (!u || u.role !== 'admin') {
+      let u = getCurrentAdmin();
+      const backendAdmin = await syncAdminSessionFromBackend();
+      if (backendAdmin && backendAdmin.role === 'admin') {
+        u = backendAdmin;
+        setCurrentAdminSession(backendAdmin);
+      } else {
+        setCurrentAdminSession(null);
         router.push('/admin-login');
         return;
       }
@@ -1183,7 +1186,7 @@ export default function AdminPage() {
                       type="button"
                       className="dash-dropdown-item logout-btn"
                       onClick={() => {
-                        logout('/');
+                        adminLogout('/admin-login');
                       }}
                     >
                       <span>Sign Out</span>

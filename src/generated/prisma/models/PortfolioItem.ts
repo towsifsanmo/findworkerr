@@ -181,7 +181,7 @@ export type PortfolioItemGroupByOutputType = {
   year: string | null
   image: string
   description: string | null
-  tags: string[]
+  tags: runtime.JsonValue
   createdAt: Date
   updatedAt: Date
   _count: PortfolioItemCountAggregateOutputType | null
@@ -215,7 +215,7 @@ export type PortfolioItemWhereInput = {
   year?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   image?: Prisma.StringFilter<"PortfolioItem"> | string
   description?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
-  tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  tags?: Prisma.JsonFilter<"PortfolioItem">
   createdAt?: Prisma.DateTimeFilter<"PortfolioItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PortfolioItem"> | Date | string
   worker?: Prisma.XOR<Prisma.WorkerProfileScalarRelationFilter, Prisma.WorkerProfileWhereInput>
@@ -233,6 +233,7 @@ export type PortfolioItemOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   worker?: Prisma.WorkerProfileOrderByWithRelationInput
+  _relevance?: Prisma.PortfolioItemOrderByRelevanceInput
 }
 
 export type PortfolioItemWhereUniqueInput = Prisma.AtLeast<{
@@ -246,7 +247,7 @@ export type PortfolioItemWhereUniqueInput = Prisma.AtLeast<{
   year?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   image?: Prisma.StringFilter<"PortfolioItem"> | string
   description?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
-  tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  tags?: Prisma.JsonFilter<"PortfolioItem">
   createdAt?: Prisma.DateTimeFilter<"PortfolioItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PortfolioItem"> | Date | string
   worker?: Prisma.XOR<Prisma.WorkerProfileScalarRelationFilter, Prisma.WorkerProfileWhereInput>
@@ -279,7 +280,7 @@ export type PortfolioItemScalarWhereWithAggregatesInput = {
   year?: Prisma.StringNullableWithAggregatesFilter<"PortfolioItem"> | string | null
   image?: Prisma.StringWithAggregatesFilter<"PortfolioItem"> | string
   description?: Prisma.StringNullableWithAggregatesFilter<"PortfolioItem"> | string | null
-  tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  tags?: Prisma.JsonWithAggregatesFilter<"PortfolioItem">
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"PortfolioItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"PortfolioItem"> | Date | string
 }
@@ -291,7 +292,7 @@ export type PortfolioItemCreateInput = {
   year?: string | null
   image: string
   description?: string | null
-  tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
   worker: Prisma.WorkerProfileCreateNestedOneWithoutPortfolioInput
@@ -305,7 +306,7 @@ export type PortfolioItemUncheckedCreateInput = {
   year?: string | null
   image: string
   description?: string | null
-  tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -317,7 +318,7 @@ export type PortfolioItemUpdateInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   worker?: Prisma.WorkerProfileUpdateOneRequiredWithoutPortfolioNestedInput
@@ -331,7 +332,7 @@ export type PortfolioItemUncheckedUpdateInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -344,7 +345,7 @@ export type PortfolioItemCreateManyInput = {
   year?: string | null
   image: string
   description?: string | null
-  tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -356,7 +357,7 @@ export type PortfolioItemUpdateManyMutationInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -369,7 +370,7 @@ export type PortfolioItemUncheckedUpdateManyInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -382,6 +383,12 @@ export type PortfolioItemListRelationFilter = {
 
 export type PortfolioItemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PortfolioItemOrderByRelevanceInput = {
+  fields: Prisma.PortfolioItemOrderByRelevanceFieldEnum | Prisma.PortfolioItemOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PortfolioItemCountOrderByAggregateInput = {
@@ -463,15 +470,6 @@ export type PortfolioItemUncheckedUpdateManyWithoutWorkerNestedInput = {
   deleteMany?: Prisma.PortfolioItemScalarWhereInput | Prisma.PortfolioItemScalarWhereInput[]
 }
 
-export type PortfolioItemCreatetagsInput = {
-  set: string[]
-}
-
-export type PortfolioItemUpdatetagsInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
 export type PortfolioItemCreateWithoutWorkerInput = {
   id?: string
   title: string
@@ -479,7 +477,7 @@ export type PortfolioItemCreateWithoutWorkerInput = {
   year?: string | null
   image: string
   description?: string | null
-  tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -491,7 +489,7 @@ export type PortfolioItemUncheckedCreateWithoutWorkerInput = {
   year?: string | null
   image: string
   description?: string | null
-  tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -533,7 +531,7 @@ export type PortfolioItemScalarWhereInput = {
   year?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
   image?: Prisma.StringFilter<"PortfolioItem"> | string
   description?: Prisma.StringNullableFilter<"PortfolioItem"> | string | null
-  tags?: Prisma.StringNullableListFilter<"PortfolioItem">
+  tags?: Prisma.JsonFilter<"PortfolioItem">
   createdAt?: Prisma.DateTimeFilter<"PortfolioItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PortfolioItem"> | Date | string
 }
@@ -545,7 +543,7 @@ export type PortfolioItemCreateManyWorkerInput = {
   year?: string | null
   image: string
   description?: string | null
-  tags?: Prisma.PortfolioItemCreatetagsInput | string[]
+  tags: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -557,7 +555,7 @@ export type PortfolioItemUpdateWithoutWorkerInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -569,7 +567,7 @@ export type PortfolioItemUncheckedUpdateWithoutWorkerInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -581,7 +579,7 @@ export type PortfolioItemUncheckedUpdateManyWithoutWorkerInput = {
   year?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   image?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  tags?: Prisma.PortfolioItemUpdatetagsInput | string[]
+  tags?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -602,33 +600,7 @@ export type PortfolioItemSelect<ExtArgs extends runtime.Types.Extensions.Interna
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["portfolioItem"]>
 
-export type PortfolioItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  title?: boolean
-  category?: boolean
-  year?: boolean
-  image?: boolean
-  description?: boolean
-  tags?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["portfolioItem"]>
 
-export type PortfolioItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  title?: boolean
-  category?: boolean
-  year?: boolean
-  image?: boolean
-  description?: boolean
-  tags?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["portfolioItem"]>
 
 export type PortfolioItemSelectScalar = {
   id?: boolean
@@ -647,12 +619,6 @@ export type PortfolioItemOmit<ExtArgs extends runtime.Types.Extensions.InternalA
 export type PortfolioItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }
-export type PortfolioItemIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type PortfolioItemIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
 
 export type $PortfolioItemPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PortfolioItem"
@@ -667,7 +633,7 @@ export type $PortfolioItemPayload<ExtArgs extends runtime.Types.Extensions.Inter
     year: string | null
     image: string
     description: string | null
-    tags: string[]
+    tags: runtime.JsonValue
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["portfolioItem"]>
@@ -788,30 +754,6 @@ export interface PortfolioItemDelegate<ExtArgs extends runtime.Types.Extensions.
   createMany<T extends PortfolioItemCreateManyArgs>(args?: Prisma.SelectSubset<T, PortfolioItemCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PortfolioItems and returns the data saved in the database.
-   * @param {PortfolioItemCreateManyAndReturnArgs} args - Arguments to create many PortfolioItems.
-   * @example
-   * // Create many PortfolioItems
-   * const portfolioItem = await prisma.portfolioItem.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PortfolioItems and only return the `id`
-   * const portfolioItemWithIdOnly = await prisma.portfolioItem.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PortfolioItemCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PortfolioItemCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioItemPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PortfolioItem.
    * @param {PortfolioItemDeleteArgs} args - Arguments to delete one PortfolioItem.
    * @example
@@ -874,36 +816,6 @@ export interface PortfolioItemDelegate<ExtArgs extends runtime.Types.Extensions.
    * 
    */
   updateMany<T extends PortfolioItemUpdateManyArgs>(args: Prisma.SelectSubset<T, PortfolioItemUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PortfolioItems and returns the data updated in the database.
-   * @param {PortfolioItemUpdateManyAndReturnArgs} args - Arguments to update many PortfolioItems.
-   * @example
-   * // Update many PortfolioItems
-   * const portfolioItem = await prisma.portfolioItem.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PortfolioItems and only return the `id`
-   * const portfolioItemWithIdOnly = await prisma.portfolioItem.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PortfolioItemUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PortfolioItemUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PortfolioItemPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PortfolioItem.
@@ -1101,7 +1013,7 @@ export interface PortfolioItemFieldRefs {
   readonly year: Prisma.FieldRef<"PortfolioItem", 'String'>
   readonly image: Prisma.FieldRef<"PortfolioItem", 'String'>
   readonly description: Prisma.FieldRef<"PortfolioItem", 'String'>
-  readonly tags: Prisma.FieldRef<"PortfolioItem", 'String[]'>
+  readonly tags: Prisma.FieldRef<"PortfolioItem", 'Json'>
   readonly createdAt: Prisma.FieldRef<"PortfolioItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"PortfolioItem", 'DateTime'>
 }
@@ -1342,29 +1254,6 @@ export type PortfolioItemCreateManyArgs<ExtArgs extends runtime.Types.Extensions
 }
 
 /**
- * PortfolioItem createManyAndReturn
- */
-export type PortfolioItemCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PortfolioItem
-   */
-  select?: Prisma.PortfolioItemSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PortfolioItem
-   */
-  omit?: Prisma.PortfolioItemOmit<ExtArgs> | null
-  /**
-   * The data used to create many PortfolioItems.
-   */
-  data: Prisma.PortfolioItemCreateManyInput | Prisma.PortfolioItemCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PortfolioItemIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PortfolioItem update
  */
 export type PortfolioItemUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1406,36 +1295,6 @@ export type PortfolioItemUpdateManyArgs<ExtArgs extends runtime.Types.Extensions
    * Limit how many PortfolioItems to update.
    */
   limit?: number
-}
-
-/**
- * PortfolioItem updateManyAndReturn
- */
-export type PortfolioItemUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PortfolioItem
-   */
-  select?: Prisma.PortfolioItemSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PortfolioItem
-   */
-  omit?: Prisma.PortfolioItemOmit<ExtArgs> | null
-  /**
-   * The data used to update PortfolioItems.
-   */
-  data: Prisma.XOR<Prisma.PortfolioItemUpdateManyMutationInput, Prisma.PortfolioItemUncheckedUpdateManyInput>
-  /**
-   * Filter which PortfolioItems to update
-   */
-  where?: Prisma.PortfolioItemWhereInput
-  /**
-   * Limit how many PortfolioItems to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PortfolioItemIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

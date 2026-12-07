@@ -39,7 +39,7 @@ export async function POST(req: NextRequest) {
       return errorResponse('Invalid email or password.', 401);
     }
 
-    // 2. Fetch fresh user & profile from PostgreSQL
+    // 2. Fetch fresh user & profile from MySQL (User table only - never Admin)
     const dbUser = await prisma.user.findUnique({
       where: { email: cleanEmail },
       include: {
@@ -49,6 +49,10 @@ export async function POST(req: NextRequest) {
 
     if (!dbUser) {
       return errorResponse('User account not found.', 404);
+    }
+
+    if (dbUser.role === 'admin') {
+      return errorResponse('Administrators must sign in through the Admin Portal.', 403);
     }
 
     if (dbUser.banned) {
@@ -75,6 +79,7 @@ export async function POST(req: NextRequest) {
           bio: 'Independent digital specialist delivering high quality solutions.',
           about: 'Independent digital specialist delivering high quality solutions.',
           skills: ['Web Development', 'System Architecture'],
+          certifications: [],
           status: 'published',
           rating: 5.0,
           reviewsCount: 0,

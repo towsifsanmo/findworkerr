@@ -40,34 +40,6 @@ export const SignInForm: React.FC<SignInFormProps> = ({
     }
   }, [user, redirectOnSuccess, router]);
 
-  // Fast Demo 1-Click Login
-  const handleQuickDemo = async (role: 'freelancer' | 'admin') => {
-    if (role === 'admin') {
-      router.push('/admin-login');
-      return;
-    }
-
-    const demoEmail = 'julian@findworker.io';
-    const demoPass = 'freelancer123';
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError('');
-    setLoading(true);
-
-    const res = await login(demoEmail, demoPass);
-    setLoading(false);
-
-    if (res.success) {
-      refreshUser();
-      showToast('✓ Signed in as Julian Vance (Freelancer)');
-      if (onSuccess) onSuccess();
-      if (redirectOnSuccess) router.push('/dashboard');
-    } else {
-      setError(res.message || 'Authentication error.');
-      showToast(`⚠️ ${res.message || 'Login failed.'}`);
-    }
-  };
-
   const handleForgotPassword = (e: React.MouseEvent) => {
     e.preventDefault();
     showToast('✉️ Password recovery instructions dispatched to your email.');
@@ -243,31 +215,6 @@ export const SignInForm: React.FC<SignInFormProps> = ({
             </button>
           </div>
         </form>
-
-        {/* Demo Fast Access */}
-        <div className="mt-6 pt-5 border-t border-zinc-100">
-          <p className="text-[11px] font-medium text-zinc-400 uppercase tracking-wider mb-2.5 text-center">
-            Demo Credentials
-          </p>
-          <div className="grid grid-cols-2 gap-2">
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('freelancer')}
-              className="px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100/90 border border-zinc-200/80 text-xs font-medium text-zinc-700 hover:text-[#504CFF] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-              <span>Freelancer Demo</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleQuickDemo('admin')}
-              className="px-3 py-1.5 rounded-lg bg-zinc-50 hover:bg-zinc-100/90 border border-zinc-200/80 text-xs font-medium text-zinc-700 hover:text-[#504CFF] transition-all flex items-center justify-center gap-1.5 cursor-pointer"
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
-              <span>Admin Portal</span>
-            </button>
-          </div>
-        </div>
 
         {/* Footer Switch */}
         <div className="mt-6 pt-5 border-t border-zinc-100 text-center text-xs text-zinc-500">

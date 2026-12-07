@@ -280,6 +280,7 @@ export type PlatformLinkOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   worker?: Prisma.WorkerProfileOrderByWithRelationInput
+  _relevance?: Prisma.PlatformLinkOrderByRelevanceInput
 }
 
 export type PlatformLinkWhereUniqueInput = Prisma.AtLeast<{
@@ -441,6 +442,12 @@ export type PlatformLinkListRelationFilter = {
 
 export type PlatformLinkOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type PlatformLinkOrderByRelevanceInput = {
+  fields: Prisma.PlatformLinkOrderByRelevanceFieldEnum | Prisma.PlatformLinkOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PlatformLinkCountOrderByAggregateInput = {
@@ -673,35 +680,7 @@ export type PlatformLinkSelect<ExtArgs extends runtime.Types.Extensions.Internal
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["platformLink"]>
 
-export type PlatformLinkSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  name?: boolean
-  url?: boolean
-  icon?: boolean
-  badge?: boolean
-  actionText?: boolean
-  active?: boolean
-  clicks?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformLink"]>
 
-export type PlatformLinkSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  workerId?: boolean
-  name?: boolean
-  url?: boolean
-  icon?: boolean
-  badge?: boolean
-  actionText?: boolean
-  active?: boolean
-  clicks?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["platformLink"]>
 
 export type PlatformLinkSelectScalar = {
   id?: boolean
@@ -719,12 +698,6 @@ export type PlatformLinkSelectScalar = {
 
 export type PlatformLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerId" | "name" | "url" | "icon" | "badge" | "actionText" | "active" | "clicks" | "createdAt" | "updatedAt", ExtArgs["result"]["platformLink"]>
 export type PlatformLinkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type PlatformLinkIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
-}
-export type PlatformLinkIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
 }
 
@@ -863,30 +836,6 @@ export interface PlatformLinkDelegate<ExtArgs extends runtime.Types.Extensions.I
   createMany<T extends PlatformLinkCreateManyArgs>(args?: Prisma.SelectSubset<T, PlatformLinkCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many PlatformLinks and returns the data saved in the database.
-   * @param {PlatformLinkCreateManyAndReturnArgs} args - Arguments to create many PlatformLinks.
-   * @example
-   * // Create many PlatformLinks
-   * const platformLink = await prisma.platformLink.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many PlatformLinks and only return the `id`
-   * const platformLinkWithIdOnly = await prisma.platformLink.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PlatformLinkCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PlatformLinkCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformLinkPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a PlatformLink.
    * @param {PlatformLinkDeleteArgs} args - Arguments to delete one PlatformLink.
    * @example
@@ -949,36 +898,6 @@ export interface PlatformLinkDelegate<ExtArgs extends runtime.Types.Extensions.I
    * 
    */
   updateMany<T extends PlatformLinkUpdateManyArgs>(args: Prisma.SelectSubset<T, PlatformLinkUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more PlatformLinks and returns the data updated in the database.
-   * @param {PlatformLinkUpdateManyAndReturnArgs} args - Arguments to update many PlatformLinks.
-   * @example
-   * // Update many PlatformLinks
-   * const platformLink = await prisma.platformLink.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more PlatformLinks and only return the `id`
-   * const platformLinkWithIdOnly = await prisma.platformLink.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PlatformLinkUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PlatformLinkUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PlatformLinkPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one PlatformLink.
@@ -1418,29 +1337,6 @@ export type PlatformLinkCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * PlatformLink createManyAndReturn
- */
-export type PlatformLinkCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformLink
-   */
-  select?: Prisma.PlatformLinkSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformLink
-   */
-  omit?: Prisma.PlatformLinkOmit<ExtArgs> | null
-  /**
-   * The data used to create many PlatformLinks.
-   */
-  data: Prisma.PlatformLinkCreateManyInput | Prisma.PlatformLinkCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformLinkIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * PlatformLink update
  */
 export type PlatformLinkUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1482,36 +1378,6 @@ export type PlatformLinkUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many PlatformLinks to update.
    */
   limit?: number
-}
-
-/**
- * PlatformLink updateManyAndReturn
- */
-export type PlatformLinkUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the PlatformLink
-   */
-  select?: Prisma.PlatformLinkSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the PlatformLink
-   */
-  omit?: Prisma.PlatformLinkOmit<ExtArgs> | null
-  /**
-   * The data used to update PlatformLinks.
-   */
-  data: Prisma.XOR<Prisma.PlatformLinkUpdateManyMutationInput, Prisma.PlatformLinkUncheckedUpdateManyInput>
-  /**
-   * Filter which PlatformLinks to update
-   */
-  where?: Prisma.PlatformLinkWhereInput
-  /**
-   * Limit how many PlatformLinks to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.PlatformLinkIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
