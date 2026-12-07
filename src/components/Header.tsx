@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
+import { Logo } from '@/components/Logo';
 
 export const Header: React.FC = () => {
   const { user, logout } = useAuth();
@@ -71,20 +72,19 @@ export const Header: React.FC = () => {
               href="/"
               className="inline-flex items-center gap-2 group select-none text-decoration-none"
               id="brand-logo-link"
-              aria-label="FindWorker Home"
+              aria-label="GigFolio Home"
               onClick={(e) => {
                 if (pathname === '/') {
                   e.preventDefault();
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
+            
             >
-              <div className="flex items-center gap-1.5">
-                <span className="text-xl font-bold tracking-tight text-[#0F0F0F] font-sans">
-                  Find<span className="text-[#504CFF]">Worker</span>
-                  <span className="text-[#504CFF]">.</span>
-                </span>
-              </div>
+              <Logo
+                priority
+                className="h-8 sm:h-9 md:h-10 lg:h-12 xl:h-14 2xl:h-16 transition-transform duration-200 group-hover:scale-[1.02]"
+              />
             </Link>
 
             {/* 2. Center: Capsule Navigation Trench */}
@@ -257,7 +257,7 @@ export const Header: React.FC = () => {
           >
             <div className="max-w-[1440px] mx-auto px-4 py-4 space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-zinc-100 text-xs font-semibold text-zinc-500 uppercase tracking-wider">
-                <span>FindWorker Directory</span>
+                <span>GigFolio Directory</span>
                 <span className="flex items-center gap-1.5 text-emerald-600 font-medium">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   Direct Commerce

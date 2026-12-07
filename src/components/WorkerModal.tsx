@@ -342,7 +342,7 @@ export const WorkerModal: React.FC<WorkerModalProps> = ({
                 </span>
                 <h3 style={{ fontSize: '1.35rem', marginBottom: '6px' }}>Contact Freelancer Directly</h3>
                 <p style={{ fontSize: '0.88rem', color: 'var(--color-secondary-muted)', marginBottom: '20px' }}>
-                  FindWorker does not take commissions or restrict direct communication. Reach out directly using any
+                  GigFolio does not take commissions or restrict direct communication. Reach out directly using any
                   channel below:
                 </p>
 
@@ -371,14 +371,14 @@ export const WorkerModal: React.FC<WorkerModalProps> = ({
                     <div className="method-icon-circle">✉️</div>
                     <div className="method-info">
                       <span className="method-label">Direct Email</span>
-                      <a href={`mailto:${worker.email || 'hello@findworker.io'}`} className="method-val">
-                        {worker.email || 'hello@findworker.io'}
+                      <a href={`mailto:${worker.email || 'hello@gigfolio.io'}`} className="method-val">
+                        {worker.email || 'hello@gigfolio.io'}
                       </a>
                     </div>
                     <button
                       type="button"
                       className="btn btn-outline btn-sm copy-btn"
-                      onClick={() => handleCopy(worker.email || 'hello@findworker.io', 'email address')}
+                      onClick={() => handleCopy(worker.email || 'hello@gigfolio.io', 'email address')}
                       title="Copy email address"
                     >
                       Copy

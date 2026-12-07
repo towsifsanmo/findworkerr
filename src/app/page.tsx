@@ -84,8 +84,8 @@ export default function HomePage() {
   useEffect(() => {
     loadData();
 
-    window.addEventListener('findworker:data-updated', loadData);
-    return () => window.removeEventListener('findworker:data-updated', loadData);
+    window.addEventListener('gigfolio:data-updated', loadData);
+    return () => window.removeEventListener('gigfolio:data-updated', loadData);
   }, []);
 
   // Hash-based view switching matching index.html
@@ -340,7 +340,7 @@ export default function HomePage() {
     }
 
     refreshUser();
-    showToast(`Welcome to FindWorker, ${res.user?.name}!`);
+    showToast(`Welcome to GigFolio, ${res.user?.name}!`);
     router.push('/dashboard');
   };
 
@@ -580,7 +580,7 @@ export default function HomePage() {
                 <div className="section-header-left">
                   <h2 className="vip-section-title">Meet the independents.</h2>
                   <p className="vip-section-desc">
-                    The highest-rated independent practitioners on FindWorker. Directly book proven elite talent with
+                    The highest-rated independent practitioners on GigFolio. Directly book proven elite talent with
                     100% verified portfolios and zero middleman markup.
                   </p>
                 </div>
@@ -915,7 +915,7 @@ export default function HomePage() {
                 style={{ textAlign: 'center', justifyContent: 'center', marginBottom: '48px' }}
               >
                 <div style={{ maxWidth: '680px', margin: '0 auto' }}>
-                  <h2 style={{ marginTop: '10px' }}>Why choose FindWorker over traditional marketplaces?</h2>
+                  <h2 style={{ marginTop: '10px' }}>Why choose GigFolio over traditional marketplaces?</h2>
                   <p className="section-subtitle">
                     Zero commission, zero middleman messaging, zero bidding wars. Real portfolios and 100% direct contact.
                   </p>
@@ -937,7 +937,7 @@ export default function HomePage() {
                     <div className="bento-subheading">0% Commission vs 20% Marketplace Cut</div>
                     <h3 className="bento-title">Keep 100% of your earnings. Zero client fees.</h3>
                     <p className="bento-desc">
-                      Traditional platforms take up to 20% from freelancers plus 3-5% client processing fees. FindWorker is
+                      Traditional platforms take up to 20% from freelancers plus 3-5% client processing fees. GigFolio is
                       a pure directory: no escrow fees, no markups, and no middleman deduction.
                     </p>
                     <div className="bento-comparison-bar">
@@ -947,10 +947,10 @@ export default function HomePage() {
                           <strong>Traditional Marketplaces:</strong> 10-20% fee • Escrow holds • Prohibited outside contact
                         </span>
                       </div>
-                      <div className="bento-compare-item compare-findworker">
+                      <div className="bento-compare-item compare-gigfolio">
                         <span className="compare-dot green"></span>
                         <span>
-                          <strong>FindWorker:</strong> 0% platform fee • Direct client payment • 100% open contact
+                          <strong>GigFolio:</strong> 0% platform fee • Direct client payment • 100% open contact
                         </span>
                       </div>
                     </div>
@@ -1440,12 +1440,12 @@ export default function HomePage() {
               <div className="faq-list">
                 {[
                   {
-                    q: 'What is FindWorker?',
-                    a: 'FindWorker is a portfolio-first directory for independent digital talent. Browse verified portfolios, evaluate work quality, and contact creators directly with zero middleman fees.',
+                    q: 'What is GigFolio?',
+                    a: 'GigFolio is a portfolio-first directory for independent digital talent. Browse verified portfolios, evaluate work quality, and contact creators directly with zero middleman fees.',
                   },
                   {
                     q: 'Is there any commission or booking fee?',
-                    a: 'No. FindWorker charges 0% commission. We do not intermediate payments or restrict communication—you connect with talent directly on their external platforms or channels on your agreed terms.',
+                    a: 'No. GigFolio charges 0% commission. We do not intermediate payments or restrict communication—you connect with talent directly on their external platforms or channels on your agreed terms.',
                   },
                   {
                     q: 'How do clients contact freelancers?',
@@ -2115,7 +2115,7 @@ export default function HomePage() {
                 <div className="auth-card-header">
                   <h1 className="auth-monument-title">Create Account.</h1>
                   <p className="auth-subtitle">
-                    Join FindWorker as an independent specialist. Direct client commissions with zero platform markups.
+                    Join GigFolio as an independent specialist. Direct client commissions with zero platform markups.
                   </p>
                 </div>
 

@@ -59,7 +59,7 @@ async function seed() {
         workPreference: w.workPreference || 'Remote First',
         responseTime: w.responseTime || 'Within 24 hours',
         language: w.language || 'English',
-        email: w.email || `${w.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@findworker.io`,
+        email: w.email || `${w.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@gigfolio.io`,
         phone: w.phone || '+1 (555) 019-2831',
         website: w.website || `${w.name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`,
         bio: w.bio,
@@ -88,7 +88,7 @@ async function seed() {
         workPreference: w.workPreference || 'Remote First',
         responseTime: w.responseTime || 'Within 24 hours',
         language: w.language || 'English',
-        email: w.email || `${w.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@findworker.io`,
+        email: w.email || `${w.name.toLowerCase().replace(/[^a-z0-9]/g, '')}@gigfolio.io`,
         phone: w.phone || '+1 (555) 019-2831',
         website: w.website || `${w.name.toLowerCase().replace(/[^a-z0-9]/g, '')}.com`,
         bio: w.bio,
@@ -248,7 +248,7 @@ async function seed() {
   console.log('Seeding authentication accounts (Admin table and User table)...');
 
   // Create Admin in dedicated Admin table (separate from User table)
-  const adminEmail = 'admin@findworker.io';
+  const adminEmail = 'admin@gigfolio.io';
   await prisma.admin.upsert({
     where: { email: adminEmail },
     update: {
@@ -265,7 +265,7 @@ async function seed() {
   console.log(`✓ Seeded Admin Account in dedicated admin table: ${adminEmail}`);
 
   // Create Freelancer (Julian Vance)
-  const freelancerEmail = 'julian@findworker.io';
+  const freelancerEmail = 'julian@gigfolio.io';
   const existingFreelancer = await prisma.user.findUnique({ where: { email: freelancerEmail } });
   if (!existingFreelancer) {
     await auth.api.signUpEmail({

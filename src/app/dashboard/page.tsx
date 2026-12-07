@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
+import { Logo } from '@/components/Logo';
 import {
   getWorkerById,
   getAllWorkers,
@@ -778,7 +779,7 @@ export default function DashboardPage() {
 
   // Sign out
   const handleSignOut = () => {
-    if (confirm('Are you sure you want to sign out of FindWorker?')) {
+    if (confirm('Are you sure you want to sign out of GigFolio?')) {
       authLogout('/');
     }
   };
@@ -852,19 +853,15 @@ export default function DashboardPage() {
   return (
     <div className="dash-body">
       {/* =========================================================================
-           1. ICONIC FINDWORKER FLOATING ISLAND HEADER
+           1. ICONIC GIGFOLIO FLOATING ISLAND HEADER
            Unified with index.html, profile.html, and blog.html
            ========================================================================= */}
       <header className="site-header dash-site-header" id="site-header">
         <div className="header-floating-island">
           <div className="container header-inner dash-header-inner">
             {/* 1. Left: Sculptural Monogram & Brand Identity */}
-            <Link href="/#home" className="brand-logo" id="brand-logo-link" aria-label="FindWorker Home">
-              <div className="brand-text-block">
-                <div className="brand-title">
-                  Find<span className="brand-title-accent">Worker</span>
-                </div>
-              </div>
+            <Link href="/#home" className="brand-logo" id="brand-logo-link" aria-label="GigFolio Home">
+              <Logo priority className="h-8 sm:h-9 md:h-10 lg:h-12 xl:h-14 2xl:h-16" />
               <span className="dash-brand-badge">Studio</span>
             </Link>
 
@@ -902,7 +899,7 @@ export default function DashboardPage() {
                       {worker.name}
                     </span>
                     <span className="dash-dropdown-email" id="dropdown-user-email">
-                      {user?.email || worker.email || 'freelancer@findworker.io'}
+                      {user?.email || worker.email || 'freelancer@gigfolio.io'}
                     </span>
                     <span className="dash-dropdown-badge">Verified Freelancer</span>
                   </div>
@@ -1664,7 +1661,7 @@ export default function DashboardPage() {
                   {/* Fieldset 3: Direct Client Contact & Web Presence */}
                   <div className="dash-form-section-title">
                     <h4>Direct Client Contact &amp; Web Presence</h4>
-                    <p>Direct communication channels for clients (FindWorker charges 0% commission)</p>
+                    <p>Direct communication channels for clients (GigFolio charges 0% commission)</p>
                   </div>
 
                   <div className="dash-form-grid">
@@ -1678,7 +1675,7 @@ export default function DashboardPage() {
                         id="input-email"
                         className="dash-input"
                         defaultValue={worker.email || ''}
-                        placeholder="e.g. julian@findworker.io"
+                        placeholder="e.g. julian@gigfolio.io"
                       />
                     </div>
 
@@ -1776,7 +1773,7 @@ export default function DashboardPage() {
             </section>
 
             {/* ===================================================================
-                 VIEW 3: PLATFORM LINKS (The Core Feature of FindWorker)
+                 VIEW 3: PLATFORM LINKS (The Core Feature of GigFolio)
                  =================================================================== */}
             <section className={`dash-view-section ${activeTab === 'platforms' ? 'active' : ''}`} id="view-platforms">
               <div className="dash-card">
@@ -2343,7 +2340,7 @@ export default function DashboardPage() {
                         No Client Reviews Yet
                       </h4>
                       <p style={{ fontSize: '0.85rem', color: 'var(--color-secondary-muted)' }}>
-                        When clients discover your work on FindWorker and collaborate with you, they can leave feedback directly on your public profile.
+                        When clients discover your work on GigFolio and collaborate with you, they can leave feedback directly on your public profile.
                       </p>
                     </div>
                   ) : (
@@ -2393,7 +2390,7 @@ export default function DashboardPage() {
                         id="settings-account-email"
                         className="dash-input"
                         readOnly
-                        value={user?.email || worker.email || 'julian@findworker.io'}
+                        value={user?.email || worker.email || 'julian@gigfolio.io'}
                         style={{ background: '#FAFAFA', cursor: 'not-allowed' }}
                       />
                     </div>

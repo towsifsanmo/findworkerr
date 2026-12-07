@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Logo } from '@/components/Logo';
 
 export const Footer: React.FC = () => {
   const pathname = usePathname();
@@ -25,15 +26,10 @@ export const Footer: React.FC = () => {
         {/* 1. Top Architectural Monument Strip */}
         <div className="flex items-center justify-between pb-8 mb-10 border-b border-[#EBEBEB] flex-wrap gap-4">
           <div className="flex flex-col gap-1">
-            <Link href="/" className="inline-flex items-center select-none" aria-label="FindWorker Home">
-              <span className="text-2xl font-bold tracking-tight text-[#0F0F0F] font-sans">
-                Find<span className="text-[#504CFF]">Worker</span>
-                <span className="text-[#504CFF]">.</span>
-              </span>
+            <Link href="/" className="inline-flex items-center select-none" aria-label="GigFolio Home">
+              <Logo className="h-8 sm:h-9 md:h-10 lg:h-12 xl:h-14 2xl:h-16" />
             </Link>
-            <span className="text-xs uppercase font-semibold tracking-wider text-zinc-500">
-              The Independent Commerce Directory
-            </span>
+          
           </div>
 
           <div>
@@ -58,7 +54,7 @@ export const Footer: React.FC = () => {
               Directory Ledger
             </h5>
             <p className="text-sm text-zinc-600 leading-relaxed">
-              FindWorker is an open portfolio-first talent index connecting forward-thinking teams with top independent
+              GigFolio is an open portfolio-first talent index connecting forward-thinking teams with top independent
               engineers, designers, and strategists.
             </p>
             <div className="flex items-center gap-3 pt-2 flex-wrap">
@@ -203,7 +199,7 @@ export const Footer: React.FC = () => {
         {/* 3. Footer Bottom Baseline Bar */}
         <div className="pt-8 border-t border-[#EBEBEB] flex items-center justify-between flex-wrap gap-4 text-xs text-zinc-500">
           <div>
-            &copy; {new Date().getFullYear()} FindWorker. All rights reserved.
+            &copy; {new Date().getFullYear()} GigFolio. All rights reserved.
           </div>
 
           <div className="flex items-center gap-3">

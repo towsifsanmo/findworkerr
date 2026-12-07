@@ -5,7 +5,7 @@ async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise
     const authHeaders: Record<string, string> = {};
     if (typeof window !== 'undefined') {
       try {
-        const raw = localStorage.getItem('findworker_auth_session');
+        const raw = localStorage.getItem('gigfolio_auth_session');
         if (raw) {
           const user = JSON.parse(raw);
           if (user?.role === 'admin' && user?.email) {

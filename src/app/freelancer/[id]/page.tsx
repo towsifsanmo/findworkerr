@@ -138,7 +138,7 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
         console.error('Error loading worker profile by ID:', err);
         setWorker(null);
         setHasError(true);
-        setErrorMessage('Failed to connect to the FindWorker API service.');
+        setErrorMessage('Failed to connect to the GigFolio API service.');
       })
       .finally(() => {
         setIsLoading(false);
@@ -352,7 +352,7 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
             </Link>
 
             <div className="flex items-center gap-2 text-xs text-zinc-500">
-              <span className="hidden sm:inline">FindWorker</span>
+              <span className="hidden sm:inline">GigFolio</span>
               <span className="hidden sm:inline">/</span>
               <span className="text-zinc-600">{worker.trade}</span>
               <span>/</span>

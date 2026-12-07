@@ -1,11 +1,11 @@
 {
-  "name": "findworker",
+  "name": "gigfolio",
   "version": "1.0.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "npm run db:generate && next build",
-    "start": "next start -H 0.0.0.0 -p ${PORT:-10000}",
+    "start": "node server.js",
     "lint": "tsc --noEmit",
     "db:generate": "prisma generate",
     "db:push": "prisma db push",

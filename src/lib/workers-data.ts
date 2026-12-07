@@ -84,7 +84,7 @@ export async function saveWorkerProfile(workerData: Partial<Worker> & { id: stri
       cachedWorkers.unshift(updated);
     }
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { workerId: updated.id } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { workerId: updated.id } }));
     }
   }
   return updated;
@@ -96,7 +96,7 @@ export async function addWorkerProfile(workerData: Partial<Worker>): Promise<Wor
   if (created) {
     cachedWorkers.unshift(created);
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { workerId: created.id } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { workerId: created.id } }));
     }
   }
   return created;
@@ -108,7 +108,7 @@ export async function deleteWorkerProfile(workerId: string): Promise<boolean> {
   if (ok) {
     cachedWorkers = cachedWorkers.filter((w) => w.id !== workerId);
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { workerId, deleted: true } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { workerId, deleted: true } }));
     }
   }
   return ok;
@@ -122,7 +122,7 @@ export async function toggleWorkerStatus(workerId: string): Promise<Worker | nul
       cachedWorkers[idx] = updated;
     }
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { workerId: updated.id } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { workerId: updated.id } }));
     }
   }
   return updated;
@@ -136,7 +136,7 @@ export async function toggleWorkerFeatured(workerId: string): Promise<Worker | n
       cachedWorkers[idx] = updated;
     }
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { workerId: updated.id } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { workerId: updated.id } }));
     }
   }
   return updated;
@@ -171,7 +171,7 @@ export async function addCategory(categoryName: string): Promise<boolean> {
       cachedCategories.push(name);
     }
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { category: name } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { category: name } }));
     }
   }
   return !!ok;
@@ -183,7 +183,7 @@ export async function deleteCategory(categoryName: string): Promise<boolean> {
   if (ok) {
     cachedCategories = cachedCategories.filter((c) => c.toLowerCase() !== categoryName.toLowerCase());
     if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('findworker:data-updated', { detail: { category: categoryName, deleted: true } }));
+      window.dispatchEvent(new CustomEvent('gigfolio:data-updated', { detail: { category: categoryName, deleted: true } }));
     }
   }
   return ok;

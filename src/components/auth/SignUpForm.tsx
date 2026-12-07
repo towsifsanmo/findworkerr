@@ -158,7 +158,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
             Create an account
           </h1>
           <p className="text-sm text-zinc-500 mt-1">
-            Join FindWorker as an independent freelancer.
+            Join GigFolio as an independent freelancer.
           </p>
         </div>
 
@@ -430,7 +430,7 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
               className="w-4 h-4 mt-0.5 rounded border-zinc-300 text-[#504CFF] focus:ring-[#504CFF]/20 cursor-pointer accent-[#504CFF]"
             />
             <label htmlFor="signup-agree" className="text-xs text-zinc-600 select-none cursor-pointer leading-relaxed">
-              I agree to FindWorker&apos;s{' '}
+              I agree to GigFolio&apos;s{' '}
               <Link href="/privacy" className="text-[#504CFF] hover:underline">
                 Terms of Service
               </Link>{' '}

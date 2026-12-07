@@ -1,8 +1,8 @@
 import { User } from '@/types';
 import { apiGetCurrentUser, apiUpdateCredentials } from './api-client';
 
-const STORAGE_SESSION = 'findworker_auth_session';
-const STORAGE_ADMIN_SESSION = 'findworker_admin_session';
+const STORAGE_SESSION = 'gigfolio_auth_session';
+const STORAGE_ADMIN_SESSION = 'gigfolio_admin_session';
 
 export function getCurrentAdmin(): User | null {
   if (typeof window === 'undefined') return null;
@@ -124,7 +124,7 @@ export function setCurrentSession(user: User | null): boolean {
 
 export function dispatchAuthChange(): void {
   if (typeof window !== 'undefined') {
-    window.dispatchEvent(new CustomEvent('findworker:auth-changed', { detail: { user: getCurrentUser() } }));
+    window.dispatchEvent(new CustomEvent('gigfolio:auth-changed', { detail: { user: getCurrentUser() } }));
   }
 }
 

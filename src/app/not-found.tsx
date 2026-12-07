@@ -23,7 +23,7 @@ export default function NotFound() {
           </h1>
 
           <p className="text-sm text-zinc-600 leading-relaxed max-w-sm mx-auto mb-6">
-            The page or talent profile you are looking for does not exist in the FindWorker directory or has been relocated.
+            The page or talent profile you are looking for does not exist in the GigFolio directory or has been relocated.
           </p>
 
           {/* Navigation Actions */}

@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
                   maxWidth: '720px',
                 }}
               >
-                FindWorker is an open, portfolio-first directory for independent digital talent.
+                GigFolio is an open, portfolio-first directory for independent digital talent.
                 We believe privacy is an architectural standard, not an afterthought. This policy
                 explains precisely how your information is handled with zero surveillance and zero
                 middleman lock-in.
@@ -150,7 +150,7 @@ export default function PrivacyPolicyPage() {
                   Traditional freelance platforms act as walled gardens: they intercept your direct emails, censor telephone numbers, monitor chat logs with algorithms, and impose 10%–20% perpetual commissions on your hard-earned labor.
                 </p>
                 <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '0.92rem', lineHeight: 1.7, color: '#4B5563', margin: 0 }}>
-                  <strong>FindWorker is deliberately built opposite.</strong> We do not take cuts of your earnings. We do not monitor your private client communications. We provide an open directory index that puts your portfolio in front of serious clients, who then connect directly with you via your preferred channels (email, phone, LinkedIn, Upwork, GitHub, or personal domains).
+                  <strong>GigFolio is deliberately built opposite.</strong> We do not take cuts of your earnings. We do not monitor your private client communications. We provide an open directory index that puts your portfolio in front of serious clients, who then connect directly with you via your preferred channels (email, phone, LinkedIn, Upwork, GitHub, or personal domains).
                 </p>
               </article>
 
@@ -225,7 +225,7 @@ export default function PrivacyPolicyPage() {
                   3. Cookies, Sessions &amp; Storage
                 </h2>
                 <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '0.92rem', lineHeight: 1.7, color: '#4B5563', margin: '0 0 12px 0' }}>
-                  FindWorker utilizes encrypted HTTP-only session cookies strictly for authentication and maintaining your secure login state across browser restarts.
+                  GigFolio utilizes encrypted HTTP-only session cookies strictly for authentication and maintaining your secure login state across browser restarts.
                 </p>
                 <ul style={{ fontFamily: "'Poppins', sans-serif", fontSize: '0.9rem', lineHeight: 1.7, color: '#4B5563', paddingLeft: '20px', margin: 0 }}>
                   <li><strong>Zero Tracking Pixels:</strong> We do not embed Meta Pixel, TikTok tracking, or surveillance analytics scripts.</li>
@@ -283,7 +283,7 @@ export default function PrivacyPolicyPage() {
                   5. Your Sovereign Rights (GDPR &amp; CCPA Compliance)
                 </h2>
                 <p style={{ fontFamily: "'Poppins', sans-serif", fontSize: '0.92rem', lineHeight: 1.7, color: '#4B5563', margin: '0 0 12px 0' }}>
-                  Regardless of your physical jurisdiction, FindWorker grants all users complete ownership over their digital footprint:
+                  Regardless of your physical jurisdiction, GigFolio grants all users complete ownership over their digital footprint:
                 </p>
                 <ul style={{ fontFamily: "'Poppins', sans-serif", fontSize: '0.9rem', lineHeight: 1.7, color: '#4B5563', paddingLeft: '20px', margin: '0 0 16px 0' }}>
                   <li><strong>Right to Rectification:</strong> You can edit any detail of your public profile instantly through your Freelancer Dashboard.</li>
@@ -316,7 +316,7 @@ export default function PrivacyPolicyPage() {
                   For inquiries regarding data sovereignty, account deletion, or policy interpretation, please contact our privacy desk directly:
                 </p>
                 <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '10px 18px', background: '#F3F4F6', border: '1px solid #E5E7EB', fontFamily: "'Poppins', sans-serif", fontSize: '0.88rem', fontWeight: 600, color: '#0F0F0F' }}>
-                  <span>✉</span> privacy@findworker.io
+                  <span>✉</span> privacy@gigfolio.io
                 </div>
               </article>
             </div>

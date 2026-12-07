@@ -38,6 +38,7 @@ import {
 } from '@/lib/auth';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
+import { Logo } from '@/components/Logo';
 import {
   Worker,
   Review,
@@ -1073,18 +1074,8 @@ export default function AdminPage() {
       <header className="site-header dash-site-header">
         <div className="container">
           <div className="header-inner header-floating-island">
-            <Link href="/" className="brand-logo" aria-label="FindWorker Home">
-              <div className="brand-text-block">
-                <span className="brand-title">
-                  Find<span className="brand-title-accent">Worker</span>
-                </span>
-              </div>
-              <span className="admin-brand-badge">
-                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                </svg>
-                Admin
-              </span>
+            <Link href="/" className="brand-logo" aria-label="GigFolio Home">
+              <Logo priority className="h-8 sm:h-9 md:h-10 lg:h-12 xl:h-14 2xl:h-16" />
             </Link>
 
             <div className="header-actions dash-header-actions">
@@ -1130,7 +1121,7 @@ export default function AdminPage() {
                           {adminName || adminUser?.name || 'Platform Admin'}
                         </span>
                         <span className="dash-dropdown-email" id="admin-dropdown-email" style={{ display: 'block', fontSize: '0.8rem', color: '#6B7280', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
-                          {adminEmail || adminUser?.email || 'admin@findworker.io'}
+                          {adminEmail || adminUser?.email || 'admin@gigfolio.io'}
                         </span>
                         <span className="admin-badge-pill" style={{ marginTop: '4px', display: 'inline-block' }}>
                           Super Admin
@@ -2818,7 +2809,7 @@ export default function AdminPage() {
                           className="dash-input"
                           value={adminEmail}
                           onChange={(e) => setAdminEmail(e.target.value)}
-                          placeholder="admin@findworker.io"
+                          placeholder="admin@gigfolio.io"
                           required
                         />
                       </div>

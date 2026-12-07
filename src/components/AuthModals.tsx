@@ -82,7 +82,7 @@ export const AuthModals: React.FC = () => {
 
     refreshUser();
     closeAuthModal();
-    showToast(`Profile published! Welcome to FindWorker, ${res.user?.name}.`);
+    showToast(`Profile published! Welcome to GigFolio, ${res.user?.name}.`);
     router.push('/dashboard');
   };
 
@@ -110,7 +110,7 @@ export const AuthModals: React.FC = () => {
               &times;
             </button>
             <div className="modal-content-wrap">
-              <h3 style={{ fontSize: '1.6rem', marginBottom: '6px' }}>Log in to FindWorker</h3>
+              <h3 style={{ fontSize: '1.6rem', marginBottom: '6px' }}>Log in to GigFolio</h3>
               <p style={{ fontSize: '0.88rem', color: 'var(--color-secondary-muted)', marginBottom: '24px' }}>
                 Access your specialist profile, portfolio galleries, and direct client inquiries.
               </p>

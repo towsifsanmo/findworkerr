@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { rateLimit } from 'express-rate-limit';
+import { rateLimit, type Store, type Options, type IncrementResponse, type ClientRateLimitInfo } from 'express-rate-limit';
+import prisma from '@/lib/prisma';
 
 export interface RateLimiterConfig {
   windowMs: number;
@@ -32,11 +33,109 @@ export function getClientIp(req: NextRequest): string {
 }
 
 /**
+ * MySQL-backed Store for express-rate-limit (persisted in `rate_limit` table).
+ * Allows admins to view blocked IPs and unblock any IP instantly by deleting its row.
+ */
+class PrismaRateLimitStore implements Store {
+  private windowMs = 15 * 60 * 1000;
+  public readonly prefix: string;
+  public readonly localKeys = false;
+
+  constructor(limiterName: string) {
+    this.prefix = limiterName;
+  }
+
+  init(options: Options): void {
+    this.windowMs = options.windowMs;
+  }
+
+  private buildKey(ip: string): string {
+    return `${this.prefix}:${ip}`;
+  }
+
+  async get(ip: string): Promise<ClientRateLimitInfo | undefined> {
+    const record = await prisma.rateLimit.findUnique({
+      where: { key: this.buildKey(ip) },
+    });
+    if (!record || record.resetAt <= new Date()) {
+      return undefined;
+    }
+    return {
+      totalHits: record.hits,
+      resetTime: record.resetAt,
+    };
+  }
+
+  async increment(ip: string): Promise<IncrementResponse> {
+    const key = this.buildKey(ip);
+    const now = new Date();
+    const nextResetAt = new Date(now.getTime() + this.windowMs);
+
+    const existing = await prisma.rateLimit.findUnique({
+      where: { key },
+    });
+
+    if (!existing || existing.resetAt <= now) {
+      const upserted = await prisma.rateLimit.upsert({
+        where: { key },
+        update: {
+          hits: 1,
+          resetAt: nextResetAt,
+          ipAddress: ip,
+          limiter: this.prefix,
+        },
+        create: {
+          key,
+          limiter: this.prefix,
+          ipAddress: ip,
+          hits: 1,
+          resetAt: nextResetAt,
+        },
+      });
+      return {
+        totalHits: upserted.hits,
+        resetTime: upserted.resetAt,
+      };
+    }
+
+    const updated = await prisma.rateLimit.update({
+      where: { key },
+      data: {
+        hits: { increment: 1 },
+      },
+    });
+
+    return {
+      totalHits: updated.hits,
+      resetTime: updated.resetAt,
+    };
+  }
+
+  async decrement(ip: string): Promise<void> {
+    const key = this.buildKey(ip);
+    const existing = await prisma.rateLimit.findUnique({ where: { key } });
+    if (existing && existing.hits > 0) {
+      await prisma.rateLimit.update({
+        where: { key },
+        data: { hits: { decrement: 1 } },
+      }).catch(() => {});
+    }
+  }
+
+  async resetKey(ip: string): Promise<void> {
+    await prisma.rateLimit.deleteMany({
+      where: { key: this.buildKey(ip) },
+    }).catch(() => {});
+  }
+}
+
+/**
  * Adapts express-rate-limit to work seamlessly with Next.js App Router (NextRequest / NextResponse).
  * Returns null if allowed, or a 429 NextResponse with standard headers if rate limited.
  */
 export function createNextRateLimiter(config: RateLimiterConfig) {
   const errorMessage = config.message || 'Too many requests, please try again later.';
+  const limiterName = config.name || 'general';
 
   const limiter = rateLimit({
     windowMs: config.windowMs,
@@ -44,6 +143,7 @@ export function createNextRateLimiter(config: RateLimiterConfig) {
     standardHeaders: true,
     legacyHeaders: false,
     validate: false,
+    store: new PrismaRateLimitStore(limiterName),
     keyGenerator: (req: any) => req.ip || '127.0.0.1',
     handler: (req: any, res: any, _next: any, options: any) => {
       res.status(options.statusCode || 429);
@@ -123,12 +223,12 @@ export function createNextRateLimiter(config: RateLimiterConfig) {
 /**
  * 1. Authentication Limiter
  * Protects against credential stuffing & brute-force login/register attacks.
- * Max 10 requests per 15 minutes per IP.
+ * Max 15 requests per 15 minutes per IP (stored in MySQL `rate_limit` table).
  */
 export const authLimiter = createNextRateLimiter({
   name: 'auth',
   windowMs: 15 * 60 * 1000, // 15 minutes
-  limit: 10,
+  limit: 15,
   message: 'Too many authentication attempts from this IP. Please try again after 15 minutes.',
 });
 

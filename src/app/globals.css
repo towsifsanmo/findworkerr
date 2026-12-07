@@ -83,7 +83,7 @@
     @apply w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-9;
   }
 
-  /* Standard FindWorker Button Styles */
+  /* Standard GigFolio Button Styles */
   .btn {
     @apply inline-flex items-center justify-center gap-2 font-medium text-sm transition-all duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed select-none;
   }
@@ -121,7 +121,7 @@
 
 @layer components {
 /* ==========================================================================
-   FindWorker — Portfolio-first directory for independent digital talent
+   GigFolio — Portfolio-first directory for independent digital talent
 
    Identity: Modern Charcoal (#0F0F0F), Violet-Indigo (#504CFF), Minimal Light (#F4F4F4).
    Typography: Poppins.
@@ -2340,7 +2340,7 @@ img {
 }
 
 /* ==========================================================================
-   FindWorker — Ultra-Premium Minimalist Freelancer Profile Card
+   GigFolio — Ultra-Premium Minimalist Freelancer Profile Card
    Architecture: Clean Bento Row (Identity & Skills | Flagship Work | Action Dock)
    ========================================================================== */
 .freelancer-row-card {
@@ -13174,7 +13174,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   FindWorker — Data-Wise Skeleton & Not Found Styles
+   GigFolio — Data-Wise Skeleton & Not Found Styles
    ========================================================================== */
 @keyframes fwSkeletonShimmer {
   0% {
@@ -13360,7 +13360,7 @@ textarea:focus-visible {
   cursor: pointer;
 }
 /* ==========================================================================
-   FindWorker — Admin Dashboard Stylesheet
+   GigFolio — Admin Dashboard Stylesheet
    Design System: Obsidian #0F0F0F · Electric Violet #854CFF · Canvas #F4F4F4
    Font: Poppins
    ========================================================================== */
@@ -14130,7 +14130,7 @@ textarea:focus-visible {
 }
 
 /* ==========================================================================
-   FindWorker — Freelancer Studio Stylesheet (Redesigned Minimalist Modern UI)
+   GigFolio — Freelancer Studio Stylesheet (Redesigned Minimalist Modern UI)
    Identity: Obsidian Charcoal (#0F0F0F), Electric Violet (#504CFF), Minimal Light (#F4F4F4).
    Typography: Poppins.
    ========================================================================== */

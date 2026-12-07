@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
+import { Logo } from '@/components/Logo';
 
 interface InteractiveAuthLayoutProps {
   children: React.ReactNode;
@@ -81,16 +82,16 @@ export const InteractiveAuthLayout: React.FC<InteractiveAuthLayoutProps> = ({
 
       {/* Top Bar Header */}
       <header className="w-full border-b border-zinc-200/70 bg-white/70 backdrop-blur-md sticky top-0 z-30">
-        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
           <Link
             href="/"
             className="inline-flex items-center gap-1.5 select-none group"
-            aria-label="FindWorker Home"
+            aria-label="GigFolio Home"
           >
-            <span className="text-xl font-bold tracking-tight text-[#0F0F0F] font-sans">
-              Find<span className="text-[#504CFF]">Worker</span>
-              <span className="text-[#504CFF]">.</span>
-            </span>
+            <Logo
+              priority
+              className="h-8 sm:h-9 md:h-10 lg:h-12 xl:h-14 2xl:h-16 transition-transform duration-200 group-hover:scale-[1.02]"
+            />
           </Link>
 
           <div className="flex items-center gap-4 text-xs sm:text-sm">
@@ -124,7 +125,7 @@ export const InteractiveAuthLayout: React.FC<InteractiveAuthLayoutProps> = ({
       {/* Clean Minimal Baseline Footer */}
       <footer className="w-full border-t border-zinc-200/70 bg-white/80 backdrop-blur-xs py-6 relative z-20">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-zinc-500">
-          <p>© {new Date().getFullYear()} FindWorker Inc. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} GigFolio Inc. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/" className="hover:text-zinc-800 transition-colors">
               Directory

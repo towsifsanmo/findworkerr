@@ -102,3 +102,8 @@ export type Visitor = Prisma.VisitorModel
  * 
  */
 export type PageView = Prisma.PageViewModel
+/**
+ * Model RateLimit
+ * 
+ */
+export type RateLimit = Prisma.RateLimitModel

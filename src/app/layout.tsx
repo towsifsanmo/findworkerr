@@ -16,11 +16,16 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: 'FindWorker — A portfolio-first directory for independent talent',
+  title: 'GigFolio — A portfolio-first directory for independent talent',
   description:
     'Discover independent digital talent by the work they make. Explore thoughtful portfolios from designers, developers, writers, and strategists, then connect directly.',
   keywords:
-    'FindWorker, freelance designers, web developers, digital marketers, content writers, creative portfolio directory, independent talent',
+    'GigFolio, freelance designers, web developers, digital marketers, content writers, creative portfolio directory, independent talent',
+  icons: {
+    icon: '/logo/gigfolio-logo.png',
+    shortcut: '/logo/gigfolio-logo.png',
+    apple: '/logo/gigfolio-logo.png',
+  },
 };
 
 export default function RootLayout({

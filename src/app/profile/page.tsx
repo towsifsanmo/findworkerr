@@ -215,7 +215,7 @@ function ProfileContent() {
                   <span>Back to Directory</span>
                 </Link>
                 <div className="profile-breadcrumbs">
-                  <span>FindWorker</span>
+                  <span>GigFolio</span>
                   <span className="sep">/</span>
                   <span id="breadcrumb-trade">{worker.trade}</span>
                   <span className="sep">/</span>

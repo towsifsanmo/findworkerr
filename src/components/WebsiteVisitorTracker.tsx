@@ -192,7 +192,7 @@ export function WebsiteVisitorTracker() {
 
     let userDetails: { userId?: string; userName?: string; userEmail?: string; userRole?: string } = {};
     try {
-      const raw = localStorage.getItem('findworker_auth_session');
+      const raw = localStorage.getItem('gigfolio_auth_session');
       if (raw) {
         const u = JSON.parse(raw);
         if (u?.id || u?.email) {

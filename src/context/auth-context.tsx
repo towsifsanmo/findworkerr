@@ -66,7 +66,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       refreshUser();
     };
 
-    window.addEventListener('findworker:auth-changed', handleAuthChange);
+    window.addEventListener('gigfolio:auth-changed', handleAuthChange);
 
     // Hash check for #signin or #signup
     const handleHash = () => {
@@ -84,7 +84,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     window.addEventListener('hashchange', handleHash);
 
     return () => {
-      window.removeEventListener('findworker:auth-changed', handleAuthChange);
+      window.removeEventListener('gigfolio:auth-changed', handleAuthChange);
       window.removeEventListener('hashchange', handleHash);
     };
   }, []);
