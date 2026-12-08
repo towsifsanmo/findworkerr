@@ -295,6 +295,52 @@ async function seed() {
     console.log(`✓ Verified existing Freelancer Account: ${freelancerEmail}`);
   }
 
+  // 5. Seed Default FAQs (if empty)
+  const existingFaqCount = await prisma.faqItem.count();
+  if (existingFaqCount === 0) {
+    console.log('Seeding default FAQs...');
+    await prisma.faqItem.createMany({
+      data: [
+        {
+          question: 'What is GigFolio?',
+          answer:
+            'GigFolio is a portfolio-first directory for independent digital talent. Browse verified portfolios, evaluate work quality, and contact creators directly with zero middleman fees.',
+          sortOrder: 1,
+          active: true,
+        },
+        {
+          question: 'Is there any commission or booking fee?',
+          answer:
+            'No. GigFolio charges 0% commission. We do not intermediate payments or restrict communication—you connect with talent directly on their external platforms or channels on your agreed terms.',
+          sortOrder: 2,
+          active: true,
+        },
+        {
+          question: 'How do clients contact freelancers?',
+          answer:
+            "Open any freelancer's profile and visit 'Direct Contact' to find their email, portfolio website, and direct phone. Communication happens directly between you and the specialist.",
+          sortOrder: 3,
+          active: true,
+        },
+        {
+          question: 'How can freelancers join and create a profile?',
+          answer:
+            "Click 'Join / Create Profile' at the top of the page. Select 'Independent Freelancer', enter your discipline, skills, and portfolio case studies, and your profile will be added to the directory.",
+          sortOrder: 4,
+          active: true,
+        },
+        {
+          question: 'Can I see external platform profiles like Upwork, GitHub, or LinkedIn?',
+          answer:
+            'Yes. Freelancers can link all their verified professional platforms—including Upwork, Fiverr, GitHub, LinkedIn, Behance, and personal websites—directly on their central profile.',
+          sortOrder: 5,
+          active: true,
+        },
+      ],
+    });
+    console.log('✓ Seeded 5 default FAQs.');
+  }
+
   console.log('--- Database Seeding Completed Successfully! ---');
 }
 

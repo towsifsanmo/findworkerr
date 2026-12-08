@@ -8,10 +8,11 @@ import { Footer } from '@/components/Footer';
 import { WorkerModal } from '@/components/WorkerModal';
 import { getAllWorkers, fetchWorkersFromDb, fetchCategoriesDetailedFromDb, fetchApprovedReviewsFromDb } from '@/lib/workers-data';
 import { getAllArticles, fetchArticlesFromDb } from '@/lib/blog-data';
+import { apiGetFaqs } from '@/lib/api-client';
 import { login, signupFreelancer } from '@/lib/auth';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
-import { Worker, BlogArticle, CategoryItem, Review } from '@/types';
+import { Worker, BlogArticle, CategoryItem, Review, FaqItem } from '@/types';
 
 export default function HomePage() {
   const router = useRouter();
@@ -22,6 +23,7 @@ export default function HomePage() {
   const [articles, setArticles] = useState<BlogArticle[]>([]);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
   const [reviews, setReviews] = useState<Review[]>([]);
+  const [faqs, setFaqs] = useState<FaqItem[]>([]);
   const [isLoadingData, setIsLoadingData] = useState<boolean>(true);
   const [currentView, setCurrentView] = useState<'home' | 'freelancers' | 'signin' | 'signup'>('home');
 
@@ -64,16 +66,18 @@ export default function HomePage() {
   const loadData = async () => {
     setIsLoadingData(true);
     try {
-      const [dbWorkers, dbArticles, dbCategories, dbReviews] = await Promise.all([
+      const [dbWorkers, dbArticles, dbCategories, dbReviews, dbFaqs] = await Promise.all([
         fetchWorkersFromDb(),
         fetchArticlesFromDb(),
         fetchCategoriesDetailedFromDb(),
         fetchApprovedReviewsFromDb(),
+        apiGetFaqs(),
       ]);
       setWorkers(dbWorkers || []);
       setArticles(dbArticles || []);
       setCategories(dbCategories || []);
       setReviews(dbReviews || []);
+      setFaqs(dbFaqs || []);
     } catch (e) {
       console.error('Database sync error:', e);
     } finally {
@@ -1438,52 +1442,62 @@ export default function HomePage() {
               </div>
 
               <div className="faq-list">
-                {[
-                  {
-                    q: 'What is GigFolio?',
-                    a: 'GigFolio is a portfolio-first directory for independent digital talent. Browse verified portfolios, evaluate work quality, and contact creators directly with zero middleman fees.',
-                  },
-                  {
-                    q: 'Is there any commission or booking fee?',
-                    a: 'No. GigFolio charges 0% commission. We do not intermediate payments or restrict communication—you connect with talent directly on their external platforms or channels on your agreed terms.',
-                  },
-                  {
-                    q: 'How do clients contact freelancers?',
-                    a: "Open any freelancer's profile and visit 'Direct Contact' to find their email, portfolio website, and direct phone. Communication happens directly between you and the specialist.",
-                  },
-                  {
-                    q: 'How can freelancers join and create a profile?',
-                    a: "Click 'Join / Create Profile' at the top of the page. Select 'Independent Freelancer', enter your discipline, skills, and portfolio case studies, and your profile will be added to the directory.",
-                  },
-                  {
-                    q: 'Can I see external platform profiles like Upwork, GitHub, or LinkedIn?',
-                    a: 'Yes. Freelancers can link all their verified professional platforms—including Upwork, Fiverr, GitHub, LinkedIn, Behance, and personal websites—directly on their central profile.',
-                  },
-                ].map((item, idx) => {
-                  const isOpen = openFaqIndex === idx;
-                  return (
-                    <div key={idx} className={`faq-item ${isOpen ? 'active' : ''}`}>
-                      <button
-                        className="faq-trigger"
-                        type="button"
-                        aria-expanded={isOpen}
-                        onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      >
-                        <span>{item.q}</span>
+                {isLoadingData ? (
+                  Array.from({ length: 4 }).map((_, idx) => (
+                    <div
+                      key={`faq-skeleton-${idx}`}
+                      className="faq-item animate-pulse"
+                      style={{ padding: '20px 24px' }}
+                    >
+                      <div className="flex items-center justify-between gap-4">
                         <div
-                          className="faq-icon-rotator"
-                          style={{
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                            transition: 'transform 0.25s ease',
-                          }}
-                        >
-                          ↓
+                          className="h-4 bg-zinc-200 rounded-md"
+                          style={{ width: `${55 + (idx % 3) * 12}%` }}
+                        />
+                        <div className="w-6 h-6 rounded-full bg-zinc-200 shrink-0" />
+                      </div>
+                      {idx === 0 && (
+                        <div className="mt-4 space-y-2">
+                          <div className="h-3 bg-zinc-100 rounded w-11/12" />
+                          <div className="h-3 bg-zinc-100 rounded w-3/4" />
                         </div>
-                      </button>
-                      {isOpen && <div className="faq-answer">{item.a}</div>}
+                      )}
                     </div>
-                  );
-                })}
+                  ))
+                ) : faqs.length === 0 ? (
+                  <div className="text-center py-12 px-6 rounded-2xl border border-dashed border-zinc-300 bg-white/70">
+                    <p className="text-base font-semibold text-zinc-700">Data not found</p>
+                    <p className="text-sm text-zinc-500 mt-1">
+                      No frequently asked questions are available right now.
+                    </p>
+                  </div>
+                ) : (
+                  faqs.map((item, idx) => {
+                    const isOpen = openFaqIndex === idx;
+                    return (
+                      <div key={item.id || idx} className={`faq-item ${isOpen ? 'active' : ''}`}>
+                        <button
+                          className="faq-trigger"
+                          type="button"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                        >
+                          <span>{item.question}</span>
+                          <div
+                            className="faq-icon-rotator"
+                            style={{
+                              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                              transition: 'transform 0.25s ease',
+                            }}
+                          >
+                            ↓
+                          </div>
+                        </button>
+                        {isOpen && <div className="faq-answer">{item.answer}</div>}
+                      </div>
+                    );
+                  })
+                )}
               </div>
             </div>
           </section>

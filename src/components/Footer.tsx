@@ -166,10 +166,10 @@ export const Footer: React.FC = () => {
               Standards &amp; Dispatch
             </h5>
             <ul className="flex flex-col gap-2.5 text-sm text-zinc-600">
-              {/* Connected to Blogs page (Requirement 3) */}
+              {/* Connected to Blogs page */}
               <li>
                 <Link href="/blog" className="hover:text-[#504CFF] transition-colors font-medium">
-                  Blogs &amp; Journal
+                  Blogs
                 </Link>
               </li>
               <li>

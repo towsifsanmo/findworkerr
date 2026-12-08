@@ -108,7 +108,7 @@ export const Header: React.FC = () => {
                   id="nav-link-roles"
                   onClick={(e) => handleNavClick(e, '#roles')}
                 >
-                  <span>Disciplines</span>
+                  <span>Services</span>
                 </a>
                 <a
                   href={getNavLink('#how-it-works')}
@@ -124,20 +124,8 @@ export const Header: React.FC = () => {
                   id="nav-link-stories"
                   onClick={(e) => handleNavClick(e, '#testimonials')}
                 >
-                  <span>Voices</span>
+                  <span>Reviews</span>
                 </a>
-                {/* Replaced Field Notes with Blogs (Requirement 3) */}
-                <Link
-                  href="/blog"
-                  className={`px-3.5 py-1.5 text-md font-medium transition-all duration-150 ${
-                    pathname.startsWith('/blog') || pathname.startsWith('/blogs')
-                          ? 'bg-white font-semibold shadow-xs'
-                      : 'text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70'
-                  }`}
-                  id="nav-link-blog"
-                >
-                  <span>Blogs</span>
-                </Link>
               </div>
             </nav>
 
@@ -284,7 +272,7 @@ export const Header: React.FC = () => {
                   className="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors"
                   onClick={(e) => handleNavClick(e, '#roles')}
                 >
-                  <span>Disciplines</span>
+                  <span>Services</span>
                 </a>
                 <a
                   href={getNavLink('#how-it-works')}
@@ -298,23 +286,8 @@ export const Header: React.FC = () => {
                   className="flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors"
                   onClick={(e) => handleNavClick(e, '#testimonials')}
                 >
-                  <span>Voices</span>
+                  <span>Reviews</span>
                 </a>
-                {/* Replaced Field Notes with Blogs (Requirement 3) */}
-                <Link
-                  href="/blog"
-                  className={`flex items-center justify-between px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-                    pathname.startsWith('/blog') || pathname.startsWith('/blogs')
-                      ? 'bg-zinc-100 text-[#0F0F0F] font-semibold'
-                      : 'text-zinc-700 hover:bg-zinc-50'
-                  }`}
-                  onClick={() => setIsMobileOpen(false)}
-                >
-                  <span>Blogs</span>
-                  <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#504CFF]/10 text-[#504CFF]">
-                    Journal
-                  </span>
-                </Link>
               </nav>
 
               <div className="pt-3 border-t border-zinc-100 flex flex-col gap-2">

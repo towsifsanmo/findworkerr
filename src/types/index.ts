@@ -204,3 +204,13 @@ export interface VisitorStats {
   totalPageViews: number;
   avgDuration: number; // in seconds
 }
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+  sortOrder: number;
+  active: boolean;
+  createdAt?: string;
+  updatedAt?: string;
+}

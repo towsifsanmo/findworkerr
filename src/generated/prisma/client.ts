@@ -131,3 +131,8 @@ export type PageView = Prisma.PageViewModel
  * 
  */
 export type RateLimit = Prisma.RateLimitModel
+/**
+ * Model FaqItem
+ * 
+ */
+export type FaqItem = Prisma.FaqItemModel

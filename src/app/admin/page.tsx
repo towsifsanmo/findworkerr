@@ -28,6 +28,10 @@ import {
   apiGetVisitorStatsAndList,
   apiGetVisitorDetails,
   apiDeleteVisitor,
+  apiGetFaqs,
+  apiCreateFaq,
+  apiUpdateFaq,
+  apiDeleteFaq,
 } from '@/lib/api-client';
 import {
   getCurrentAdmin,
@@ -48,6 +52,7 @@ import {
   CategoryItem,
   VisitorItem,
   VisitorStats,
+  FaqItem,
 } from '@/types';
 import {
   Laptop,
@@ -66,6 +71,10 @@ import {
   Copy,
   Check,
   Calendar,
+  HelpCircle,
+  Plus,
+  Edit3,
+  EyeOff,
 } from 'lucide-react';
 
 export default function AdminPage() {
@@ -74,12 +83,18 @@ export default function AdminPage() {
   const { showToast } = useToast();
 
   const [adminUser, setAdminUser] = useState<User | null>(null);
-  const [activeTab, setActiveTab] = useState<'overview' | 'freelancers' | 'categories' | 'reviews' | 'blogs' | 'visitors' | 'settings'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'freelancers' | 'categories' | 'reviews' | 'blogs' | 'faqs' | 'visitors' | 'settings'>('overview');
   const [stats, setStats] = useState<PlatformStats | null>(null);
   const [workersList, setWorkersList] = useState<Worker[]>([]);
   const [categoriesList, setCategoriesList] = useState<CategoryItem[]>([]);
   const [reviewsList, setReviewsList] = useState<Review[]>([]);
   const [articlesList, setArticlesList] = useState<BlogArticle[]>([]);
+  const [faqsList, setFaqsList] = useState<FaqItem[]>([]);
+  const [faqQuestion, setFaqQuestion] = useState('');
+  const [faqAnswer, setFaqAnswer] = useState('');
+  const [faqSortOrder, setFaqSortOrder] = useState('0');
+  const [editingFaq, setEditingFaq] = useState<FaqItem | null>(null);
+  const [isSavingFaq, setIsSavingFaq] = useState(false);
 
   // Website Visitors state
   const [visitorStats, setVisitorStats] = useState<VisitorStats | null>(null);
@@ -209,18 +224,20 @@ export default function AdminPage() {
 
   const refreshData = async () => {
     try {
-      const [s, w, c, r, a] = await Promise.all([
+      const [s, w, c, r, a, f] = await Promise.all([
         apiGetPlatformStats(),
         apiGetWorkers({ includeDrafts: true }),
         apiGetCategoriesDetailed(),
         apiGetAllPlatformReviews(),
         apiGetArticles({ includeDrafts: true }),
+        apiGetFaqs(true),
       ]);
       setStats(s);
       setWorkersList(w.workers);
       setCategoriesList(c);
       setReviewsList(r);
       setArticlesList(a);
+      setFaqsList(f);
     } catch (e) { }
   };
 
@@ -1222,7 +1239,7 @@ export default function AdminPage() {
           {/* Navigation Dock */}
           <nav className="dash-studio-dock admin-studio-dock" aria-label="Admin Sections">
             <div className="dash-studio-dock-track">
-              {(['overview', 'freelancers', 'categories', 'reviews', 'blogs', 'visitors', 'settings'] as const).map((tab) => (
+              {(['overview', 'freelancers', 'categories', 'reviews', 'blogs', 'faqs', 'visitors', 'settings'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -1230,7 +1247,7 @@ export default function AdminPage() {
                   onClick={() => setActiveTab(tab)}
                   style={{ textTransform: 'capitalize' }}
                 >
-                  <span>{tab === 'visitors' ? 'Website Visitors' : tab}</span>
+                  <span>{tab === 'visitors' ? 'Website Visitors' : tab === 'faqs' ? 'FAQs' : tab}</span>
                 </button>
               ))}
             </div>
@@ -2676,6 +2693,332 @@ export default function AdminPage() {
                       </tbody>
                     </table>
                   )}
+                </div>
+              </section>
+            )}
+
+            {/* VIEW: FAQS */}
+            {activeTab === 'faqs' && (
+              <section className="dash-view-section active">
+                <div className="admin-page-header" style={{ marginBottom: '20px' }}>
+                  <div className="admin-page-header-left">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                      <div
+                        style={{
+                          width: '40px',
+                          height: '40px',
+                          borderRadius: '12px',
+                          background: 'rgba(80, 76, 255, 0.1)',
+                          color: '#504CFF',
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                        }}
+                      >
+                        <HelpCircle className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h2 className="admin-page-title" style={{ margin: 0 }}>FAQ Manager</h2>
+                        <p style={{ fontSize: '0.82rem', color: '#64748B', marginTop: '2px' }}>
+                          Create, reorder, and manage questions shown on the homepage.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Stat Summary Pills */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                  <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-slate-500">Total Questions</p>
+                      <p className="text-2xl font-bold text-slate-900 mt-0.5">{faqsList.length}</p>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-indigo-50 text-[#504CFF] flex items-center justify-center">
+                      <HelpCircle className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-slate-500">Live on Homepage</p>
+                      <p className="text-2xl font-bold text-emerald-600 mt-0.5">
+                        {faqsList.filter((f) => f.active).length}
+                      </p>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                      <Eye className="w-5 h-5" />
+                    </div>
+                  </div>
+                  <div className="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs flex items-center justify-between">
+                    <div>
+                      <p className="text-xs font-medium text-slate-500">Hidden Drafts</p>
+                      <p className="text-2xl font-bold text-amber-600 mt-0.5">
+                        {faqsList.filter((f) => !f.active).length}
+                      </p>
+                    </div>
+                    <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                      <EyeOff className="w-5 h-5" />
+                    </div>
+                  </div>
+                </div>
+
+                {/* 2-Column Split: Composer + List */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  {/* Left: Sticky Composer Card */}
+                  <div className="lg:col-span-5 bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden lg:sticky lg:top-24">
+                    <div className="px-6 py-4 border-b border-slate-100 bg-slate-50/70 flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-lg bg-[#504CFF]/10 text-[#504CFF] flex items-center justify-center">
+                          {editingFaq ? <Edit3 className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                        </span>
+                        <h3 className="text-sm font-bold text-slate-900">
+                          {editingFaq ? 'Edit FAQ Item' : 'Add New Question'}
+                        </h3>
+                      </div>
+                      {editingFaq && (
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-[#504CFF]">
+                          Editing #{editingFaq.sortOrder}
+                        </span>
+                      )}
+                    </div>
+
+                    <form
+                      onSubmit={async (e) => {
+                        e.preventDefault();
+                        if (!faqQuestion.trim() || !faqAnswer.trim()) {
+                          showToast('Please enter both a question and an answer.');
+                          return;
+                        }
+                        setIsSavingFaq(true);
+                        if (editingFaq) {
+                          const res = await apiUpdateFaq(editingFaq.id, {
+                            question: faqQuestion.trim(),
+                            answer: faqAnswer.trim(),
+                            sortOrder: Number(faqSortOrder) || 0,
+                          });
+                          if (res.success) {
+                            showToast('FAQ updated successfully');
+                            setEditingFaq(null);
+                            setFaqQuestion('');
+                            setFaqAnswer('');
+                            setFaqSortOrder('0');
+                            await refreshData();
+                          } else {
+                            showToast(res.error || 'Failed to update FAQ.');
+                          }
+                        } else {
+                          const res = await apiCreateFaq({
+                            question: faqQuestion.trim(),
+                            answer: faqAnswer.trim(),
+                            sortOrder: Number(faqSortOrder) || faqsList.length + 1,
+                            active: true,
+                          });
+                          if (res.success) {
+                            showToast('FAQ added successfully');
+                            setFaqQuestion('');
+                            setFaqAnswer('');
+                            setFaqSortOrder('0');
+                            await refreshData();
+                          } else {
+                            showToast(res.error || 'Failed to create FAQ.');
+                          }
+                        }
+                        setIsSavingFaq(false);
+                      }}
+                      className="p-6 space-y-4"
+                    >
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          Question <span className="text-rose-500">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#504CFF] focus:ring-2 focus:ring-[#504CFF]/15 transition-all"
+                          placeholder="e.g. How does GigFolio work?"
+                          value={faqQuestion}
+                          onChange={(e) => setFaqQuestion(e.target.value)}
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          Answer <span className="text-rose-500">*</span>
+                        </label>
+                        <textarea
+                          className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#504CFF] focus:ring-2 focus:ring-[#504CFF]/15 transition-all resize-y"
+                          rows={4}
+                          placeholder="Write a clear, concise answer for visitors..."
+                          value={faqAnswer}
+                          onChange={(e) => setFaqAnswer(e.target.value)}
+                          required
+                        />
+                      </div>
+
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700 mb-1.5">
+                          Display Order
+                        </label>
+                        <input
+                          type="number"
+                          min="0"
+                          className="w-32 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm text-slate-900 focus:outline-none focus:border-[#504CFF] focus:ring-2 focus:ring-[#504CFF]/15 transition-all"
+                          value={faqSortOrder}
+                          onChange={(e) => setFaqSortOrder(e.target.value)}
+                        />
+                      </div>
+
+                      <div className="pt-2 flex items-center gap-2.5">
+                        <button
+                          type="submit"
+                          disabled={isSavingFaq}
+                          className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#504CFF] hover:bg-[#403BEE] text-white text-sm font-semibold shadow-xs transition-all cursor-pointer disabled:opacity-50"
+                        >
+                          {isSavingFaq ? (
+                            <span>Saving...</span>
+                          ) : editingFaq ? (
+                            <>
+                              <Check className="w-4 h-4" />
+                              <span>Save Changes</span>
+                            </>
+                          ) : (
+                            <>
+                              <Plus className="w-4 h-4" />
+                              <span>Add FAQ</span>
+                            </>
+                          )}
+                        </button>
+                        {editingFaq && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditingFaq(null);
+                              setFaqQuestion('');
+                              setFaqAnswer('');
+                              setFaqSortOrder('0');
+                            }}
+                            className="px-4 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-sm font-medium transition-colors cursor-pointer"
+                          >
+                            Cancel
+                          </button>
+                        )}
+                      </div>
+                    </form>
+                  </div>
+
+                  {/* Right: FAQ Items List */}
+                  <div className="lg:col-span-7 space-y-3">
+                    {faqsList.length === 0 ? (
+                      <div className="bg-white border border-dashed border-slate-300 rounded-2xl p-12 text-center">
+                        <div className="w-12 h-12 mx-auto rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+                          <HelpCircle className="w-6 h-6" />
+                        </div>
+                        <p className="text-sm font-semibold text-slate-800">No FAQs added yet</p>
+                        <p className="text-xs text-slate-500 mt-1">
+                          Use the form on the left to add your first question and answer.
+                        </p>
+                      </div>
+                    ) : (
+                      faqsList.map((faq, idx) => {
+                        const isEditingThis = editingFaq?.id === faq.id;
+                        return (
+                          <div
+                            key={faq.id}
+                            className={`bg-white rounded-2xl border p-5 transition-all duration-200 shadow-2xs hover:shadow-sm ${
+                              isEditingThis
+                                ? 'border-[#504CFF] ring-2 ring-[#504CFF]/10'
+                                : faq.active
+                                ? 'border-slate-200/90 hover:border-slate-300'
+                                : 'border-slate-200/70 bg-slate-50/70 opacity-85'
+                            }`}
+                          >
+                            <div className="flex items-start justify-between gap-4">
+                              <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                                <span className="w-8 h-8 rounded-xl bg-indigo-50 text-[#504CFF] text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                                  {String(faq.sortOrder || idx + 1).padStart(2, '0')}
+                                </span>
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex items-center gap-2 flex-wrap mb-1.5">
+                                    <span
+                                      className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+                                        faq.active
+                                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
+                                          : 'bg-amber-50 text-amber-700 border border-amber-200/70'
+                                      }`}
+                                    >
+                                      <span
+                                        className={`w-1.5 h-1.5 rounded-full ${
+                                          faq.active ? 'bg-emerald-500' : 'bg-amber-500'
+                                        }`}
+                                      />
+                                      {faq.active ? 'Live' : 'Hidden'}
+                                    </span>
+                                  </div>
+                                  <h4 className="text-[15px] font-semibold text-slate-900 leading-snug mb-1.5">
+                                    {faq.question}
+                                  </h4>
+                                  <p className="text-sm text-slate-600 leading-relaxed">
+                                    {faq.answer}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <div className="flex items-center gap-1.5 shrink-0">
+                                <button
+                                  type="button"
+                                  title="Edit FAQ"
+                                  onClick={() => {
+                                    setEditingFaq(faq);
+                                    setFaqQuestion(faq.question);
+                                    setFaqAnswer(faq.answer);
+                                    setFaqSortOrder(String(faq.sortOrder));
+                                  }}
+                                  className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-indigo-50 hover:border-indigo-200 hover:text-[#504CFF] text-slate-600 transition-colors cursor-pointer"
+                                >
+                                  <Edit3 className="w-3.5 h-3.5" />
+                                </button>
+                                <button
+                                  type="button"
+                                  title={faq.active ? 'Hide from homepage' : 'Show on homepage'}
+                                  onClick={async () => {
+                                    const res = await apiUpdateFaq(faq.id, { active: !faq.active });
+                                    if (res.success) {
+                                      showToast(faq.active ? 'FAQ hidden' : 'FAQ activated');
+                                      await refreshData();
+                                    }
+                                  }}
+                                  className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-600 transition-colors cursor-pointer"
+                                >
+                                  {faq.active ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                                </button>
+                                <button
+                                  type="button"
+                                  title="Delete FAQ"
+                                  onClick={async () => {
+                                    if (!confirm('Delete this FAQ item?')) return;
+                                    const ok = await apiDeleteFaq(faq.id);
+                                    if (ok) {
+                                      showToast('FAQ deleted');
+                                      if (editingFaq?.id === faq.id) {
+                                        setEditingFaq(null);
+                                        setFaqQuestion('');
+                                        setFaqAnswer('');
+                                        setFaqSortOrder('0');
+                                      }
+                                      await refreshData();
+                                    }
+                                  }}
+                                  className="p-2 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:border-rose-200 text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+                                >
+                                  <Trash2 className="w-3.5 h-3.5" />
+                                </button>
+                              </div>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
                 </div>
               </section>
             )}

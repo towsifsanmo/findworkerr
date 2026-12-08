@@ -508,4 +508,43 @@ export async function apiDeleteVisitor(id: string): Promise<boolean> {
   return res.success;
 }
 
+export async function apiGetFaqs(includeInactive = false): Promise<any[]> {
+  const res = await apiFetch<any[]>(`/api/faqs${includeInactive ? '?includeInactive=true' : ''}`);
+  return res.data || [];
+}
+
+export async function apiCreateFaq(data: {
+  question: string;
+  answer: string;
+  sortOrder?: number;
+  active?: boolean;
+}) {
+  return apiFetch<any>('/api/faqs', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function apiUpdateFaq(
+  id: string,
+  data: {
+    question?: string;
+    answer?: string;
+    sortOrder?: number;
+    active?: boolean;
+  }
+) {
+  return apiFetch<any>(`/api/faqs/${encodeURIComponent(id)}`, {
+    method: 'PATCH',
+    body: JSON.stringify(data),
+  });
+}
+
+export async function apiDeleteFaq(id: string): Promise<boolean> {
+  const res = await apiFetch(`/api/faqs/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
+  });
+  return res.success;
+}
+
 
