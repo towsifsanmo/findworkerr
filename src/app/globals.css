@@ -13219,6 +13219,215 @@ textarea:focus-visible {
   border-radius: 9999px;
 }
 
+.category-showcase-section {
+  background: #fff;
+  color: var(--color-secondary);
+}
+
+.category-carousel {
+  width: 100%;
+}
+
+.category-carousel-stage {
+  position: relative;
+  display: flex;
+  width: 100%;
+
+  height: 440px;
+  margin: 0 auto;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.category-carousel-drag-surface {
+  position: absolute;
+  inset: 0;
+  z-index: 50;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.category-carousel-drag-surface:active {
+  cursor: grabbing;
+}
+
+.category-carousel-card {
+  position: absolute;
+  width: 260px;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #ddd;
+  box-shadow: 0 20px 60px rgba(20, 25, 22, 0.2);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.category-carousel-image {
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.category-carousel-shade,
+.category-carousel-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.category-carousel-shade {
+  background: #000;
+}
+
+.category-carousel-gradient {
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.08) 58%, transparent);
+}
+
+.category-carousel-badge {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  border-radius: 999px;
+  padding: 7px 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #1c2420;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.category-carousel-card-copy {
+  position: absolute;
+  right: 22px;
+  bottom: 28px;
+  left: 22px;
+  color: #fff;
+  text-align: left;
+}
+
+.category-carousel-title {
+  
+  margin: 0 0 6px;
+  font-size: 1.28rem;
+  font-weight: 750;
+  line-height: 1.2;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.category-carousel-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.category-carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 12px auto 0;
+}
+
+.category-carousel-arrow {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(28, 36, 32, 0.16);
+  border-radius: 50%;
+  background: #fff;
+  color: #1c2420;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.category-carousel-arrow:hover {
+  border-color: #1c2420;
+  background: #1c2420;
+  color: #fff;
+}
+
+.category-carousel-current {
+  display: flex;
+  min-width: 210px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+}
+
+.category-carousel-current > span {
+  color: #717a74;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.category-carousel-current > button {
+  border: 0;
+  padding: 4px;
+  background: transparent;
+  color: #1c2420;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 750;
+}
+
+.category-carousel-current > button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .category-carousel-stage {
+    height: 350px;
+  }
+
+  .category-carousel-card {
+    width: 190px;
+    height: 270px;
+    border-radius: 18px;
+  }
+
+  .category-carousel-card-copy {
+    right: 16px;
+    bottom: 20px;
+    left: 16px;
+  }
+
+  .category-carousel-title {
+    font-size: 1.05rem;
+  }
+
+  .category-carousel-description {
+    font-size: 0.72rem;
+  }
+
+  .category-carousel-controls {
+    gap: 14px;
+  }
+
+  .category-carousel-current {
+    min-width: 170px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .category-carousel-arrow {
+    transition: none;
+  }
+}
+
 /* 2. VIP Independents Card Skeleton (Meet the Independents & Curated Spotlight) */
 .vip-independents-card.is-skeleton {
   pointer-events: none;

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { WorkerModal } from '@/components/WorkerModal';
+import CategoryCarousel from '@/components/CategoryCarousel';
 import { getAllWorkers, fetchWorkersFromDb, fetchCategoriesDetailedFromDb, fetchApprovedReviewsFromDb } from '@/lib/workers-data';
 import { getAllArticles, fetchArticlesFromDb } from '@/lib/blog-data';
 import { apiGetFaqs } from '@/lib/api-client';
@@ -481,13 +482,13 @@ export default function HomePage() {
           </section>
 
           {/* 3. Roles / Browse Talent by Category (#roles) */}
-          <section className="section-padding reveal-on-scroll site-footer" id="roles">
+          <section className="section-padding reveal-on-scroll category-showcase-section" id="roles">
             <div className="container">
               <div className="section-header">
                 <div className="section-header-left">
                   <h2 style={{ fontSize: '2.2rem' }}>Explore talent by craft.</h2>
                   <p className="section-subtitle">
-                    Independent specialists across digital engineering, design, and growth.
+                    Browse skilled professionals and find the right expert for your next project.
                   </p>
                 </div>
                 {/* <div>
@@ -500,80 +501,34 @@ export default function HomePage() {
                 </div> */}
               </div>
 
-              <div className="categories-8col-grid">
-                {isLoadingData && categories.length === 0 ? (
-                  [...Array(8)].map((_, i) => (
+              {isLoadingData && categories.length === 0 ? (
+                <div className="categories-8col-grid">
+                  {[...Array(8)].map((_, i) => (
                     <div key={i} className="role-category-box is-skeleton">
                       <div className="role-icon-skeleton fw-skeleton-bone"></div>
                       <div className="role-title-skeleton fw-skeleton-bone"></div>
                       <div className="role-pill-skeleton fw-skeleton-bone"></div>
                     </div>
-                  ))
-                ) : categories.length === 0 ? (
-                  <div className="data-not-found-state">
-                    <div className="not-found-icon-wrap">
-                      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle>
-                        <line x1="12" y1="8" x2="12" y2="12"></line>
-                        <line x1="12" y1="16" x2="12.01" y2="16"></line>
-                      </svg>
-                    </div>
-                    <h4 className="not-found-title">Data not found</h4>
-                    <p className="not-found-desc">Unable to load categories from the database. Please check your connection or retry.</p>
-                    <button type="button" className="btn btn-outline btn-sm not-found-retry-btn" onClick={loadData}>
-                      ↻ Try Again
-                    </button>
+                  ))}
+                </div>
+              ) : categories.length === 0 ? (
+                <div className="data-not-found-state">
+                  <div className="not-found-icon-wrap">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="12" cy="12" r="10"></circle>
+                      <line x1="12" y1="8" x2="12" y2="12"></line>
+                      <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                    </svg>
                   </div>
-                ) : (
-                  categories.slice(0, 8).map((cat) => {
-                    const displayTitle = cat.name;
-
-                    const cleanInner = cat.icon ? cat.icon.replace(/^<svg[^>]*>|<\/svg>$/gi, '') : '';
-
-                    return (
-                      <div
-                        key={cat.id || cat.slug || cat.name}
-                        className="role-category-box"
-                        data-trade={cat.name}
-                        onClick={() => handleCategoryClick(cat.name)}
-                      >
-                        <div className="role-icon-circle">
-                          {cleanInner ? (
-                            <svg
-                              width="22"
-                              height="22"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              dangerouslySetInnerHTML={{ __html: cleanInner }}
-                            />
-                          ) : (
-                            <svg
-                              width="22"
-                              height="22"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              strokeWidth="2.2"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            >
-                              <circle cx="12" cy="12" r="10" />
-                              <line x1="12" y1="8" x2="12" y2="12" />
-                              <line x1="12" y1="16" x2="12.01" y2="16" />
-                            </svg>
-                          )}
-                        </div>
-                        <div className="role-title">{displayTitle}</div>
-                        {/* <div className="role-count-pill">{cat.description || '★ 4.98 • Direct Hire'}</div> */}
-                      </div>
-                    );
-                  })
-                )}
-              </div>
+                  <h4 className="not-found-title">Data not found</h4>
+                  <p className="not-found-desc">Unable to load categories from the database. Please check your connection or retry.</p>
+                  <button type="button" className="btn btn-outline btn-sm not-found-retry-btn" onClick={loadData}>
+                    ↻ Try Again
+                  </button>
+                </div>
+              ) : (
+                <CategoryCarousel categories={categories.slice(0, 8)} onSelect={handleCategoryClick} />
+              )}
             </div>
           </section>
 

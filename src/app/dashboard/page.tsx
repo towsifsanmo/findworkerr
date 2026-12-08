@@ -862,7 +862,7 @@ export default function DashboardPage() {
             {/* 1. Left: Sculptural Monogram & Brand Identity */}
             <Link href="/#home" className="brand-logo" id="brand-logo-link" aria-label="GigFolio Home">
               <Logo priority className="h-8 sm:h-9 md:h-10 lg:h-12 xl:h-14 2xl:h-16" />
-              <span className="dash-brand-badge">Studio</span>
+              
             </Link>
 
             {/* 3. Right: Visibility Status, Preview CTA & User Avatar */}
