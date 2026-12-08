@@ -284,6 +284,7 @@ export const CategoryScalarFieldEnum = {
   slug: 'slug',
   description: 'description',
   icon: 'icon',
+  image: 'image',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -610,7 +611,8 @@ export const CategoryOrderByRelevanceFieldEnum = {
   name: 'name',
   slug: 'slug',
   description: 'description',
-  icon: 'icon'
+  icon: 'icon',
+  image: 'image'
 } as const
 
 export type CategoryOrderByRelevanceFieldEnum = (typeof CategoryOrderByRelevanceFieldEnum)[keyof typeof CategoryOrderByRelevanceFieldEnum]

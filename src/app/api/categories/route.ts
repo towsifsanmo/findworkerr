@@ -30,7 +30,12 @@ export async function POST(req: NextRequest) {
       return errorResponse(parsed.error.issues[0]?.message || 'Invalid category data.');
     }
 
-    const created = await createCategory(parsed.data.name, parsed.data.description, parsed.data.icon);
+    const created = await createCategory(
+      parsed.data.name,
+      parsed.data.description,
+      parsed.data.icon,
+      parsed.data.image,
+    );
     return successResponse(created, 'Category created.', undefined, 201);
   } catch (err) {
     return serverErrorResponse(err, 'Failed to create category.');

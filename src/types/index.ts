@@ -140,6 +140,7 @@ export interface CategoryItem {
   slug: string;
   description?: string | null;
   icon?: string | null;
+  image?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }

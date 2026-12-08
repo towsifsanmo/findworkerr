@@ -180,11 +180,14 @@ export default function AdminPage() {
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
   const [editingCategory, setEditingCategory] = useState<CategoryItem | null>(null);
   const [isSavingCategory, setIsSavingCategory] = useState(false);
+  const [isUploadingCategoryImage, setIsUploadingCategoryImage] = useState(false);
+  const categoryImageInputRef = React.useRef<HTMLInputElement>(null);
   const [categorySearch, setCategorySearch] = useState('');
   const [categoryForm, setCategoryForm] = useState({
     name: '',
     description: '',
     icon: '',
+    image: '',
   });
 
   // Settings form state
@@ -496,7 +499,7 @@ export default function AdminPage() {
 
   const handleOpenCreateCategory = () => {
     setEditingCategory(null);
-    setCategoryForm({ name: '', description: '', icon: '' });
+    setCategoryForm({ name: '', description: '', icon: '', image: '' });
     setIsCategoryModalOpen(true);
   };
 
@@ -506,14 +509,37 @@ export default function AdminPage() {
       name: cat.name,
       description: cat.description || '',
       icon: cat.icon || '',
+      image: cat.image || '',
     });
     setIsCategoryModalOpen(true);
+  };
+
+  const handleCategoryImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+
+    setIsUploadingCategoryImage(true);
+    const result = await apiUploadFile(file, { categoryImage: true });
+    if (!result.success || !result.url) {
+      showToast(result.error || 'Failed to upload category image.');
+      setIsUploadingCategoryImage(false);
+      return;
+    }
+
+    setCategoryForm((previous) => ({ ...previous, image: result.url }));
+    showToast('✓ Category image uploaded!');
+    setIsUploadingCategoryImage(false);
   };
 
   const handleCategorySubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!categoryForm.name.trim()) {
       showToast('Please enter a category title.');
+      return;
+    }
+    if (!editingCategory && !categoryForm.image) {
+      showToast('Please upload an image for this category.');
       return;
     }
 
@@ -524,6 +550,7 @@ export default function AdminPage() {
           name: categoryForm.name.trim(),
           description: categoryForm.description.trim() || undefined,
           icon: categoryForm.icon.trim() || undefined,
+          image: categoryForm.image.trim(),
         });
         if (updated) {
           showToast(`✓ Category "${updated.name}" updated successfully!`);
@@ -537,12 +564,13 @@ export default function AdminPage() {
         const created = await apiAddCategory(
           categoryForm.name.trim(),
           categoryForm.description.trim() || undefined,
-          categoryForm.icon.trim() || undefined
+          categoryForm.icon.trim() || undefined,
+          categoryForm.image,
         );
         if (created) {
           showToast(`✓ Category "${categoryForm.name}" created successfully!`);
           setIsCategoryModalOpen(false);
-          setCategoryForm({ name: '', description: '', icon: '' });
+          setCategoryForm({ name: '', description: '', icon: '', image: '' });
           await refreshData();
         } else {
           showToast('Failed to create category.');
@@ -1582,7 +1610,15 @@ export default function AdminPage() {
                                     overflow: 'hidden',
                                   }}
                                 >
-                                  {renderCategoryIcon(cat.icon, cat.name)}
+                                  {cat.image ? (
+                                    <img
+                                      src={cat.image}
+                                      alt={`${cat.name} category`}
+                                      style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                                    />
+                                  ) : (
+                                    renderCategoryIcon(cat.icon, cat.name)
+                                  )}
                                 </div>
                                 <div style={{ minWidth: 0 }}>
                                   <h3
@@ -3236,7 +3272,7 @@ export default function AdminPage() {
             padding: '20px',
           }}
           onClick={(e) => {
-            if (e.target === e.currentTarget) {
+            if (e.target === e.currentTarget && !isUploadingCategoryImage) {
               setIsCategoryModalOpen(false);
               setEditingCategory(null);
             }
@@ -3282,6 +3318,7 @@ export default function AdminPage() {
                   setIsCategoryModalOpen(false);
                   setEditingCategory(null);
                 }}
+                disabled={isUploadingCategoryImage}
                 aria-label="Close"
                 style={{ fontSize: '1.4rem', background: 'none', border: 'none', cursor: 'pointer', color: '#6B7280' }}
               >
@@ -3304,6 +3341,61 @@ export default function AdminPage() {
                     onChange={(e) => setCategoryForm({ ...categoryForm, name: e.target.value })}
                     style={{ width: '100%' }}
                   />
+                </div>
+
+                <div style={{ marginBottom: '16px' }}>
+                  <label className="dash-label" style={{ display: 'block', marginBottom: '6px', fontWeight: 600 }}>
+                    Category Image {!editingCategory && <span style={{ color: '#DC2626' }}>*</span>}
+                  </label>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                    <div
+                      style={{
+                        width: '112px',
+                        height: '76px',
+                        borderRadius: '8px',
+                        border: '1px solid #E5E7EB',
+                        background: '#F3F4F6',
+                        overflow: 'hidden',
+                        display: 'grid',
+                        placeItems: 'center',
+                        flexShrink: 0,
+                      }}
+                    >
+                      {categoryForm.image ? (
+                        <img
+                          src={categoryForm.image}
+                          alt="Category image preview"
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
+                      ) : (
+                        <span style={{ color: '#9CA3AF', fontSize: '0.75rem' }}>No image</span>
+                      )}
+                    </div>
+                    <div>
+                      <input
+                        ref={categoryImageInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp,image/gif"
+                        onChange={handleCategoryImageUpload}
+                        style={{ display: 'none' }}
+                      />
+                      <button
+                        type="button"
+                        className="btn btn-outline btn-sm"
+                        onClick={() => categoryImageInputRef.current?.click()}
+                        disabled={isUploadingCategoryImage}
+                      >
+                        {isUploadingCategoryImage
+                          ? 'Uploading...'
+                          : categoryForm.image
+                            ? 'Change image'
+                            : 'Choose image'}
+                      </button>
+                      <p style={{ margin: '6px 0 0', color: '#6B7280', fontSize: '0.72rem' }}>
+                        JPG, PNG, WebP or GIF. Maximum 5 MB.
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 <div style={{ marginBottom: '16px' }}>
@@ -3371,14 +3463,14 @@ export default function AdminPage() {
                     setIsCategoryModalOpen(false);
                     setEditingCategory(null);
                   }}
-                  disabled={isSavingCategory}
+                  disabled={isSavingCategory || isUploadingCategoryImage}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   className="admin-btn-primary"
-                  disabled={isSavingCategory}
+                  disabled={isSavingCategory || isUploadingCategoryImage}
                   style={{ minWidth: '120px' }}
                 >
                   {isSavingCategory

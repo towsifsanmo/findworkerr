@@ -8,18 +8,19 @@ export async function getAllCategories() {
   return categories;
 }
 
-export async function createCategory(name: string, description?: string, icon?: string) {
+export async function createCategory(name: string, description?: string, icon?: string, image?: string) {
   const trimmed = name.trim();
   const slug = trimmed.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
   const cat = await prisma.category.upsert({
     where: { name: trimmed },
-    update: { description, icon },
+    update: { description, icon, image },
     create: {
       name: trimmed,
       slug,
       description: description || `Specialists and services in ${trimmed}`,
       icon,
+      image,
     },
   });
 
@@ -29,7 +30,7 @@ export async function createCategory(name: string, description?: string, icon?: 
 
 export async function updateCategory(
   idOrName: string,
-  data: { name?: string; description?: string; icon?: string }
+  data: { name?: string; description?: string; icon?: string; image?: string }
 ) {
   try {
     const existing = await prisma.category.findFirst({
@@ -40,12 +41,21 @@ export async function updateCategory(
 
     if (!existing) return null;
 
-    const updateData: { name?: string; slug?: string; description?: string; icon?: string | null } = {};
+    const updateData: {
+      name?: string;
+      slug?: string;
+      description?: string;
+      icon?: string | null;
+      image?: string | null;
+    } = {};
     if (data.description !== undefined) {
       updateData.description = data.description.trim();
     }
     if (data.icon !== undefined) {
       updateData.icon = data.icon.trim() || null;
+    }
+    if (data.image !== undefined) {
+      updateData.image = data.image.trim() || null;
     }
 
     const oldName = existing.name;

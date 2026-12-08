@@ -14,12 +14,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { CategoryItem } from "@/types";
 
-const categoryImages = [
-  "/assets/images/hero_craftsman.jpg",
-  "/assets/images/worker_electrician.jpg",
-  "/assets/images/worker_plumber.jpg",
-];
-
 const getCarouselConfig = (width: number) => {
   if (width < 640) {
     return {
@@ -66,9 +60,10 @@ export default function CategoryCarousel({ categories, onSelect }: CategoryCarou
   const [activeIndex, setActiveIndex] = useState(0);
   const total = categories.length;
   const config = useMemo(() => getCarouselConfig(windowWidth), [windowWidth]);
-  const currentIndex = activeIndex % total;
+  const currentIndex = total > 0 ? activeIndex % total : 0;
 
   useMotionValueEvent(scrollProgress, "change", (progress) => {
+    if (total === 0) return;
     const nextIndex = ((Math.round(progress) % total) + total) % total;
     setActiveIndex((currentIndex) =>
       currentIndex === nextIndex ? currentIndex : nextIndex,
@@ -107,6 +102,8 @@ export default function CategoryCarousel({ categories, onSelect }: CategoryCarou
     });
   };
 
+  if (total === 0) return null;
+
   return (
     <div className="category-carousel">
       <div className="category-carousel-stage">
@@ -128,7 +125,6 @@ export default function CategoryCarousel({ categories, onSelect }: CategoryCarou
           <CategoryCard
             key={category.id || category.slug || category.name}
             category={category}
-            image={categoryImages[index % categoryImages.length]}
             index={index}
             total={total}
             progress={scrollProgress}
@@ -148,7 +144,7 @@ export default function CategoryCarousel({ categories, onSelect }: CategoryCarou
         </button>
         <div className="category-carousel-current" aria-live="polite">
           <button type="button" onClick={() => onSelect(categories[currentIndex].name)}>
-             {categories[currentIndex].name}
+            {categories[currentIndex].name}
           </button>
         </div>
         <button
@@ -166,14 +162,13 @@ export default function CategoryCarousel({ categories, onSelect }: CategoryCarou
 
 interface CategoryCardProps {
   category: CategoryItem;
-  image: string;
   index: number;
   total: number;
   progress: MotionValue<number>;
   config: ReturnType<typeof getCarouselConfig>;
 }
 
-function CategoryCard({ category, image, index, total, progress, config }: CategoryCardProps) {
+function CategoryCard({ category, index, total, progress, config }: CategoryCardProps) {
   const offset = useTransform(progress, (value) => {
     let difference = (index - value) % total;
     if (difference > total / 2) difference -= total;
@@ -190,14 +185,14 @@ function CategoryCard({ category, image, index, total, progress, config }: Categ
       style={{
         x: useTransform(offset, (value) => value * config.xMultiplier),
         y: useTransform(offset, (value) =>
-        Math.abs(value) < 0.05 ? 0 : Math.abs(value) * config.yMultiplier,
+          Math.abs(value) < 0.05 ? 0 : Math.abs(value) * config.yMultiplier,
         ),
         rotate: useTransform(offset, (value) =>
-        Math.abs(value) < 0.05 ? 0 : value * config.rotationMultiplier,
+          Math.abs(value) < 0.05 ? 0 : value * config.rotationMultiplier,
         ),
         scale: useTransform(
-        offset,
-        (value) => 1 - Math.abs(value) * config.scaleReduction,
+          offset,
+          (value) => 1 - Math.abs(value) * config.scaleReduction,
         ),
         opacity,
         zIndex: useTransform(offset, (value) => Math.round(100 - Math.abs(value) * 10)),
@@ -205,14 +200,18 @@ function CategoryCard({ category, image, index, total, progress, config }: Categ
       className="category-carousel-card"
       aria-hidden="true"
     >
-      <Image
-        src={image}
-        alt=""
-        fill
-        sizes="(max-width: 640px) 190px, (max-width: 1024px) 230px, 260px"
-        className="category-carousel-image"
-        priority={index < 3}
-      />
+      {category.image ? (
+        <Image
+          src={category.image}
+          alt=""
+          fill
+          sizes="(max-width: 640px) 190px, (max-width: 1024px) 230px, 260px"
+          className="category-carousel-image"
+          priority={index < 3}
+        />
+      ) : (
+        <div className="category-carousel-placeholder" />
+      )}
       <motion.div
         style={{
           opacity: useTransform(offset, [-2, -0.5, 0, 0.5, 2], [0.55, 0.2, 0, 0.2, 0.55]),

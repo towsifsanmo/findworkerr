@@ -199,15 +199,23 @@ export async function apiGetCategoriesDetailed(): Promise<CategoryItem[]> {
   return res.data && Array.isArray(res.data) ? res.data : [];
 }
 
-export async function apiAddCategory(name: string, description?: string, icon?: string): Promise<CategoryItem | null> {
+export async function apiAddCategory(
+  name: string,
+  description?: string,
+  icon?: string,
+  image?: string,
+): Promise<CategoryItem | null> {
   const res = await apiFetch<CategoryItem>('/api/categories', {
     method: 'POST',
-    body: JSON.stringify({ name, description, icon }),
+    body: JSON.stringify({ name, description, icon, image }),
   });
   return res.data || null;
 }
 
-export async function apiUpdateCategory(id: string, data: { name?: string; description?: string; icon?: string }): Promise<CategoryItem | null> {
+export async function apiUpdateCategory(
+  id: string,
+  data: { name?: string; description?: string; icon?: string; image?: string },
+): Promise<CategoryItem | null> {
   const res = await apiFetch<CategoryItem>(`/api/categories/${encodeURIComponent(id)}`, {
     method: 'PUT',
     body: JSON.stringify(data),
@@ -409,10 +417,16 @@ export async function apiSendInquiry(data: {
   return res.success;
 }
 
-export async function apiUploadFile(file: File): Promise<{ success: boolean; url?: string; error?: string }> {
+export async function apiUploadFile(
+  file: File,
+  options: { categoryImage?: boolean } = {},
+): Promise<{ success: boolean; url?: string; error?: string }> {
   try {
     const formData = new FormData();
     formData.append('file', file);
+    if (options.categoryImage) {
+      formData.append('purpose', 'category-image');
+    }
 
     const res = await fetch('/api/upload', {
       method: 'POST',
