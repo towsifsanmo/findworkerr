@@ -36,7 +36,12 @@ export async function GET(req: NextRequest) {
       includeDrafts,
     });
 
-    return successResponse(result.workers, undefined, { pagination: result.pagination });
+    const workers = result.workers.map((worker) => ({
+      ...worker,
+      email: undefined,
+      phone: undefined,
+    }));
+    return successResponse(workers, undefined, { pagination: result.pagination });
   } catch (err) {
     return serverErrorResponse(err, 'Failed to fetch workers list.');
   }

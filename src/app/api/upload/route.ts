@@ -26,6 +26,7 @@ export async function POST(req: NextRequest) {
 
     const formData = await req.formData();
     const isCategoryImage = formData.get('purpose') === 'category-image';
+    const isPlatformLogo = formData.get('purpose') === 'platform-logo';
     const fileEntry = formData.get('file');
     if (!(fileEntry instanceof File)) {
       return errorResponse('No file provided in form data.');
@@ -33,10 +34,10 @@ export async function POST(req: NextRequest) {
     const file = fileEntry;
 
     let userId: string;
-    if (isCategoryImage) {
+    if (isCategoryImage || isPlatformLogo) {
       const admin = await requireAdmin();
       if (!admin) {
-        return forbiddenResponse('Administrator privileges required to upload category images.');
+        return forbiddenResponse('Administrator privileges required to upload this image.');
       }
       userId = admin.user.id;
     } else {
@@ -73,7 +74,7 @@ export async function POST(req: NextRequest) {
     const buffer = Buffer.from(bytes);
 
     // Generate safe filename
-    const ext = isCategoryImage
+    const ext = isCategoryImage || isPlatformLogo
       ? MIME_EXTENSIONS[file.type]
       : path.extname(file.name) || MIME_EXTENSIONS[file.type] || '.jpg';
     const safeBase = file.name.replace(/[^a-zA-Z0-9]/g, '-').slice(0, 30);

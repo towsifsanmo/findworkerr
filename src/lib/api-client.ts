@@ -1,4 +1,4 @@
-import { Worker, Review, PlatformStats, BlogArticle, User, CategoryItem, VisitorItem, VisitorStats } from '@/types';
+import { Worker, Review, PlatformStats, BlogArticle, User, CategoryItem, VisitorItem, VisitorStats, PlatformCatalog } from '@/types';
 
 async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise<{ success: boolean; data?: T; error?: string; message?: string; meta?: any }> {
   try {
@@ -137,10 +137,54 @@ export async function apiToggleWorkerFeatured(id: string): Promise<Worker | null
 // 2. PLATFORMS, PORTFOLIO & EXPERIENCE
 // ---------------------------------------------------------------------------
 
-export async function apiSaveWorkerPlatform(workerId: string, platformData: any): Promise<boolean> {
+export async function apiSaveWorkerPlatform(
+  workerId: string,
+  platformData: {
+    id?: string;
+    catalogPlatformId: string;
+    url: string;
+    badge?: string;
+    actionText?: string;
+    active?: boolean;
+  },
+): Promise<boolean> {
   const res = await apiFetch(`/api/workers/${encodeURIComponent(workerId)}/platforms`, {
     method: 'POST',
     body: JSON.stringify(platformData),
+  });
+  return res.success;
+}
+
+export async function apiGetPlatformCatalog(): Promise<PlatformCatalog[]> {
+  const res = await apiFetch<PlatformCatalog[]>('/api/platform-catalog');
+  if (!res.success || !Array.isArray(res.data)) {
+    throw new Error(res.error || 'Failed to load platform catalog.');
+  }
+  return res.data;
+}
+
+export async function apiCreatePlatformCatalog(data: Omit<PlatformCatalog, 'id'>): Promise<PlatformCatalog | null> {
+  const res = await apiFetch<PlatformCatalog>('/api/platform-catalog', {
+    method: 'POST',
+    body: JSON.stringify(data),
+  });
+  return res.data || null;
+}
+
+export async function apiUpdatePlatformCatalog(
+  id: string,
+  data: Omit<PlatformCatalog, 'id'>,
+): Promise<PlatformCatalog | null> {
+  const res = await apiFetch<PlatformCatalog>(`/api/platform-catalog/${encodeURIComponent(id)}`, {
+    method: 'PUT',
+    body: JSON.stringify(data),
+  });
+  return res.data || null;
+}
+
+export async function apiDeletePlatformCatalog(id: string): Promise<boolean> {
+  const res = await apiFetch(`/api/platform-catalog/${encodeURIComponent(id)}`, {
+    method: 'DELETE',
   });
   return res.success;
 }
@@ -419,13 +463,15 @@ export async function apiSendInquiry(data: {
 
 export async function apiUploadFile(
   file: File,
-  options: { categoryImage?: boolean } = {},
+  options: { categoryImage?: boolean; platformLogo?: boolean } = {},
 ): Promise<{ success: boolean; url?: string; error?: string }> {
   try {
     const formData = new FormData();
     formData.append('file', file);
     if (options.categoryImage) {
       formData.append('purpose', 'category-image');
+    } else if (options.platformLogo) {
+      formData.append('purpose', 'platform-logo');
     }
 
     const res = await fetch('/api/upload', {

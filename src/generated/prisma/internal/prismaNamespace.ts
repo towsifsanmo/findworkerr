@@ -405,6 +405,7 @@ export const ModelName = {
   Verification: 'Verification',
   WorkerProfile: 'WorkerProfile',
   PlatformLink: 'PlatformLink',
+  PlatformCatalog: 'PlatformCatalog',
   PortfolioItem: 'PortfolioItem',
   ExperienceItem: 'ExperienceItem',
   Review: 'Review',
@@ -431,7 +432,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "admin" | "adminSession" | "user" | "session" | "account" | "verification" | "workerProfile" | "platformLink" | "portfolioItem" | "experienceItem" | "review" | "category" | "article" | "inquiry" | "platformClick" | "visitor" | "pageView" | "rateLimit" | "faqItem"
+    modelProps: "admin" | "adminSession" | "user" | "session" | "account" | "verification" | "workerProfile" | "platformLink" | "platformCatalog" | "portfolioItem" | "experienceItem" | "review" | "category" | "article" | "inquiry" | "platformClick" | "visitor" | "pageView" | "rateLimit" | "faqItem"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -960,6 +961,72 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.PlatformLinkCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.PlatformLinkCountAggregateOutputType> | number
+        }
+      }
+    }
+    PlatformCatalog: {
+      payload: Prisma.$PlatformCatalogPayload<ExtArgs>
+      fields: Prisma.PlatformCatalogFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.PlatformCatalogFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.PlatformCatalogFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>
+        }
+        findFirst: {
+          args: Prisma.PlatformCatalogFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.PlatformCatalogFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>
+        }
+        findMany: {
+          args: Prisma.PlatformCatalogFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>[]
+        }
+        create: {
+          args: Prisma.PlatformCatalogCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>
+        }
+        createMany: {
+          args: Prisma.PlatformCatalogCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        delete: {
+          args: Prisma.PlatformCatalogDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>
+        }
+        update: {
+          args: Prisma.PlatformCatalogUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>
+        }
+        deleteMany: {
+          args: Prisma.PlatformCatalogDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.PlatformCatalogUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        upsert: {
+          args: Prisma.PlatformCatalogUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$PlatformCatalogPayload>
+        }
+        aggregate: {
+          args: Prisma.PlatformCatalogAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregatePlatformCatalog>
+        }
+        groupBy: {
+          args: Prisma.PlatformCatalogGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlatformCatalogGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.PlatformCatalogCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.PlatformCatalogCountAggregateOutputType> | number
         }
       }
     }
@@ -1857,6 +1924,7 @@ export type WorkerProfileScalarFieldEnum = (typeof WorkerProfileScalarFieldEnum)
 export const PlatformLinkScalarFieldEnum = {
   id: 'id',
   workerId: 'workerId',
+  catalogPlatformId: 'catalogPlatformId',
   name: 'name',
   url: 'url',
   icon: 'icon',
@@ -1869,6 +1937,17 @@ export const PlatformLinkScalarFieldEnum = {
 } as const
 
 export type PlatformLinkScalarFieldEnum = (typeof PlatformLinkScalarFieldEnum)[keyof typeof PlatformLinkScalarFieldEnum]
+
+
+export const PlatformCatalogScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  logo: 'logo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformCatalogScalarFieldEnum = (typeof PlatformCatalogScalarFieldEnum)[keyof typeof PlatformCatalogScalarFieldEnum]
 
 
 export const PortfolioItemScalarFieldEnum = {
@@ -2199,6 +2278,7 @@ export type WorkerProfileOrderByRelevanceFieldEnum = (typeof WorkerProfileOrderB
 export const PlatformLinkOrderByRelevanceFieldEnum = {
   id: 'id',
   workerId: 'workerId',
+  catalogPlatformId: 'catalogPlatformId',
   name: 'name',
   url: 'url',
   icon: 'icon',
@@ -2207,6 +2287,15 @@ export const PlatformLinkOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlatformLinkOrderByRelevanceFieldEnum = (typeof PlatformLinkOrderByRelevanceFieldEnum)[keyof typeof PlatformLinkOrderByRelevanceFieldEnum]
+
+
+export const PlatformCatalogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  logo: 'logo'
+} as const
+
+export type PlatformCatalogOrderByRelevanceFieldEnum = (typeof PlatformCatalogOrderByRelevanceFieldEnum)[keyof typeof PlatformCatalogOrderByRelevanceFieldEnum]
 
 
 export const PortfolioItemOrderByRelevanceFieldEnum = {
@@ -2572,6 +2661,7 @@ export type GlobalOmitConfig = {
   verification?: Prisma.VerificationOmit
   workerProfile?: Prisma.WorkerProfileOmit
   platformLink?: Prisma.PlatformLinkOmit
+  platformCatalog?: Prisma.PlatformCatalogOmit
   portfolioItem?: Prisma.PortfolioItemOmit
   experienceItem?: Prisma.ExperienceItemOmit
   review?: Prisma.ReviewOmit

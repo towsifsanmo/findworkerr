@@ -1,5 +1,13 @@
+export interface PlatformCatalog {
+  id: string;
+  name: string;
+  logo: string;
+}
+
 export interface PlatformLink {
   id?: string;
+  catalogPlatformId?: string | null;
+  catalogPlatform?: PlatformCatalog | null;
   name: string;
   url: string;
   icon: string;

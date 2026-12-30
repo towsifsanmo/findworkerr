@@ -66,7 +66,7 @@ export async function getWorkers(params: GetWorkersParams = {}) {
       skip: (page - 1) * pageSize,
       take: pageSize,
       include: {
-        platforms: { where: { active: true } },
+        platforms: { where: { active: true }, include: { catalogPlatform: true } },
         portfolio: true,
         experience: true,
         reviews: { where: { approved: true }, orderBy: { createdAt: 'desc' } },
@@ -110,7 +110,7 @@ export async function getWorkerById(id: string) {
   const worker = await prisma.workerProfile.findUnique({
     where: { id },
     include: {
-      platforms: { orderBy: { createdAt: 'asc' } },
+      platforms: { orderBy: { createdAt: 'asc' }, include: { catalogPlatform: true } },
       portfolio: { orderBy: { createdAt: 'desc' } },
       experience: { orderBy: { createdAt: 'desc' } },
       reviews: { orderBy: { createdAt: 'desc' } },
@@ -158,13 +158,6 @@ export async function createWorkerProfile(data: {
       phone: data.phone,
       website: data.website,
       status: 'published',
-      platforms: {
-        create: [
-          { name: 'Upwork', url: 'https://upwork.com', icon: 'upwork', badge: 'Top Rated Plus', actionText: 'Hire on Upwork' },
-          { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin', badge: 'Verified Pro', actionText: 'Connect on LinkedIn' },
-          { name: 'GitHub', url: 'https://github.com', icon: 'github', badge: 'Active Repositories', actionText: 'Inspect Code' },
-        ],
-      },
       experience: {
         create: [
           {

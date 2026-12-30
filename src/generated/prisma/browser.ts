@@ -58,6 +58,11 @@ export type WorkerProfile = Prisma.WorkerProfileModel
  */
 export type PlatformLink = Prisma.PlatformLinkModel
 /**
+ * Model PlatformCatalog
+ *
+ */
+export type PlatformCatalog = Prisma.PlatformCatalogModel
+/**
  * Model PortfolioItem
  * 
  */

@@ -59,6 +59,7 @@ export const ModelName = {
   Verification: 'Verification',
   WorkerProfile: 'WorkerProfile',
   PlatformLink: 'PlatformLink',
+  PlatformCatalog: 'PlatformCatalog',
   PortfolioItem: 'PortfolioItem',
   ExperienceItem: 'ExperienceItem',
   Review: 'Review',
@@ -217,6 +218,7 @@ export type WorkerProfileScalarFieldEnum = (typeof WorkerProfileScalarFieldEnum)
 export const PlatformLinkScalarFieldEnum = {
   id: 'id',
   workerId: 'workerId',
+  catalogPlatformId: 'catalogPlatformId',
   name: 'name',
   url: 'url',
   icon: 'icon',
@@ -229,6 +231,17 @@ export const PlatformLinkScalarFieldEnum = {
 } as const
 
 export type PlatformLinkScalarFieldEnum = (typeof PlatformLinkScalarFieldEnum)[keyof typeof PlatformLinkScalarFieldEnum]
+
+
+export const PlatformCatalogScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  logo: 'logo',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type PlatformCatalogScalarFieldEnum = (typeof PlatformCatalogScalarFieldEnum)[keyof typeof PlatformCatalogScalarFieldEnum]
 
 
 export const PortfolioItemScalarFieldEnum = {
@@ -559,6 +572,7 @@ export type WorkerProfileOrderByRelevanceFieldEnum = (typeof WorkerProfileOrderB
 export const PlatformLinkOrderByRelevanceFieldEnum = {
   id: 'id',
   workerId: 'workerId',
+  catalogPlatformId: 'catalogPlatformId',
   name: 'name',
   url: 'url',
   icon: 'icon',
@@ -567,6 +581,15 @@ export const PlatformLinkOrderByRelevanceFieldEnum = {
 } as const
 
 export type PlatformLinkOrderByRelevanceFieldEnum = (typeof PlatformLinkOrderByRelevanceFieldEnum)[keyof typeof PlatformLinkOrderByRelevanceFieldEnum]
+
+
+export const PlatformCatalogOrderByRelevanceFieldEnum = {
+  id: 'id',
+  name: 'name',
+  logo: 'logo'
+} as const
+
+export type PlatformCatalogOrderByRelevanceFieldEnum = (typeof PlatformCatalogOrderByRelevanceFieldEnum)[keyof typeof PlatformCatalogOrderByRelevanceFieldEnum]
 
 
 export const PortfolioItemOrderByRelevanceFieldEnum = {

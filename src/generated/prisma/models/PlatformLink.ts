@@ -37,6 +37,7 @@ export type PlatformLinkSumAggregateOutputType = {
 export type PlatformLinkMinAggregateOutputType = {
   id: string | null
   workerId: string | null
+  catalogPlatformId: string | null
   name: string | null
   url: string | null
   icon: string | null
@@ -51,6 +52,7 @@ export type PlatformLinkMinAggregateOutputType = {
 export type PlatformLinkMaxAggregateOutputType = {
   id: string | null
   workerId: string | null
+  catalogPlatformId: string | null
   name: string | null
   url: string | null
   icon: string | null
@@ -65,6 +67,7 @@ export type PlatformLinkMaxAggregateOutputType = {
 export type PlatformLinkCountAggregateOutputType = {
   id: number
   workerId: number
+  catalogPlatformId: number
   name: number
   url: number
   icon: number
@@ -89,6 +92,7 @@ export type PlatformLinkSumAggregateInputType = {
 export type PlatformLinkMinAggregateInputType = {
   id?: true
   workerId?: true
+  catalogPlatformId?: true
   name?: true
   url?: true
   icon?: true
@@ -103,6 +107,7 @@ export type PlatformLinkMinAggregateInputType = {
 export type PlatformLinkMaxAggregateInputType = {
   id?: true
   workerId?: true
+  catalogPlatformId?: true
   name?: true
   url?: true
   icon?: true
@@ -117,6 +122,7 @@ export type PlatformLinkMaxAggregateInputType = {
 export type PlatformLinkCountAggregateInputType = {
   id?: true
   workerId?: true
+  catalogPlatformId?: true
   name?: true
   url?: true
   icon?: true
@@ -218,6 +224,7 @@ export type PlatformLinkGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type PlatformLinkGroupByOutputType = {
   id: string
   workerId: string
+  catalogPlatformId: string | null
   name: string
   url: string
   icon: string
@@ -255,6 +262,7 @@ export type PlatformLinkWhereInput = {
   NOT?: Prisma.PlatformLinkWhereInput | Prisma.PlatformLinkWhereInput[]
   id?: Prisma.StringFilter<"PlatformLink"> | string
   workerId?: Prisma.StringFilter<"PlatformLink"> | string
+  catalogPlatformId?: Prisma.StringNullableFilter<"PlatformLink"> | string | null
   name?: Prisma.StringFilter<"PlatformLink"> | string
   url?: Prisma.StringFilter<"PlatformLink"> | string
   icon?: Prisma.StringFilter<"PlatformLink"> | string
@@ -265,11 +273,13 @@ export type PlatformLinkWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"PlatformLink"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PlatformLink"> | Date | string
   worker?: Prisma.XOR<Prisma.WorkerProfileScalarRelationFilter, Prisma.WorkerProfileWhereInput>
+  catalogPlatform?: Prisma.XOR<Prisma.PlatformCatalogNullableScalarRelationFilter, Prisma.PlatformCatalogWhereInput> | null
 }
 
 export type PlatformLinkOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
+  catalogPlatformId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   url?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -280,6 +290,7 @@ export type PlatformLinkOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   worker?: Prisma.WorkerProfileOrderByWithRelationInput
+  catalogPlatform?: Prisma.PlatformCatalogOrderByWithRelationInput
   _relevance?: Prisma.PlatformLinkOrderByRelevanceInput
 }
 
@@ -289,6 +300,7 @@ export type PlatformLinkWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.PlatformLinkWhereInput[]
   NOT?: Prisma.PlatformLinkWhereInput | Prisma.PlatformLinkWhereInput[]
   workerId?: Prisma.StringFilter<"PlatformLink"> | string
+  catalogPlatformId?: Prisma.StringNullableFilter<"PlatformLink"> | string | null
   name?: Prisma.StringFilter<"PlatformLink"> | string
   url?: Prisma.StringFilter<"PlatformLink"> | string
   icon?: Prisma.StringFilter<"PlatformLink"> | string
@@ -299,11 +311,13 @@ export type PlatformLinkWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"PlatformLink"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"PlatformLink"> | Date | string
   worker?: Prisma.XOR<Prisma.WorkerProfileScalarRelationFilter, Prisma.WorkerProfileWhereInput>
+  catalogPlatform?: Prisma.XOR<Prisma.PlatformCatalogNullableScalarRelationFilter, Prisma.PlatformCatalogWhereInput> | null
 }, "id">
 
 export type PlatformLinkOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
+  catalogPlatformId?: Prisma.SortOrderInput | Prisma.SortOrder
   name?: Prisma.SortOrder
   url?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -326,6 +340,7 @@ export type PlatformLinkScalarWhereWithAggregatesInput = {
   NOT?: Prisma.PlatformLinkScalarWhereWithAggregatesInput | Prisma.PlatformLinkScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"PlatformLink"> | string
   workerId?: Prisma.StringWithAggregatesFilter<"PlatformLink"> | string
+  catalogPlatformId?: Prisma.StringNullableWithAggregatesFilter<"PlatformLink"> | string | null
   name?: Prisma.StringWithAggregatesFilter<"PlatformLink"> | string
   url?: Prisma.StringWithAggregatesFilter<"PlatformLink"> | string
   icon?: Prisma.StringWithAggregatesFilter<"PlatformLink"> | string
@@ -349,11 +364,13 @@ export type PlatformLinkCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   worker: Prisma.WorkerProfileCreateNestedOneWithoutPlatformsInput
+  catalogPlatform?: Prisma.PlatformCatalogCreateNestedOneWithoutLinksInput
 }
 
 export type PlatformLinkUncheckedCreateInput = {
   id?: string
   workerId: string
+  catalogPlatformId?: string | null
   name: string
   url: string
   icon: string
@@ -377,11 +394,13 @@ export type PlatformLinkUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   worker?: Prisma.WorkerProfileUpdateOneRequiredWithoutPlatformsNestedInput
+  catalogPlatform?: Prisma.PlatformCatalogUpdateOneWithoutLinksNestedInput
 }
 
 export type PlatformLinkUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workerId?: Prisma.StringFieldUpdateOperationsInput | string
+  catalogPlatformId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.StringFieldUpdateOperationsInput | string
@@ -396,6 +415,7 @@ export type PlatformLinkUncheckedUpdateInput = {
 export type PlatformLinkCreateManyInput = {
   id?: string
   workerId: string
+  catalogPlatformId?: string | null
   name: string
   url: string
   icon: string
@@ -423,6 +443,7 @@ export type PlatformLinkUpdateManyMutationInput = {
 export type PlatformLinkUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   workerId?: Prisma.StringFieldUpdateOperationsInput | string
+  catalogPlatformId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.StringFieldUpdateOperationsInput | string
@@ -453,6 +474,7 @@ export type PlatformLinkOrderByRelevanceInput = {
 export type PlatformLinkCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
+  catalogPlatformId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   url?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -471,6 +493,7 @@ export type PlatformLinkAvgOrderByAggregateInput = {
 export type PlatformLinkMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
+  catalogPlatformId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   url?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -485,6 +508,7 @@ export type PlatformLinkMaxOrderByAggregateInput = {
 export type PlatformLinkMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   workerId?: Prisma.SortOrder
+  catalogPlatformId?: Prisma.SortOrder
   name?: Prisma.SortOrder
   url?: Prisma.SortOrder
   icon?: Prisma.SortOrder
@@ -542,6 +566,48 @@ export type PlatformLinkUncheckedUpdateManyWithoutWorkerNestedInput = {
   deleteMany?: Prisma.PlatformLinkScalarWhereInput | Prisma.PlatformLinkScalarWhereInput[]
 }
 
+export type PlatformLinkCreateNestedManyWithoutCatalogPlatformInput = {
+  create?: Prisma.XOR<Prisma.PlatformLinkCreateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput> | Prisma.PlatformLinkCreateWithoutCatalogPlatformInput[] | Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput[]
+  connectOrCreate?: Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput | Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput[]
+  createMany?: Prisma.PlatformLinkCreateManyCatalogPlatformInputEnvelope
+  connect?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+}
+
+export type PlatformLinkUncheckedCreateNestedManyWithoutCatalogPlatformInput = {
+  create?: Prisma.XOR<Prisma.PlatformLinkCreateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput> | Prisma.PlatformLinkCreateWithoutCatalogPlatformInput[] | Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput[]
+  connectOrCreate?: Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput | Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput[]
+  createMany?: Prisma.PlatformLinkCreateManyCatalogPlatformInputEnvelope
+  connect?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+}
+
+export type PlatformLinkUpdateManyWithoutCatalogPlatformNestedInput = {
+  create?: Prisma.XOR<Prisma.PlatformLinkCreateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput> | Prisma.PlatformLinkCreateWithoutCatalogPlatformInput[] | Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput[]
+  connectOrCreate?: Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput | Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput[]
+  upsert?: Prisma.PlatformLinkUpsertWithWhereUniqueWithoutCatalogPlatformInput | Prisma.PlatformLinkUpsertWithWhereUniqueWithoutCatalogPlatformInput[]
+  createMany?: Prisma.PlatformLinkCreateManyCatalogPlatformInputEnvelope
+  set?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  disconnect?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  delete?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  connect?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  update?: Prisma.PlatformLinkUpdateWithWhereUniqueWithoutCatalogPlatformInput | Prisma.PlatformLinkUpdateWithWhereUniqueWithoutCatalogPlatformInput[]
+  updateMany?: Prisma.PlatformLinkUpdateManyWithWhereWithoutCatalogPlatformInput | Prisma.PlatformLinkUpdateManyWithWhereWithoutCatalogPlatformInput[]
+  deleteMany?: Prisma.PlatformLinkScalarWhereInput | Prisma.PlatformLinkScalarWhereInput[]
+}
+
+export type PlatformLinkUncheckedUpdateManyWithoutCatalogPlatformNestedInput = {
+  create?: Prisma.XOR<Prisma.PlatformLinkCreateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput> | Prisma.PlatformLinkCreateWithoutCatalogPlatformInput[] | Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput[]
+  connectOrCreate?: Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput | Prisma.PlatformLinkCreateOrConnectWithoutCatalogPlatformInput[]
+  upsert?: Prisma.PlatformLinkUpsertWithWhereUniqueWithoutCatalogPlatformInput | Prisma.PlatformLinkUpsertWithWhereUniqueWithoutCatalogPlatformInput[]
+  createMany?: Prisma.PlatformLinkCreateManyCatalogPlatformInputEnvelope
+  set?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  disconnect?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  delete?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  connect?: Prisma.PlatformLinkWhereUniqueInput | Prisma.PlatformLinkWhereUniqueInput[]
+  update?: Prisma.PlatformLinkUpdateWithWhereUniqueWithoutCatalogPlatformInput | Prisma.PlatformLinkUpdateWithWhereUniqueWithoutCatalogPlatformInput[]
+  updateMany?: Prisma.PlatformLinkUpdateManyWithWhereWithoutCatalogPlatformInput | Prisma.PlatformLinkUpdateManyWithWhereWithoutCatalogPlatformInput[]
+  deleteMany?: Prisma.PlatformLinkScalarWhereInput | Prisma.PlatformLinkScalarWhereInput[]
+}
+
 export type PlatformLinkCreateWithoutWorkerInput = {
   id?: string
   name: string
@@ -553,10 +619,12 @@ export type PlatformLinkCreateWithoutWorkerInput = {
   clicks?: number
   createdAt?: Date | string
   updatedAt?: Date | string
+  catalogPlatform?: Prisma.PlatformCatalogCreateNestedOneWithoutLinksInput
 }
 
 export type PlatformLinkUncheckedCreateWithoutWorkerInput = {
   id?: string
+  catalogPlatformId?: string | null
   name: string
   url: string
   icon: string
@@ -600,6 +668,7 @@ export type PlatformLinkScalarWhereInput = {
   NOT?: Prisma.PlatformLinkScalarWhereInput | Prisma.PlatformLinkScalarWhereInput[]
   id?: Prisma.StringFilter<"PlatformLink"> | string
   workerId?: Prisma.StringFilter<"PlatformLink"> | string
+  catalogPlatformId?: Prisma.StringNullableFilter<"PlatformLink"> | string | null
   name?: Prisma.StringFilter<"PlatformLink"> | string
   url?: Prisma.StringFilter<"PlatformLink"> | string
   icon?: Prisma.StringFilter<"PlatformLink"> | string
@@ -611,8 +680,63 @@ export type PlatformLinkScalarWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"PlatformLink"> | Date | string
 }
 
+export type PlatformLinkCreateWithoutCatalogPlatformInput = {
+  id?: string
+  name: string
+  url: string
+  icon: string
+  badge?: string | null
+  actionText?: string | null
+  active?: boolean
+  clicks?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  worker: Prisma.WorkerProfileCreateNestedOneWithoutPlatformsInput
+}
+
+export type PlatformLinkUncheckedCreateWithoutCatalogPlatformInput = {
+  id?: string
+  workerId: string
+  name: string
+  url: string
+  icon: string
+  badge?: string | null
+  actionText?: string | null
+  active?: boolean
+  clicks?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PlatformLinkCreateOrConnectWithoutCatalogPlatformInput = {
+  where: Prisma.PlatformLinkWhereUniqueInput
+  create: Prisma.XOR<Prisma.PlatformLinkCreateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput>
+}
+
+export type PlatformLinkCreateManyCatalogPlatformInputEnvelope = {
+  data: Prisma.PlatformLinkCreateManyCatalogPlatformInput | Prisma.PlatformLinkCreateManyCatalogPlatformInput[]
+  skipDuplicates?: boolean
+}
+
+export type PlatformLinkUpsertWithWhereUniqueWithoutCatalogPlatformInput = {
+  where: Prisma.PlatformLinkWhereUniqueInput
+  update: Prisma.XOR<Prisma.PlatformLinkUpdateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedUpdateWithoutCatalogPlatformInput>
+  create: Prisma.XOR<Prisma.PlatformLinkCreateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedCreateWithoutCatalogPlatformInput>
+}
+
+export type PlatformLinkUpdateWithWhereUniqueWithoutCatalogPlatformInput = {
+  where: Prisma.PlatformLinkWhereUniqueInput
+  data: Prisma.XOR<Prisma.PlatformLinkUpdateWithoutCatalogPlatformInput, Prisma.PlatformLinkUncheckedUpdateWithoutCatalogPlatformInput>
+}
+
+export type PlatformLinkUpdateManyWithWhereWithoutCatalogPlatformInput = {
+  where: Prisma.PlatformLinkScalarWhereInput
+  data: Prisma.XOR<Prisma.PlatformLinkUpdateManyMutationInput, Prisma.PlatformLinkUncheckedUpdateManyWithoutCatalogPlatformInput>
+}
+
 export type PlatformLinkCreateManyWorkerInput = {
   id?: string
+  catalogPlatformId?: string | null
   name: string
   url: string
   icon: string
@@ -635,10 +759,12 @@ export type PlatformLinkUpdateWithoutWorkerInput = {
   clicks?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  catalogPlatform?: Prisma.PlatformCatalogUpdateOneWithoutLinksNestedInput
 }
 
 export type PlatformLinkUncheckedUpdateWithoutWorkerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  catalogPlatformId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   name?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.StringFieldUpdateOperationsInput | string
@@ -652,6 +778,63 @@ export type PlatformLinkUncheckedUpdateWithoutWorkerInput = {
 
 export type PlatformLinkUncheckedUpdateManyWithoutWorkerInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  catalogPlatformId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clicks?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PlatformLinkCreateManyCatalogPlatformInput = {
+  id?: string
+  workerId: string
+  name: string
+  url: string
+  icon: string
+  badge?: string | null
+  actionText?: string | null
+  active?: boolean
+  clicks?: number
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type PlatformLinkUpdateWithoutCatalogPlatformInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clicks?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  worker?: Prisma.WorkerProfileUpdateOneRequiredWithoutPlatformsNestedInput
+}
+
+export type PlatformLinkUncheckedUpdateWithoutCatalogPlatformInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workerId?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  url?: Prisma.StringFieldUpdateOperationsInput | string
+  icon?: Prisma.StringFieldUpdateOperationsInput | string
+  badge?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  clicks?: Prisma.IntFieldUpdateOperationsInput | number
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type PlatformLinkUncheckedUpdateManyWithoutCatalogPlatformInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  workerId?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   url?: Prisma.StringFieldUpdateOperationsInput | string
   icon?: Prisma.StringFieldUpdateOperationsInput | string
@@ -668,6 +851,7 @@ export type PlatformLinkUncheckedUpdateManyWithoutWorkerInput = {
 export type PlatformLinkSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   workerId?: boolean
+  catalogPlatformId?: boolean
   name?: boolean
   url?: boolean
   icon?: boolean
@@ -678,6 +862,7 @@ export type PlatformLinkSelect<ExtArgs extends runtime.Types.Extensions.Internal
   createdAt?: boolean
   updatedAt?: boolean
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
+  catalogPlatform?: boolean | Prisma.PlatformLink$catalogPlatformArgs<ExtArgs>
 }, ExtArgs["result"]["platformLink"]>
 
 
@@ -685,6 +870,7 @@ export type PlatformLinkSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type PlatformLinkSelectScalar = {
   id?: boolean
   workerId?: boolean
+  catalogPlatformId?: boolean
   name?: boolean
   url?: boolean
   icon?: boolean
@@ -696,19 +882,22 @@ export type PlatformLinkSelectScalar = {
   updatedAt?: boolean
 }
 
-export type PlatformLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerId" | "name" | "url" | "icon" | "badge" | "actionText" | "active" | "clicks" | "createdAt" | "updatedAt", ExtArgs["result"]["platformLink"]>
+export type PlatformLinkOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "workerId" | "catalogPlatformId" | "name" | "url" | "icon" | "badge" | "actionText" | "active" | "clicks" | "createdAt" | "updatedAt", ExtArgs["result"]["platformLink"]>
 export type PlatformLinkInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   worker?: boolean | Prisma.WorkerProfileDefaultArgs<ExtArgs>
+  catalogPlatform?: boolean | Prisma.PlatformLink$catalogPlatformArgs<ExtArgs>
 }
 
 export type $PlatformLinkPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "PlatformLink"
   objects: {
     worker: Prisma.$WorkerProfilePayload<ExtArgs>
+    catalogPlatform: Prisma.$PlatformCatalogPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     workerId: string
+    catalogPlatformId: string | null
     name: string
     url: string
     icon: string
@@ -1059,6 +1248,7 @@ readonly fields: PlatformLinkFieldRefs;
 export interface Prisma__PlatformLinkClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   worker<T extends Prisma.WorkerProfileDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.WorkerProfileDefaultArgs<ExtArgs>>): Prisma.Prisma__WorkerProfileClient<runtime.Types.Result.GetResult<Prisma.$WorkerProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  catalogPlatform<T extends Prisma.PlatformLink$catalogPlatformArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.PlatformLink$catalogPlatformArgs<ExtArgs>>): Prisma.Prisma__PlatformCatalogClient<runtime.Types.Result.GetResult<Prisma.$PlatformCatalogPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1090,6 +1280,7 @@ export interface Prisma__PlatformLinkClient<T, Null = never, ExtArgs extends run
 export interface PlatformLinkFieldRefs {
   readonly id: Prisma.FieldRef<"PlatformLink", 'String'>
   readonly workerId: Prisma.FieldRef<"PlatformLink", 'String'>
+  readonly catalogPlatformId: Prisma.FieldRef<"PlatformLink", 'String'>
   readonly name: Prisma.FieldRef<"PlatformLink", 'String'>
   readonly url: Prisma.FieldRef<"PlatformLink", 'String'>
   readonly icon: Prisma.FieldRef<"PlatformLink", 'String'>
@@ -1444,6 +1635,25 @@ export type PlatformLinkDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many PlatformLinks to delete.
    */
   limit?: number
+}
+
+/**
+ * PlatformLink.catalogPlatform
+ */
+export type PlatformLink$catalogPlatformArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PlatformCatalog
+   */
+  select?: Prisma.PlatformCatalogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PlatformCatalog
+   */
+  omit?: Prisma.PlatformCatalogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PlatformCatalogInclude<ExtArgs> | null
+  where?: Prisma.PlatformCatalogWhereInput
 }
 
 /**

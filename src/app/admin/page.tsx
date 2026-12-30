@@ -8,6 +8,10 @@ import {
   apiGetWorkerById,
   apiSaveWorkerProfile,
   apiUploadFile,
+  apiGetPlatformCatalog,
+  apiCreatePlatformCatalog,
+  apiUpdatePlatformCatalog,
+  apiDeletePlatformCatalog,
   apiGetPlatformStats,
   apiGetCategoriesDetailed,
   apiAddCategory,
@@ -53,6 +57,7 @@ import {
   VisitorItem,
   VisitorStats,
   FaqItem,
+  PlatformCatalog,
 } from '@/types';
 import {
   Laptop,
@@ -83,10 +88,11 @@ export default function AdminPage() {
   const { showToast } = useToast();
 
   const [adminUser, setAdminUser] = useState<User | null>(null);
-  const [activeTab, setActiveTab] = useState<'overview' | 'freelancers' | 'categories' | 'reviews' | 'blogs' | 'faqs' | 'visitors' | 'settings'>('overview');
+  const [activeTab, setActiveTab] = useState<'overview' | 'freelancers' | 'categories' | 'platforms' | 'reviews' | 'blogs' | 'faqs' | 'visitors' | 'settings'>('overview');
   const [stats, setStats] = useState<PlatformStats | null>(null);
   const [workersList, setWorkersList] = useState<Worker[]>([]);
   const [categoriesList, setCategoriesList] = useState<CategoryItem[]>([]);
+  const [platformCatalog, setPlatformCatalog] = useState<PlatformCatalog[]>([]);
   const [reviewsList, setReviewsList] = useState<Review[]>([]);
   const [articlesList, setArticlesList] = useState<BlogArticle[]>([]);
   const [faqsList, setFaqsList] = useState<FaqItem[]>([]);
@@ -175,6 +181,11 @@ export default function AdminPage() {
     status: 'published' as 'published' | 'draft',
     featured: false,
   });
+  const [editingPlatformCatalog, setEditingPlatformCatalog] = useState<PlatformCatalog | null>(null);
+  const [platformCatalogForm, setPlatformCatalogForm] = useState({ name: '', logo: '' });
+  const [isSavingPlatformCatalog, setIsSavingPlatformCatalog] = useState(false);
+  const [isUploadingCatalogLogo, setIsUploadingCatalogLogo] = useState(false);
+  const platformCatalogLogoInputRef = React.useRef<HTMLInputElement>(null);
 
   // Category modal & state
   const [isCategoryModalOpen, setIsCategoryModalOpen] = useState(false);
@@ -226,6 +237,9 @@ export default function AdminPage() {
   }, [router]);
 
   const refreshData = async () => {
+    const catalogRequest = apiGetPlatformCatalog()
+      .then(setPlatformCatalog)
+      .catch((error) => showToast(error instanceof Error ? error.message : 'Failed to load platform catalog.'));
     try {
       const [s, w, c, r, a, f] = await Promise.all([
         apiGetPlatformStats(),
@@ -241,6 +255,7 @@ export default function AdminPage() {
       setReviewsList(r);
       setArticlesList(a);
       setFaqsList(f);
+      await catalogRequest;
     } catch (e) { }
   };
 
@@ -328,7 +343,6 @@ export default function AdminPage() {
       setEditError('Specialist name is required.');
       return;
     }
-
     setIsSavingWorker(true);
     setEditError('');
 
@@ -409,6 +423,7 @@ export default function AdminPage() {
           setEditForm((prev) => ({ ...prev, image: dataUrl }));
           showToast('✓ Photo loaded!');
         };
+
         reader.readAsDataURL(file);
       }
     } catch (err) {
@@ -606,6 +621,96 @@ export default function AdminPage() {
         showToast('Error deleting category.');
       }
     }
+  };
+
+  const resetPlatformCatalogForm = () => {
+    setEditingPlatformCatalog(null);
+    setPlatformCatalogForm({ name: '', logo: '' });
+  };
+
+  const handleEditPlatformCatalog = (platform: PlatformCatalog) => {
+    setEditingPlatformCatalog(platform);
+    setPlatformCatalogForm({ name: platform.name, logo: platform.logo });
+  };
+
+  const handlePlatformCatalogLogoUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    if (!file.type.startsWith('image/')) {
+      showToast('Choose a valid image file.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      showToast('Logo file must be 5MB or smaller.');
+      return;
+    }
+
+    setIsUploadingCatalogLogo(true);
+    try {
+      const result = await apiUploadFile(file, { platformLogo: true });
+      if (!result.success || !result.url) {
+        showToast(result.error || 'Failed to upload platform logo.');
+        return;
+      }
+      setPlatformCatalogForm((current) => ({ ...current, logo: result.url! }));
+      showToast('Platform logo uploaded.');
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Failed to upload platform logo.');
+    } finally {
+      setIsUploadingCatalogLogo(false);
+    }
+  };
+
+  const handlePlatformCatalogSubmit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    const name = platformCatalogForm.name.trim();
+    const logo = platformCatalogForm.logo.trim();
+    if (!name || !logo) {
+      showToast('Enter a platform name and upload its logo.');
+      return;
+    }
+
+    setIsSavingPlatformCatalog(true);
+    try {
+      const data = { name, logo };
+      const saved = editingPlatformCatalog
+        ? await apiUpdatePlatformCatalog(editingPlatformCatalog.id, data)
+        : await apiCreatePlatformCatalog(data);
+      if (!saved) {
+        showToast('Failed to save platform. Check that the name is unique.');
+        return;
+      }
+
+      showToast(`Platform "${saved.name}" ${editingPlatformCatalog ? 'updated' : 'created'}.`);
+      setPlatformCatalog((current) =>
+        editingPlatformCatalog
+          ? current.map((platform) => platform.id === saved.id ? saved : platform)
+          : [...current, saved].sort((a, b) => a.name.localeCompare(b.name)),
+      );
+      resetPlatformCatalogForm();
+      await refreshData();
+    } catch (error) {
+      showToast(error instanceof Error ? error.message : 'Failed to save platform.');
+    } finally {
+      setIsSavingPlatformCatalog(false);
+    }
+  };
+
+  const handleDeletePlatformCatalog = async (platform: PlatformCatalog) => {
+    if (!confirm(`Delete "${platform.name}" from the platform catalog? Existing freelancer links will remain, but the logo will no longer be linked.`)) {
+      return;
+    }
+
+    const deleted = await apiDeletePlatformCatalog(platform.id);
+    if (!deleted) {
+      showToast('Failed to delete platform.');
+      return;
+    }
+    if (editingPlatformCatalog?.id === platform.id) resetPlatformCatalogForm();
+    setPlatformCatalog((current) => current.filter((item) => item.id !== platform.id));
+    showToast(`Platform "${platform.name}" deleted.`);
+    await refreshData();
   };
 
   const filteredCategories = categoriesList.filter((cat) => {
@@ -1267,7 +1372,7 @@ export default function AdminPage() {
           {/* Navigation Dock */}
           <nav className="dash-studio-dock admin-studio-dock" aria-label="Admin Sections">
             <div className="dash-studio-dock-track">
-              {(['overview', 'freelancers', 'categories', 'reviews', 'blogs', 'faqs', 'visitors', 'settings'] as const).map((tab) => (
+              {(['overview', 'freelancers', 'categories', 'platforms', 'reviews', 'blogs', 'faqs', 'visitors', 'settings'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
@@ -1745,6 +1850,119 @@ export default function AdminPage() {
                         </div>
                       );
                     })}
+                  </div>
+                )}
+              </section>
+            )}
+
+            {/* PLATFORM CATALOG */}
+            {activeTab === 'platforms' && (
+              <section className="dash-view-section active">
+                <div className="admin-page-header" style={{ marginBottom: '24px' }}>
+                  <div>
+                    <h2 className="admin-page-title" style={{ margin: 0 }}>Platform Catalog</h2>
+                    <span style={{ fontSize: '0.84rem', color: '#6B7280' }}>
+                      Create platform options and upload the logo freelancers will see on their profiles.
+                    </span>
+                  </div>
+                </div>
+
+                <form
+                  onSubmit={handlePlatformCatalogSubmit}
+                  className="dash-card"
+                  style={{ marginBottom: '24px', display: 'grid', gap: '14px' }}
+                >
+                  <h3 style={{ margin: 0, fontSize: '1rem', fontWeight: 700 }}>
+                    {editingPlatformCatalog ? 'Edit platform' : 'Create a platform'}
+                  </h3>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '14px' }}>
+                    <div className="dash-form-group">
+                      <label className="dash-label" htmlFor="catalog-platform-name">Platform name</label>
+                      <input
+                        id="catalog-platform-name"
+                        type="text"
+                        className="dash-input"
+                        maxLength={80}
+                        required
+                        value={platformCatalogForm.name}
+                        onChange={(event) => setPlatformCatalogForm((current) => ({ ...current, name: event.target.value }))}
+                        placeholder="e.g. Fiverr, Upwork, GitHub"
+                      />
+                    </div>
+                    <div className="dash-form-group">
+                      <label className="dash-label">Platform logo</label>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                        <div style={{ width: '48px', height: '48px', border: '1px solid #E5E7EB', borderRadius: '10px', display: 'grid', placeItems: 'center', overflow: 'hidden', background: '#FFFFFF', flexShrink: 0 }}>
+                          {platformCatalogForm.logo ? (
+                            <img src={platformCatalogForm.logo} alt="Platform logo preview" style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '4px' }} />
+                          ) : (
+                            <span style={{ color: '#9CA3AF', fontSize: '0.75rem' }}>Logo</span>
+                          )}
+                        </div>
+                        <input
+                          ref={platformCatalogLogoInputRef}
+                          type="file"
+                          accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml"
+                          hidden
+                          onChange={handlePlatformCatalogLogoUpload}
+                        />
+                        <button
+                          type="button"
+                          className="dash-btn dash-btn-outline dash-btn-sm"
+                          disabled={isUploadingCatalogLogo}
+                          onClick={() => platformCatalogLogoInputRef.current?.click()}
+                        >
+                          {isUploadingCatalogLogo ? 'Uploading...' : 'Upload logo'}
+                        </button>
+                        {platformCatalogForm.logo && (
+                          <button
+                            type="button"
+                            className="dash-btn dash-btn-outline dash-btn-sm"
+                            onClick={() => setPlatformCatalogForm((current) => ({ ...current, logo: '' }))}
+                          >
+                            Remove
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: '8px' }}>
+                    <button type="submit" className="admin-btn-primary" disabled={isSavingPlatformCatalog || isUploadingCatalogLogo}>
+                      {isSavingPlatformCatalog ? 'Saving...' : editingPlatformCatalog ? 'Save changes' : 'Create platform'}
+                    </button>
+                    {editingPlatformCatalog && (
+                      <button type="button" className="dash-btn dash-btn-outline" onClick={resetPlatformCatalogForm}>
+                        Cancel
+                      </button>
+                    )}
+                  </div>
+                </form>
+
+                {platformCatalog.length === 0 ? (
+                  <div className="dash-card" style={{ textAlign: 'center', padding: '36px 20px', color: '#6B7280' }}>
+                    No platforms created yet. Create one above to make it available to freelancers.
+                  </div>
+                ) : (
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '14px' }}>
+                    {platformCatalog.map((platform) => (
+                      <article key={platform.id} className="dash-card" style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '16px' }}>
+                        <img
+                          src={platform.logo}
+                          alt={`${platform.name} logo`}
+                          style={{ width: '48px', height: '48px', objectFit: 'contain', border: '1px solid #E5E7EB', borderRadius: '10px', padding: '4px', background: '#FFFFFF', flexShrink: 0 }}
+                        />
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <h3 style={{ margin: 0, fontSize: '0.95rem', fontWeight: 700, overflow: 'hidden', textOverflow: 'ellipsis' }}>{platform.name}</h3>
+                          <span style={{ fontSize: '0.75rem', color: '#6B7280' }}>
+                            {workersList.filter((worker) => worker.platforms?.some((link) => link.catalogPlatformId === platform.id)).length} freelancer links
+                          </span>
+                        </div>
+                        <div style={{ display: 'flex', gap: '6px' }}>
+                          <button type="button" className="dash-btn dash-btn-outline dash-btn-sm" onClick={() => handleEditPlatformCatalog(platform)}>Edit</button>
+                          <button type="button" className="dash-btn dash-btn-outline dash-btn-sm" style={{ color: '#DC2626' }} onClick={() => void handleDeletePlatformCatalog(platform)}>Delete</button>
+                        </div>
+                      </article>
+                    ))}
                   </div>
                 )}
               </section>

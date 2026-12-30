@@ -317,20 +317,7 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
     ? `/${worker.image}`
     : worker.image || '/assets/images/hero_craftsman.jpg';
 
-  const defaultPlatforms = [
-    { name: 'Upwork', url: 'https://upwork.com', icon: 'upwork', badge: 'Top Rated Plus', actionText: 'Hire on Upwork' },
-    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin', badge: 'Verified Pro', actionText: 'Connect on LinkedIn' },
-    { name: 'GitHub', url: 'https://github.com', icon: 'github', badge: 'Verified Repos', actionText: 'Inspect Code' },
-    {
-      name: 'Personal Studio',
-      url: worker.website ? (worker.website.startsWith('http') ? worker.website : `https://${worker.website}`) : '#',
-      icon: 'web',
-      badge: 'Direct Atelier',
-      actionText: 'Visit Studio',
-    },
-  ];
-
-  const platformsList = worker.platforms && worker.platforms.length > 0 ? worker.platforms : defaultPlatforms;
+  const platformsList = worker.platforms || [];
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F4F4]">
@@ -486,13 +473,16 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {platformsList.length === 0 && (
+                      <p className="col-span-full text-sm text-zinc-500">No work platforms have been added to this profile yet.</p>
+                    )}
                     {platformsList.map((p, idx) => (
                       <a
                         key={idx}
                         href={p.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={() => handlePlatformClick(p.name)}
+                        onClick={() => handlePlatformClick(p.catalogPlatform?.name || p.name)}
                         className="group p-4 rounded-2xl border border-[#EBEBEB] bg-zinc-50/50 hover:bg-white hover:border-[#504CFF]/40 hover:shadow-md transition-all duration-200 block"
                       >
                         <div className="flex items-center justify-between mb-2">
@@ -503,10 +493,19 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
                             ↗
                           </span>
                         </div>
-                        <h3 className="text-sm font-bold text-[#0F0F0F] group-hover:text-[#504CFF] transition-colors mb-1">
-                          {p.name}
-                        </h3>
-                        <p className="text-xs text-zinc-500">{p.actionText || `Connect on ${p.name}`}</p>
+                        <div className="flex items-center gap-3 mb-2">
+                          <div className="w-10 h-10 rounded-xl bg-white border border-zinc-100 flex items-center justify-center overflow-hidden shrink-0">
+                            {p.catalogPlatform?.logo ? (
+                              <img src={p.catalogPlatform.logo} alt={`${p.catalogPlatform.name} logo`} className="w-full h-full object-contain p-1.5" />
+                            ) : (
+                              <span className="text-sm font-bold text-zinc-500">{(p.catalogPlatform?.name || p.name).slice(0, 1).toUpperCase()}</span>
+                            )}
+                          </div>
+                          <h3 className="text-sm font-bold text-[#0F0F0F] group-hover:text-[#504CFF] transition-colors">
+                            {p.catalogPlatform?.name || p.name}
+                          </h3>
+                        </div>
+                        <p className="text-xs text-zinc-500">{p.actionText || `Connect on ${p.catalogPlatform?.name || p.name}`}</p>
                       </a>
                     ))}
                   </div>
@@ -655,22 +654,6 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
                       <span className="text-zinc-500 font-medium">Languages:</span>
                       <span className="font-semibold text-zinc-800">{worker.language || 'English'}</span>
                     </div>
-                    {worker.phone && (
-                      <div className="flex justify-between py-1 border-b border-zinc-50">
-                        <span className="text-zinc-500 font-medium">Direct Phone:</span>
-                        <a href={`tel:${worker.phone}`} className="font-semibold text-[#504CFF] hover:underline">
-                          {worker.phone}
-                        </a>
-                      </div>
-                    )}
-                    {worker.email && (
-                      <div className="flex justify-between py-1 border-b border-zinc-50">
-                        <span className="text-zinc-500 font-medium">Direct Email:</span>
-                        <a href={`mailto:${worker.email}`} className="font-semibold text-[#504CFF] hover:underline">
-                          {worker.email}
-                        </a>
-                      </div>
-                    )}
                   </div>
 
                   <button

@@ -188,14 +188,7 @@ function ProfileContent() {
     ? `/${worker.image}`
     : worker.image || '/assets/images/hero_craftsman.jpg';
 
-  const defaultPlatforms = [
-    { name: 'Upwork', url: 'https://upwork.com', icon: 'upwork', badge: 'Top Rated Plus', actionText: 'Hire on Upwork' },
-    { name: 'LinkedIn', url: 'https://linkedin.com', icon: 'linkedin', badge: 'Verified Pro', actionText: 'Connect on LinkedIn' },
-    { name: 'GitHub', url: 'https://github.com', icon: 'github', badge: 'Verified Repos', actionText: 'Inspect Code' },
-    { name: 'Personal Studio', url: worker.website ? (worker.website.startsWith('http') ? worker.website : `https://${worker.website}`) : '#', icon: 'web', badge: 'Direct Atelier', actionText: 'Visit Studio' },
-  ];
-
-  const platformsList = worker.platforms && worker.platforms.length > 0 ? worker.platforms : defaultPlatforms;
+  const platformsList = worker.platforms || [];
 
   return (
     <>
@@ -322,6 +315,9 @@ function ProfileContent() {
                   </div>
 
                   <div className="highlight-platforms-grid" id="profile-platforms-grid">
+                    {platformsList.length === 0 && (
+                      <p>No work platforms have been added to this profile yet.</p>
+                    )}
                     {platformsList.map((p, idx) => (
                       <a
                         key={idx}
@@ -329,14 +325,23 @@ function ProfileContent() {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="platform-highlight-card"
-                        onClick={() => handlePlatformClick(p.name)}
+                        onClick={() => handlePlatformClick(p.catalogPlatform?.name || p.name)}
                       >
                         <div className="platform-card-top">
                           <span className="platform-badge-tag">{p.badge || 'Verified Pro'}</span>
                           <span className="platform-link-icon">↗</span>
                         </div>
-                        <h3 className="platform-card-name">{p.name}</h3>
-                        <p className="platform-card-action">{p.actionText || `Connect on ${p.name}`}</p>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '10px 0' }}>
+                          {p.catalogPlatform?.logo && (
+                            <img
+                              src={p.catalogPlatform.logo}
+                              alt={`${p.catalogPlatform.name} logo`}
+                              style={{ width: '32px', height: '32px', objectFit: 'contain' }}
+                            />
+                          )}
+                          <h3 className="platform-card-name">{p.catalogPlatform?.name || p.name}</h3>
+                        </div>
+                        <p className="platform-card-action">{p.actionText || `Connect on ${p.catalogPlatform?.name || p.name}`}</p>
                       </a>
                     ))}
                   </div>
@@ -459,22 +464,6 @@ function ProfileContent() {
                         {worker.language || 'English'}
                       </span>
                     </div>
-                    {worker.phone && (
-                      <div className="side-dossier-row">
-                        <span className="dossier-k">Direct Phone:</span>
-                        <a href={`tel:${worker.phone}`} className="dossier-v">
-                          {worker.phone}
-                        </a>
-                      </div>
-                    )}
-                    {worker.email && (
-                      <div className="side-dossier-row">
-                        <span className="dossier-k">Direct Email:</span>
-                        <a href={`mailto:${worker.email}`} className="dossier-v">
-                          {worker.email}
-                        </a>
-                      </div>
-                    )}
                   </div>
 
                   <button

@@ -16,7 +16,13 @@ export async function GET(req: NextRequest, context: RouteContext) {
     if (!worker) {
       return notFoundResponse(`Freelancer profile with ID '${id}' not found.`);
     }
-    return successResponse(worker);
+    const authResult = await requireFreelancerOrAdmin(id);
+    const canViewContacts =
+      !!authResult &&
+      (authResult.isAdmin || authResult.user.id === id || authResult.user.workerProfileId === id);
+    return successResponse(
+      canViewContacts ? worker : { ...worker, email: undefined, phone: undefined },
+    );
   } catch (err) {
     return serverErrorResponse(err, 'Failed to fetch worker profile.');
   }

@@ -15,6 +15,7 @@ export async function GET(req: NextRequest, context: RouteContext) {
     const links = await prisma.platformLink.findMany({
       where: { workerId: id },
       orderBy: { createdAt: 'asc' },
+      include: { catalogPlatform: true },
     });
     return successResponse(links);
   } catch (err) {
@@ -40,18 +41,36 @@ export async function POST(req: NextRequest, context: RouteContext) {
     }
 
     const data = parsed.data;
+    const catalogPlatform = await prisma.platformCatalog.findUnique({
+      where: { id: data.catalogPlatformId },
+    });
+    if (!catalogPlatform) {
+      return errorResponse('The selected platform is no longer available.');
+    }
+    const existingLink = await prisma.platformLink.findFirst({
+      where: { workerId: id, catalogPlatformId: catalogPlatform.id },
+      select: { id: true },
+    });
+    if (existingLink && existingLink.id !== data.id) {
+      return errorResponse('This platform is already linked to the freelancer profile.');
+    }
+
+    const platformData = {
+      catalogPlatformId: catalogPlatform.id,
+      name: catalogPlatform.name,
+      icon: `catalog:${catalogPlatform.id}`,
+      url: data.url,
+      badge: data.badge,
+      actionText: data.actionText,
+      active: data.active,
+    };
+
     if (data.id) {
       // Update existing
       const updated = await prisma.platformLink.update({
         where: { id: data.id, workerId: id },
-        data: {
-          name: data.name,
-          url: data.url,
-          icon: data.icon,
-          badge: data.badge,
-          actionText: data.actionText,
-          active: data.active,
-        },
+        data: platformData,
+        include: { catalogPlatform: true },
       });
       return successResponse(updated, 'Platform link updated.');
     }
@@ -60,13 +79,9 @@ export async function POST(req: NextRequest, context: RouteContext) {
     const created = await prisma.platformLink.create({
       data: {
         workerId: id,
-        name: data.name,
-        url: data.url,
-        icon: data.icon,
-        badge: data.badge,
-        actionText: data.actionText,
-        active: data.active,
+        ...platformData,
       },
+      include: { catalogPlatform: true },
     });
     return successResponse(created, 'Platform link added.', undefined, 201);
   } catch (err) {

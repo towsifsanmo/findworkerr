@@ -62,13 +62,19 @@ export const WorkerProfileUpdateSchema = z.object({
 
 export const PlatformLinkSchema = z.object({
   id: z.string().optional(),
-  name: z.string().trim().min(1, 'Platform name is required'),
+  catalogPlatformId: z.string().trim().min(1, 'Select a platform'),
   url: z.string().trim().min(1, 'URL is required'),
-  icon: z.string().optional().default('custom'),
   badge: z.string().optional().default('Verified Profile'),
   actionText: z.string().optional().default('Visit Profile'),
   active: z.boolean().optional().default(true),
 });
+
+export const PlatformCatalogCreateSchema = z.object({
+  name: z.string().trim().min(1, 'Platform name is required').max(80),
+  logo: z.string().trim().min(1, 'Platform logo is required').max(2048),
+});
+
+export const PlatformCatalogUpdateSchema = PlatformCatalogCreateSchema.partial();
 
 export const PortfolioItemSchema = z.object({
   id: z.string().optional(),

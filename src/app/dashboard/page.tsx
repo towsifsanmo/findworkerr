@@ -19,6 +19,7 @@ import {
 import { changePassword } from '@/lib/auth';
 import {
   apiUploadFile,
+  apiGetPlatformCatalog,
   apiSaveWorkerPlatform,
   apiDeleteWorkerPlatform,
   apiSaveWorkerPortfolio,
@@ -27,7 +28,7 @@ import {
   apiDeleteWorkerExperience,
   apiGetCurrentUser,
 } from '@/lib/api-client';
-import type { Worker, PlatformLink, PortfolioItem, ExperienceItem, Review } from '@/types';
+import type { Worker, PlatformLink, PlatformCatalog, PortfolioItem, ExperienceItem, Review } from '@/types';
 
 // Platform configuration matching dashboard.js
 const PLATFORMS_CONFIG: Record<
@@ -177,6 +178,7 @@ export default function DashboardPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const [worker, setWorker] = useState<Worker | null>(null);
   const [categories, setCategories] = useState<string[]>([]);
+  const [platformCatalog, setPlatformCatalog] = useState<PlatformCatalog[]>([]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [isDataLoading, setIsDataLoading] = useState(true);
@@ -205,9 +207,7 @@ export default function DashboardPage() {
   const [isPlatformModalOpen, setIsPlatformModalOpen] = useState(false);
   const [platformEditIndex, setPlatformEditIndex] = useState(-1);
   const [platformForm, setPlatformForm] = useState({
-    icon: 'upwork',
-    name: 'Upwork',
-    customName: '',
+    catalogPlatformId: '',
     url: '',
     badge: '',
     actionText: '',
@@ -269,6 +269,9 @@ export default function DashboardPage() {
 
     const loadData = async () => {
       setIsDataLoading(true);
+      apiGetPlatformCatalog()
+        .then(setPlatformCatalog)
+        .catch((error) => showToast(error instanceof Error ? error.message : 'Failed to load platforms.'));
       const workerId = user.workerId;
       let loadedWorker: Worker | null = null;
 
@@ -658,17 +661,13 @@ export default function DashboardPage() {
   };
 
   // Platform Modal
-  const openAddPlatformModal = (presetKey?: string) => {
-    const key = presetKey || 'upwork';
-    const cfg = PLATFORMS_CONFIG[key] || PLATFORMS_CONFIG.custom;
+  const openAddPlatformModal = (catalogPlatformId = '') => {
     setPlatformEditIndex(-1);
     setPlatformForm({
-      icon: key,
-      name: cfg.name,
-      customName: '',
+      catalogPlatformId,
       url: '',
-      badge: cfg.defaultBadge || '',
-      actionText: cfg.actionText || '',
+      badge: '',
+      actionText: '',
     });
     setIsPlatformModalOpen(true);
   };
@@ -678,9 +677,10 @@ export default function DashboardPage() {
     const p = worker.platforms[index];
     setPlatformEditIndex(index);
     setPlatformForm({
-      icon: p.icon || 'custom',
-      name: p.name || 'External Platform',
-      customName: p.icon === 'custom' ? p.name : '',
+      catalogPlatformId:
+        p.catalogPlatformId ||
+        platformCatalog.find((platform) => platform.name.toLowerCase() === p.name.toLowerCase())?.id ||
+        '',
       url: p.url || '',
       badge: p.badge || '',
       actionText: p.actionText || '',
@@ -692,23 +692,24 @@ export default function DashboardPage() {
     e.preventDefault();
     if (!worker) return;
 
-    const iconKey = platformForm.icon;
-    const cfg = PLATFORMS_CONFIG[iconKey] || PLATFORMS_CONFIG.custom;
-    const name = iconKey === 'custom' ? platformForm.customName.trim() || 'External Platform' : cfg.name;
+    const catalogPlatform = platformCatalog.find((platform) => platform.id === platformForm.catalogPlatformId);
+    if (!catalogPlatform) {
+      showToast('Choose a platform provided by the administrator.');
+      return;
+    }
 
     const platformPayload = {
       id: platformEditIndex >= 0 ? worker.platforms?.[platformEditIndex]?.id : undefined,
-      name,
+      catalogPlatformId: catalogPlatform.id,
       url: platformForm.url.trim(),
-      icon: iconKey,
-      badge: platformForm.badge.trim() || cfg.defaultBadge || 'Verified Profile',
-      actionText: platformForm.actionText.trim() || cfg.actionText || 'Visit Profile',
+      badge: platformForm.badge.trim() || 'Verified Profile',
+      actionText: platformForm.actionText.trim() || `Visit ${catalogPlatform.name}`,
       active: true,
     };
 
     const ok = await apiSaveWorkerPlatform(worker.id, platformPayload);
     if (ok) {
-      showToast(platformEditIndex >= 0 ? '✓ Platform link updated.' : `✓ Added ${name} to your profile!`);
+      showToast(platformEditIndex >= 0 ? '✓ Platform link updated.' : `✓ Added ${catalogPlatform.name} to your profile!`);
       setIsPlatformModalOpen(false);
       await reloadWorker();
     } else {
@@ -1405,7 +1406,7 @@ export default function DashboardPage() {
                           <div key={idx} className="dash-traffic-item">
                             <div className="dash-traffic-info-row">
                               <span className="dash-traffic-name">
-                                <span style={{ color: cfg.color }}>●</span> {p.name}
+                                <span style={{ color: cfg.color }}>●</span> {p.catalogPlatform?.name || p.name}
                               </span>
                               <span className="dash-traffic-metrics">
                                 <strong>{estimatedClicks}</strong> clicks ({pct}%)
@@ -1781,21 +1782,22 @@ export default function DashboardPage() {
                   <div className="dash-card-title-group">
                     <h3 className="dash-card-title">Where I Work — External Platform Links</h3>
                     <p className="dash-card-subtitle">
-                      Showcase your existing verified profiles on Upwork, Fiverr, GitHub, LinkedIn, Behance, and more
+                    Add profile links for platform options configured by the administrator.
                     </p>
                   </div>
                   <button
                     type="button"
                     className="primary-btn no-min-width"
                     id="btn-open-add-platform-modal"
-                    onClick={() => openAddPlatformModal('upwork')}
+                    disabled={platformCatalog.length === 0}
+                    onClick={() => openAddPlatformModal()}
                   >
                     <div className="btn-text">＋ Add Platform Link</div>
                     <div className="btn-dot" />
                   </button>
                 </div>
 
-                {/* Quick Connect Preset Strip */}
+                {/* Quick Connect from the admin catalog */}
                 <div className="dash-quick-connect-bar">
                   <div className="dash-quick-connect-title">
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -1805,27 +1807,24 @@ export default function DashboardPage() {
                     <span>Quick Connect:</span>
                   </div>
                   <div className="dash-quick-presets-strip" id="quick-preset-chips-container">
-                    {(
-                      [
-                        { key: 'upwork', label: 'Upwork', color: '#14A800' },
-                        { key: 'fiverr', label: 'Fiverr', color: '#1DBF73' },
-                        { key: 'github', label: 'GitHub', color: '#181717' },
-                        { key: 'linkedin', label: 'LinkedIn', color: '#0A66C2' },
-                        { key: 'behance', label: 'Behance', color: '#1769FF' },
-                        { key: 'dribbble', label: 'Dribbble', color: '#EA4C89' },
-                        { key: 'web', label: 'Personal Studio', color: '#504CFF' },
-                      ] as const
-                    ).map((preset) => (
-                      <button
-                        key={preset.key}
-                        type="button"
-                        className="platform-preset-chip"
-                        style={{ '--chip-brand-color': preset.color } as React.CSSProperties}
-                        onClick={() => openAddPlatformModal(preset.key)}
-                      >
-                        <span>＋</span> {preset.label}
-                      </button>
-                    ))}
+                    {platformCatalog
+                      .filter((platform) => !worker.platforms?.some((link) => link.catalogPlatformId === platform.id))
+                      .map((platform) => (
+                        <button
+                          key={platform.id}
+                          type="button"
+                          className="platform-preset-chip"
+                          onClick={() => openAddPlatformModal(platform.id)}
+                        >
+                          <img src={platform.logo} alt="" style={{ width: '18px', height: '18px', objectFit: 'contain' }} />
+                          {platform.name}
+                        </button>
+                      ))}
+                    {platformCatalog.length === 0 && (
+                      <span style={{ fontSize: '0.8rem', color: '#71717A' }}>
+                        Platforms will appear here when the administrator adds them.
+                      </span>
+                    )}
                   </div>
                 </div>
 
@@ -1847,12 +1846,18 @@ export default function DashboardPage() {
                         No External Profiles Connected Yet
                       </h4>
                       <p style={{ fontSize: '0.85rem', color: '#71717A', maxWidth: '440px', margin: '0 auto 20px', lineHeight: 1.5 }}>
-                        Connect your Upwork, Fiverr, LinkedIn, GitHub, Behance or Personal Studio. Clients discover you here and connect directly with 0% platform commission!
+                        Add your profile links from the platform catalog configured by the administrator. Clients can discover your work and connect directly.
                       </p>
+                      {platformCatalog.length === 0 && (
+                        <p style={{ fontSize: '0.82rem', color: '#71717A', marginBottom: '16px' }}>
+                          No platform options are available yet. Ask the administrator to add them to the catalog.
+                        </p>
+                      )}
                       <button
                         type="button"
                         className="dash-btn dash-btn-primary"
-                        onClick={() => openAddPlatformModal('upwork')}
+                        disabled={platformCatalog.length === 0}
+                        onClick={() => openAddPlatformModal()}
                       >
                         ＋ Connect Your First Platform
                       </button>
@@ -1884,11 +1889,13 @@ export default function DashboardPage() {
                                   border: `1px solid ${cfg.color}25`,
                                 }}
                               >
-                                {cfg.svg}
+                                {p.catalogPlatform?.logo ? (
+                                  <img src={p.catalogPlatform.logo} alt={`${p.catalogPlatform.name} logo`} style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '4px' }} />
+                                ) : cfg.svg}
                               </div>
                               <div>
                                 <div className="dash-platform-card-title-row">
-                                  <h4 className="dash-platform-card-name">{p.name}</h4>
+                                  <h4 className="dash-platform-card-name">{p.catalogPlatform?.name || p.name}</h4>
                                 </div>
                               </div>
                             </div>
@@ -2002,8 +2009,12 @@ export default function DashboardPage() {
                               background: `${cfg.color}08`,
                             }}
                           >
-                            <span style={{ display: 'inline-flex', width: '14px', height: '14px' }}>{cfg.svg}</span>
-                            <span>{p.name}</span>
+                            <span style={{ display: 'inline-flex', width: '14px', height: '14px' }}>
+                              {p.catalogPlatform?.logo ? (
+                                <img src={p.catalogPlatform.logo} alt="" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+                              ) : cfg.svg}
+                            </span>
+                            <span>{p.catalogPlatform?.name || p.name}</span>
                             <span style={{ fontSize: '0.68rem', opacity: 0.8 }}>↗</span>
                           </a>
                         );
@@ -2799,44 +2810,32 @@ export default function DashboardPage() {
                   id="modal-platform-select"
                   className="dash-select"
                   required
-                  value={platformForm.icon}
-                  onChange={(e) => {
-                    const iconKey = e.target.value;
-                    const cfg = PLATFORMS_CONFIG[iconKey] || PLATFORMS_CONFIG.custom;
-                    setPlatformForm({
-                      ...platformForm,
-                      icon: iconKey,
-                      name: cfg.name,
-                      badge: cfg.defaultBadge || '',
-                      actionText: cfg.actionText || '',
-                    });
-                  }}
+                  value={platformForm.catalogPlatformId}
+                  onChange={(e) => setPlatformForm({ ...platformForm, catalogPlatformId: e.target.value })}
                 >
-                  <option value="upwork">Upwork</option>
-                  <option value="fiverr">Fiverr</option>
-                  <option value="linkedin">LinkedIn</option>
-                  <option value="github">GitHub</option>
-                  <option value="behance">Behance</option>
-                  <option value="dribbble">Dribbble</option>
-                  <option value="web">Personal Website / Atelier</option>
-                  <option value="medium">Medium</option>
-                  <option value="custom">Other / Custom Platform</option>
+                  <option value="">Select a platform</option>
+                  {platformCatalog
+                    .filter((platform) =>
+                      !worker?.platforms?.some(
+                        (link, index) =>
+                          link.catalogPlatformId === platform.id && index !== platformEditIndex,
+                      ),
+                    )
+                    .map((platform) => (
+                      <option key={platform.id} value={platform.id}>{platform.name}</option>
+                    ))}
                 </select>
               </div>
-
-              {platformForm.icon === 'custom' && (
-                <div className="dash-form-group" id="group-custom-platform-name">
-                  <label className="dash-label" htmlFor="modal-platform-custom-name">
-                    Custom Platform Name
-                  </label>
-                  <input
-                    type="text"
-                    id="modal-platform-custom-name"
-                    className="dash-input"
-                    placeholder="e.g. Substack, Polywork"
-                    value={platformForm.customName}
-                    onChange={(e) => setPlatformForm({ ...platformForm, customName: e.target.value })}
+              {platformCatalog.find((platform) => platform.id === platformForm.catalogPlatformId)?.logo && (
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', margin: '8px 0 16px' }}>
+                  <img
+                    src={platformCatalog.find((platform) => platform.id === platformForm.catalogPlatformId)?.logo}
+                    alt=""
+                    style={{ width: '32px', height: '32px', objectFit: 'contain' }}
                   />
+                  <span style={{ fontSize: '0.85rem', color: '#475569' }}>
+                    {platformCatalog.find((platform) => platform.id === platformForm.catalogPlatformId)?.name}
+                  </span>
                 </div>
               )}
 
