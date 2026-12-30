@@ -5,6 +5,7 @@ import {
   ADMIN_SESSION_COOKIE,
   generateAdminToken,
   getAdminSessionExpiry,
+  isHttpsRequest,
   verifyAdminPassword,
 } from '@/lib/admin-auth';
 import { errorResponse, serverErrorResponse } from '@/server/utils/response';
@@ -67,21 +68,25 @@ export async function POST(req: NextRequest) {
       avatar: admin.image || '/assets/images/hero_craftsman.jpg',
     };
 
+    const isHttps = isHttpsRequest(req.headers, req.nextUrl.protocol);
+
     const res = NextResponse.json(
       {
         success: true,
         message: 'Admin signed in successfully.',
         user: adminPayload,
+        token,
       },
       { status: 200 }
     );
 
     res.cookies.set(ADMIN_SESSION_COOKIE, token, {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: isHttps ? 'none' : 'lax',
       path: '/',
       expires: expiresAt,
-      secure: process.env.NODE_ENV === 'production' && req.nextUrl.protocol === 'https:',
+      secure: isHttps,
+      partitioned: isHttps,
     });
 
     return res;

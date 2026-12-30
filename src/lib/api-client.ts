@@ -5,6 +5,12 @@ async function apiFetch<T>(endpoint: string, options: RequestInit = {}): Promise
     const authHeaders: Record<string, string> = {};
     if (typeof window !== 'undefined') {
       try {
+        const adminToken =
+          sessionStorage.getItem('gigfolio_admin_token') ||
+          localStorage.getItem('gigfolio_admin_token');
+        if (adminToken) {
+          authHeaders['Authorization'] = `Bearer ${adminToken}`;
+        }
         const raw = localStorage.getItem('gigfolio_auth_session');
         if (raw) {
           const user = JSON.parse(raw);
@@ -474,9 +480,22 @@ export async function apiUploadFile(
       formData.append('purpose', 'platform-logo');
     }
 
+    const uploadHeaders: Record<string, string> = {};
+    if (typeof window !== 'undefined') {
+      try {
+        const adminToken =
+          sessionStorage.getItem('gigfolio_admin_token') ||
+          localStorage.getItem('gigfolio_admin_token');
+        if (adminToken) {
+          uploadHeaders['Authorization'] = `Bearer ${adminToken}`;
+        }
+      } catch (e) {}
+    }
+
     const res = await fetch('/api/upload', {
       method: 'POST',
       body: formData,
+      headers: uploadHeaders,
       credentials: 'include',
     });
 

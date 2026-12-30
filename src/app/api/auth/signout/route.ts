@@ -1,13 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { auth } from '@/lib/auth-server';
 import { serverErrorResponse } from '@/server/utils/response';
+import { isHttpsRequest } from '@/lib/admin-auth';
 
 export async function POST(req: NextRequest) {
   try {
-    const authRes = await auth.api.signOut({
-      asResponse: true,
-      headers: req.headers,
-    });
+    try {
+      await auth.api.signOut({
+        asResponse: true,
+        headers: req.headers,
+      });
+    } catch {
+      // Proceed to clear cookies even if session is already expired/missing
+    }
 
     const nextResponse = NextResponse.json(
       {
@@ -17,11 +22,19 @@ export async function POST(req: NextRequest) {
       { status: 200 }
     );
 
-    // Forward Set-Cookie header (which expires/clears session cookie)
-    const setCookie = authRes.headers.get('set-cookie');
-    if (setCookie) {
-      nextResponse.headers.set('set-cookie', setCookie);
-    }
+    const isHttps = isHttpsRequest(req.headers, req.nextUrl?.protocol);
+    const cookieOpts = {
+      path: '/',
+      httpOnly: true,
+      sameSite: (isHttps ? 'none' : 'lax') as 'none' | 'lax',
+      secure: isHttps,
+      partitioned: isHttps,
+      maxAge: 0,
+    };
+
+    nextResponse.cookies.set('better-auth.session_token', '', cookieOpts);
+    nextResponse.cookies.set('better-auth.session_data', '', cookieOpts);
+    nextResponse.cookies.set('better-auth.dont_remember', '', cookieOpts);
 
     return nextResponse;
   } catch (err) {

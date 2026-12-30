@@ -1,13 +1,11 @@
-import { NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
+import { NextRequest, NextResponse } from 'next/server';
 import prisma from '@/lib/prisma';
-import { ADMIN_SESSION_COOKIE } from '@/lib/admin-auth';
+import { ADMIN_SESSION_COOKIE, getAdminTokenFromRequest, isHttpsRequest } from '@/lib/admin-auth';
 import { serverErrorResponse } from '@/server/utils/response';
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+    const token = await getAdminTokenFromRequest();
 
     if (token) {
       await prisma.adminSession.deleteMany({
@@ -23,9 +21,12 @@ export async function POST() {
       { status: 200 }
     );
 
+    const isHttps = isHttpsRequest(req.headers, req.nextUrl.protocol);
     res.cookies.set(ADMIN_SESSION_COOKIE, '', {
       httpOnly: true,
-      sameSite: 'lax',
+      sameSite: isHttps ? 'none' : 'lax',
+      secure: isHttps,
+      partitioned: isHttps,
       path: '/',
       maxAge: 0,
     });

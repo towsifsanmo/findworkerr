@@ -140,30 +140,34 @@ export default function HomePage() {
       },
       {
         root: null,
-        rootMargin: '0px 0px -40px 0px',
-        threshold: 0.1,
+        rootMargin: '0px 0px 100px 0px',
+        threshold: 0,
       }
     );
 
     revealElements.forEach((el) => observer.observe(el));
 
-    // Fallback & immediate check for elements in viewport
+    // Fallback & immediate check for elements in viewport or during scroll
     const checkViewport = () => {
       revealElements.forEach((el) => {
         const rect = el.getBoundingClientRect();
-        if (rect.top < window.innerHeight + 100) {
+        if (rect.top < window.innerHeight + 120) {
           el.classList.add('is-revealed');
         }
       });
     };
     checkViewport();
     const timer = setTimeout(checkViewport, 150);
+    window.addEventListener('scroll', checkViewport, { passive: true });
+    window.addEventListener('resize', checkViewport, { passive: true });
 
     return () => {
       clearTimeout(timer);
+      window.removeEventListener('scroll', checkViewport);
+      window.removeEventListener('resize', checkViewport);
       observer.disconnect();
     };
-  }, [currentView]);
+  }, [currentView, isLoadingData]);
 
   // Filtered Workers for Directory View
   const filteredWorkers = useMemo(() => {

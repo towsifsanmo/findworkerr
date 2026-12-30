@@ -3,6 +3,29 @@ import { apiGetCurrentUser, apiUpdateCredentials } from './api-client';
 
 const STORAGE_SESSION = 'gigfolio_auth_session';
 const STORAGE_ADMIN_SESSION = 'gigfolio_admin_session';
+const STORAGE_ADMIN_TOKEN = 'gigfolio_admin_token';
+
+export function getAdminToken(): string | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    return sessionStorage.getItem(STORAGE_ADMIN_TOKEN) || localStorage.getItem(STORAGE_ADMIN_TOKEN);
+  } catch (e) {
+    return null;
+  }
+}
+
+export function setAdminToken(token: string | null): void {
+  if (typeof window === 'undefined') return;
+  try {
+    if (!token) {
+      sessionStorage.removeItem(STORAGE_ADMIN_TOKEN);
+      localStorage.removeItem(STORAGE_ADMIN_TOKEN);
+    } else {
+      sessionStorage.setItem(STORAGE_ADMIN_TOKEN, token);
+      localStorage.setItem(STORAGE_ADMIN_TOKEN, token);
+    }
+  } catch (e) {}
+}
 
 export function getCurrentAdmin(): User | null {
   if (typeof window === 'undefined') return null;
@@ -52,6 +75,9 @@ export async function adminLogin(email?: string, password?: string): Promise<{ s
     }
 
     const adminUser: User = data.user;
+    if (data.token) {
+      setAdminToken(data.token);
+    }
     setCurrentAdminSession(adminUser);
     return { success: true, user: adminUser };
   } catch (err: any) {
@@ -61,11 +87,14 @@ export async function adminLogin(email?: string, password?: string): Promise<{ s
 
 export async function adminLogout(redirectTo = '/admin-login'): Promise<void> {
   try {
+    const token = getAdminToken();
     await fetch('/api/admin/auth/signout', {
       method: 'POST',
       credentials: 'include',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
   } catch (e) {}
+  setAdminToken(null);
   setCurrentAdminSession(null);
   if (typeof window !== 'undefined') {
     if (redirectTo) {
@@ -78,12 +107,15 @@ export async function adminLogout(redirectTo = '/admin-login'): Promise<void> {
 
 export async function syncAdminSessionFromBackend(): Promise<User | null> {
   try {
+    const token = getAdminToken();
     const res = await fetch('/api/admin/auth/me', {
       method: 'GET',
       credentials: 'include',
       cache: 'no-store',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
     });
     if (!res.ok) {
+      setAdminToken(null);
       setCurrentAdminSession(null);
       return null;
     }
@@ -251,9 +283,13 @@ export async function updateAdminCredentials(data: {
   newImage?: string;
 }): Promise<{ success: boolean; message: string; user?: User }> {
   try {
+    const token = getAdminToken();
     const res = await fetch('/api/admin/auth/credentials', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
       credentials: 'include',
       body: JSON.stringify({
         currentPassword: data.currentPassword,

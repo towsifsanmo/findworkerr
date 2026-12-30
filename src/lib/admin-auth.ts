@@ -1,9 +1,18 @@
 import crypto from 'crypto';
-import { cookies } from 'next/headers';
+import { cookies, headers } from 'next/headers';
 import prisma from '@/lib/prisma';
 
 export const ADMIN_SESSION_COOKIE = 'fw_admin_session';
 const SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+export function isHttpsRequest(reqHeaders: Headers, fallbackProtocol?: string): boolean {
+  const forwardedProto = reqHeaders.get('x-forwarded-proto')?.split(',')[0]?.trim().toLowerCase();
+  if (forwardedProto === 'https') return true;
+  if (fallbackProtocol?.toLowerCase() === 'https:') return true;
+  const host = (reqHeaders.get('x-forwarded-host') || reqHeaders.get('host') || '').toLowerCase();
+  if (host.includes('.run.app')) return true;
+  return false;
+}
 
 export function hashAdminPassword(password: string): string {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -30,10 +39,24 @@ export function getAdminSessionExpiry(): Date {
   return new Date(Date.now() + SESSION_TTL_MS);
 }
 
+export async function getAdminTokenFromRequest(): Promise<string | null> {
+  const cookieStore = await cookies();
+  const cookieToken = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+  if (cookieToken) return cookieToken;
+
+  const headerStore = await headers();
+  const authHeader = headerStore.get('authorization');
+  if (authHeader && authHeader.toLowerCase().startsWith('bearer ')) {
+    const bearer = authHeader.slice(7).trim();
+    if (bearer) return bearer;
+  }
+
+  return null;
+}
+
 export async function getAdminSessionFromCookie() {
   try {
-    const cookieStore = await cookies();
-    const token = cookieStore.get(ADMIN_SESSION_COOKIE)?.value;
+    const token = await getAdminTokenFromRequest();
     if (!token) return null;
 
     const session = await prisma.adminSession.findUnique({

@@ -4,6 +4,7 @@ import { auth } from '@/lib/auth-server';
 import prisma from '@/lib/prisma';
 import { errorResponse, serverErrorResponse } from '@/server/utils/response';
 import { authLimiter } from '@/server/utils/rate-limit';
+import { isHttpsRequest } from '@/lib/admin-auth';
 
 const SignupSchema = z.object({
   name: z.string().trim().min(2, 'Name must be at least 2 characters').max(100),
@@ -145,10 +146,18 @@ export async function POST(req: NextRequest) {
 
     const nextResponse = NextResponse.json(responsePayload, { status: 201 });
 
-    // Forward Set-Cookie header so client gets logged in immediately
+    // Forward Set-Cookie header (upgrade for HTTPS cross-site iframe previews)
     const setCookie = authRes.headers.get('set-cookie');
     if (setCookie) {
-      nextResponse.headers.set('set-cookie', setCookie);
+      const isHttps = isHttpsRequest(req.headers, req.nextUrl?.protocol);
+      let adjustedCookie = setCookie;
+      if (isHttps) {
+        adjustedCookie = adjustedCookie.replace(/;\s*SameSite=Lax/gi, '; SameSite=None');
+        if (!/;\s*SameSite=/i.test(adjustedCookie)) adjustedCookie += '; SameSite=None';
+        if (!/;\s*Secure/i.test(adjustedCookie)) adjustedCookie += '; Secure';
+        if (!/;\s*Partitioned/i.test(adjustedCookie)) adjustedCookie += '; Partitioned';
+      }
+      nextResponse.headers.set('set-cookie', adjustedCookie);
     }
 
     return nextResponse;

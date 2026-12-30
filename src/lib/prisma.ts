@@ -1,29 +1,64 @@
-import 'dotenv/config';
 import { PrismaMariaDb } from '@prisma/adapter-mariadb';
 import { PrismaClient } from '@/generated/prisma/client';
+import { createMockPrismaClient } from './mock-prisma';
 
-const connectionString =
-  process.env.DATABASE_URL || 'mysql://root:@127.0.0.1:3306/findworker';
+function normalizeMariaDbUrl(rawUrl?: string): string | null {
+  const trimmed = rawUrl?.trim();
+  if (!trimmed) return null;
+
+  // @prisma/adapter-mariadb requires the mariadb:// scheme, while MySQL/phpMyAdmin configs often use mysql://
+  const normalized = trimmed.startsWith('mysql://')
+    ? `mariadb://${trimmed.slice('mysql://'.length)}`
+    : trimmed;
+
+  if (!normalized.startsWith('mariadb://')) {
+    return null;
+  }
+
+  try {
+    const parsed = new URL(normalized);
+    if (!parsed.hostname || !parsed.pathname || parsed.pathname === '/') {
+      return null;
+    }
+    return normalized;
+  } catch {
+    return null;
+  }
+}
+
+const connectionString = normalizeMariaDbUrl(process.env.DATABASE_URL);
+const cacheKey = connectionString ?? '__in_memory_demo__';
 
 const globalForPrisma = globalThis as unknown as {
   prisma: PrismaClient | undefined;
-  __connStr: string | undefined;
+  __gigfolioDbKey: string | undefined;
 };
 
-// If previously cached client was created with a different connection string, reset it
-if (globalForPrisma.prisma && globalForPrisma.__connStr !== connectionString) {
+if (globalForPrisma.prisma && globalForPrisma.__gigfolioDbKey !== cacheKey) {
   globalForPrisma.prisma = undefined;
 }
-globalForPrisma.__connStr = connectionString;
+globalForPrisma.__gigfolioDbKey = cacheKey;
 
-const adapter = new PrismaMariaDb(connectionString);
+export const isUsingMockDatabase = !connectionString;
 
-export const prisma =
-  globalForPrisma.prisma ??
-  new PrismaClient({
-    adapter,
-    log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
-  });
+function createPrismaInstance(): PrismaClient {
+  if (!connectionString) {
+    return createMockPrismaClient();
+  }
+
+  try {
+    const adapter = new PrismaMariaDb(connectionString);
+    return new PrismaClient({
+      adapter,
+      log: process.env.NODE_ENV === 'development' ? ['error', 'warn'] : ['error'],
+    });
+  } catch (err) {
+    console.warn('[GigFolio] Failed to initialize MySQL/MariaDB client — falling back to in-memory demo store.', err);
+    return createMockPrismaClient();
+  }
+}
+
+export const prisma: PrismaClient = globalForPrisma.prisma ?? createPrismaInstance();
 
 if (process.env.NODE_ENV !== 'production') {
   globalForPrisma.prisma = prisma;
