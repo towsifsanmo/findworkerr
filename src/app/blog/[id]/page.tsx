@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { Button } from '@/components/ui/Button';
 import {
   fetchArticleByIdFromDb,
   fetchArticlesFromDb,
@@ -138,12 +139,9 @@ export default function BlogDetailPage({ params }: BlogDetailPageProps) {
             <p className="text-xs text-zinc-500 mb-6">
               The requested blog post could not be located in the database.
             </p>
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 bg-[#504CFF] text-white text-xs font-semibold px-4 py-2 rounded-full hover:bg-[#403BEE] transition-colors"
-            >
-              <span>← Back to All Blogs</span>
-            </Link>
+            <Button href="/blog" variant="primary" size="sm">
+              Back to All Blogs
+            </Button>
           </div>
         </main>
         <Footer />

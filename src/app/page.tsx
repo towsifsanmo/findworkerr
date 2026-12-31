@@ -7,6 +7,8 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { WorkerModal } from '@/components/WorkerModal';
 import CategoryCarousel from '@/components/CategoryCarousel';
+import { FaqSection } from '@/components/FaqSection';
+import { Button } from '@/components/ui/Button';
 import { getAllWorkers, fetchWorkersFromDb, fetchCategoriesDetailedFromDb, fetchApprovedReviewsFromDb } from '@/lib/workers-data';
 import { getAllArticles, fetchArticlesFromDb } from '@/lib/blog-data';
 import { apiGetFaqs } from '@/lib/api-client';
@@ -35,9 +37,6 @@ export default function HomePage() {
   // Selected Worker for Quick-View Modal
   const [selectedWorker, setSelectedWorker] = useState<Worker | null>(null);
   const [isWorkerModalOpen, setIsWorkerModalOpen] = useState(false);
-
-  // FAQ Accordion State
-  const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
   // Directory Filters & Pagination State
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
@@ -380,17 +379,14 @@ export default function HomePage() {
                   </div>
 
                   <div className="h-hero-user-block">
-                    <Link
+                    <Button
                       href="/freelancers"
-                      // className="primary-btn no-min-width go-to-directory-link"
-                      className="btn btn-primary btn-md "
+                      variant="primary"
+                      size="md"
                       id="hero-work-together-btn"
                     >
-                      <div className="btn-text">Let’s Work Together ?</div>
-                      <div className="btn-dot"></div>
-                    </Link>
-
-             
+                      Let&rsquo;s Work Together ?
+                    </Button>
                   </div>
                 </div>
 
@@ -1385,81 +1381,7 @@ export default function HomePage() {
             </div>
           </section>
 
-        
-          <section className="section-padding faq-section site-footer reveal-on-scroll" id="faq">
-            <div className="container">
-              <div
-                className="section-header"
-                style={{ textAlign: 'center', justifyContent: 'center', marginBottom: '48px' }}
-              >
-                <div style={{ maxWidth: '680px', margin: '0 auto' }}>
-                  <h2 style={{ marginTop: '10px' }}>Frequently Asked Questions</h2>
-                  <p className="section-subtitle">
-                    Clear details on discovering talent, 0% commission, and direct communication.
-                  </p>
-                </div>
-              </div>
-
-              <div className="faq-list">
-                {isLoadingData ? (
-                  Array.from({ length: 4 }).map((_, idx) => (
-                    <div
-                      key={`faq-skeleton-${idx}`}
-                      className="faq-item animate-pulse"
-                      style={{ padding: '20px 24px' }}
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <div
-                          className="h-4 bg-zinc-200 rounded-md"
-                          style={{ width: `${55 + (idx % 3) * 12}%` }}
-                        />
-                        <div className="w-6 h-6 rounded-full bg-zinc-200 shrink-0" />
-                      </div>
-                      {idx === 0 && (
-                        <div className="mt-4 space-y-2">
-                          <div className="h-3 bg-zinc-100 rounded w-11/12" />
-                          <div className="h-3 bg-zinc-100 rounded w-3/4" />
-                        </div>
-                      )}
-                    </div>
-                  ))
-                ) : faqs.length === 0 ? (
-                  <div className="text-center py-12 px-6 rounded-2xl border border-dashed border-zinc-300 bg-white/70">
-                    <p className="text-base font-semibold text-zinc-700">Data not found</p>
-                    <p className="text-sm text-zinc-500 mt-1">
-                      No frequently asked questions are available right now.
-                    </p>
-                  </div>
-                ) : (
-                  faqs.map((item, idx) => {
-                    const isOpen = openFaqIndex === idx;
-                    return (
-                      <div key={item.id || idx} className={`faq-item ${isOpen ? 'active' : ''}`}>
-                        <button
-                          className="faq-trigger"
-                          type="button"
-                          aria-expanded={isOpen}
-                          onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                        >
-                          <span>{item.question}</span>
-                          <div
-                            className="faq-icon-rotator"
-                            style={{
-                              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                              transition: 'transform 0.25s ease',
-                            }}
-                          >
-                            ↓
-                          </div>
-                        </button>
-                        {isOpen && <div className="faq-answer">{item.answer}</div>}
-                      </div>
-                    );
-                  })
-                )}
-              </div>
-            </div>
-          </section>
+          <FaqSection faqs={faqs} isLoading={isLoadingData} />
         </div>
 
         {/* =========================================================================
@@ -1858,14 +1780,15 @@ export default function HomePage() {
                                 </div>
                               )}
 
-                              <Link
+                              <Button
                                 href={`/freelancer/${w.id}`}
+                                variant="primary"
+                                size="sm"
                                 onClick={(e) => e.stopPropagation()}
-                                className="inline-flex items-center justify-center gap-1.5 bg-[#0F0F0F] hover:bg-zinc-800 text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors shrink-0 w-full sm:w-auto"
+                                className="shrink-0 w-full sm:w-auto"
                               >
-                                <span>View Profile</span>
-                                <span className="text-zinc-400">→</span>
-                              </Link>
+                                View Profile
+                              </Button>
                             </div>
                           </div>
                         </article>

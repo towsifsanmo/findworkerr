@@ -144,13 +144,13 @@ export const selectCls =
 export const labelCls = 'block text-xs font-medium text-slate-700 mb-1.5';
 
 export const btnPrimaryCls =
-  'inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md bg-slate-900 hover:bg-slate-800 text-white text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+  'gf-btn inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-none border border-solid border-[#504CFF] bg-[#504CFF] hover:bg-[#403BEE] hover:border-[#403BEE] active:bg-[#322DC8] text-white text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const btnSecondaryCls =
-  'inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
+  'gf-btn inline-flex items-center justify-center gap-1.5 h-9 px-3.5 rounded-none border border-solid border-slate-200 bg-white hover:bg-slate-50 hover:border-slate-300 text-slate-700 text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed';
 
 export const btnGhostSmCls =
-  'inline-flex items-center justify-center gap-1 h-7 px-2 rounded text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50';
+  'gf-btn inline-flex items-center justify-center gap-1 h-7 px-2 rounded-none text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50';
 
 export const btnDangerSmCls =
-  'inline-flex items-center justify-center gap-1 h-7 px-2 rounded text-xs font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50';
+  'gf-btn inline-flex items-center justify-center gap-1 h-7 px-2 rounded-none text-xs font-medium text-rose-600 hover:text-rose-700 hover:bg-rose-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50';

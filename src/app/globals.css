@@ -16838,3 +16838,103 @@ textarea:focus-visible {
   border-style: solid;
 }
 
+/* ==========================================================================
+   Global Unified Button System (Navbar Blue #504CFF + 0px Sharp Corners)
+   ========================================================================== */
+.gf-btn,
+.admin-modern-shell button.rounded-md,
+.admin-modern-shell button.rounded-lg,
+.admin-modern-shell button.rounded-xl,
+.admin-modern-shell button.rounded-full {
+  border-radius: 0 !important;
+}
+
+.gf-btn {
+  border-style: solid;
+}
+
+.btn,
+.btn-primary,
+.btn-outline,
+.btn-secondary,
+.btn-white,
+.primary-btn,
+.nav-signup-btn,
+.hero-ctas-row .btn,
+.hero-ctas-row .btn-primary,
+.hero-ctas-row .btn-white,
+.spotlight-cta-btn,
+.spotlight-cta-btn.primary-btn,
+.vip-card-action-btn,
+.vip-card-action-btn.primary-btn,
+.freelancer-row-card .card-profile-btn.primary-btn,
+.prefooter-actions .btn-primary,
+.mobile-nav-actions .btn-primary,
+.mobile-nav-actions .btn-outline,
+#header-login-btn {
+  border-radius: 0 !important;
+}
+
+.btn-primary,
+.primary-btn,
+.nav-signup-btn,
+.hero-ctas-row .btn-primary,
+.spotlight-cta-btn.primary-btn,
+.vip-card-action-btn.primary-btn,
+.freelancer-row-card .card-profile-btn.primary-btn,
+.prefooter-actions .btn-primary,
+.mobile-nav-actions .btn-primary {
+  background-color: #504CFF !important;
+  border-color: #504CFF !important;
+  color: #FFFFFF !important;
+}
+
+.btn-primary:hover,
+.primary-btn:hover,
+.nav-signup-btn:hover,
+.hero-ctas-row .btn-primary:hover,
+.spotlight-cta-btn.primary-btn:hover,
+.vip-card-action-btn.primary-btn:hover,
+.freelancer-row-card .card-profile-btn.primary-btn:hover,
+.prefooter-actions .btn-primary:hover,
+.mobile-nav-actions .btn-primary:hover {
+  background-color: #403BEE !important;
+  border-color: #403BEE !important;
+  color: #FFFFFF !important;
+}
+
+.btn-primary:active,
+.primary-btn:active,
+.nav-signup-btn:active {
+  background-color: #322DC8 !important;
+  border-color: #322DC8 !important;
+}
+
+/* Remove dark/black solid buttons globally inside modern shells */
+.admin-modern-shell button.bg-slate-900,
+.admin-modern-shell button.bg-zinc-900,
+.admin-modern-shell button.bg-\[\#0F0F0F\],
+.admin-modern-shell button.bg-black,
+.admin-modern-shell a.bg-slate-900,
+.admin-modern-shell a.bg-zinc-900,
+.admin-modern-shell a.bg-\[\#0F0F0F\],
+.admin-modern-shell a.bg-black {
+  background-color: #504CFF !important;
+  border-color: #504CFF !important;
+  color: #FFFFFF !important;
+  border-radius: 0 !important;
+}
+
+.admin-modern-shell button.bg-slate-900:hover,
+.admin-modern-shell button.bg-zinc-900:hover,
+.admin-modern-shell button.bg-\[\#0F0F0F\]:hover,
+.admin-modern-shell button.bg-black:hover,
+.admin-modern-shell a.bg-slate-900:hover,
+.admin-modern-shell a.bg-zinc-900:hover,
+.admin-modern-shell a.bg-\[\#0F0F0F\]:hover,
+.admin-modern-shell a.bg-black:hover {
+  background-color: #403BEE !important;
+  border-color: #403BEE !important;
+}
+
+

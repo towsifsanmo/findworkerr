@@ -2,24 +2,135 @@
 
 import React, { useState, useEffect, use } from 'react';
 import Link from 'next/link';
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Camera,
+  Check,
+  Copy,
+  Globe,
+  ImageOff,
+  Loader2,
+  Maximize2,
+  ShieldCheck,
+  Star,
+} from 'lucide-react';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { Button } from '@/components/ui/Button';
+import { PortfolioLightbox } from '@/components/freelancer/FreelancerModals';
 import {
   apiGetWorkerById,
   apiGetWorkerReviews,
   apiGetDeviceReview,
   apiAddReview,
   apiTrackPlatformClick,
-  apiSendInquiry,
   apiUploadFile,
   apiSaveWorkerProfile,
 } from '@/lib/api-client';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
-import { Worker, Review } from '@/types';
+import { Worker, Review, PortfolioItem } from '@/types';
 
 interface FreelancerPageProps {
   params: Promise<{ id: string }>;
+}
+
+function resolveAsset(url?: string | null, fallback = ''): string {
+  if (!url) return fallback;
+  if (url.startsWith('http://') || url.startsWith('https://') || url.startsWith('data:') || url.startsWith('/')) {
+    return url;
+  }
+  return `/${url}`;
+}
+
+function normalizeWebsite(url: string): string {
+  if (!url) return '';
+  if (url.startsWith('http://') || url.startsWith('https://')) return url;
+  return `https://${url}`;
+}
+
+function PortfolioCard({
+  item,
+  onOpen,
+}: {
+  item: PortfolioItem;
+  onOpen: () => void;
+}) {
+  const [imgFailed, setImgFailed] = useState(false);
+  const src = resolveAsset(item.image);
+
+  return (
+    <button
+      type="button"
+      onClick={onOpen}
+      className="group text-left flex flex-col w-full bg-white rounded-xl border border-solid border-slate-200 overflow-hidden hover:border-slate-300 transition-colors cursor-pointer"
+    >
+      <div className="relative aspect-[4/3] w-full bg-slate-100 overflow-hidden border-b border-slate-200/80">
+        {src && !imgFailed ? (
+          <img
+            src={src}
+            alt={item.title}
+            referrerPolicy="no-referrer"
+            onError={() => setImgFailed(true)}
+            className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-1.5 text-slate-400">
+            <ImageOff className="w-6 h-6" />
+            <span className="text-[11px]">No preview</span>
+          </div>
+        )}
+        <span
+          aria-hidden="true"
+          className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-white/95 border border-slate-200/80 text-slate-700 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm"
+        >
+          <Maximize2 className="w-3.5 h-3.5" />
+        </span>
+      </div>
+
+      <div className="p-4 flex-1 flex flex-col gap-1.5">
+        <div className="flex items-baseline justify-between gap-2 text-[11px] text-slate-500">
+          <span className="truncate">{item.category || 'Project'}</span>
+          {item.year && (
+            <span className="tabular-nums shrink-0">{item.year}</span>
+          )}
+        </div>
+        <h3 className="text-[15px] font-semibold text-slate-900 leading-snug group-hover:text-[#504CFF] transition-colors">
+          {item.title}
+        </h3>
+        {item.description && (
+          <p className="text-xs text-slate-600 leading-relaxed line-clamp-2">
+            {item.description}
+          </p>
+        )}
+        {item.tags && item.tags.length > 0 && (
+          <p className="text-[11px] text-slate-400 mt-auto pt-2 truncate">
+            {item.tags.slice(0, 4).join(' · ')}
+          </p>
+        )}
+      </div>
+    </button>
+  );
+}
+
+function StarRow({ rating, size = 'sm' }: { rating: number; size?: 'sm' | 'md' }) {
+  const cls = size === 'md' ? 'w-4 h-4' : 'w-3.5 h-3.5';
+  const rounded = Math.round(rating);
+  return (
+    <span className="inline-flex items-center gap-0.5" aria-label={`${rating} out of 5 stars`}>
+      {[1, 2, 3, 4, 5].map((n) => (
+        <Star
+          key={n}
+          className={`${cls} ${
+            n <= rounded
+              ? 'fill-amber-400 text-amber-400'
+              : 'fill-slate-100 text-slate-300'
+          }`}
+        />
+      ))}
+    </span>
+  );
 }
 
 export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
@@ -28,7 +139,12 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
   const { user } = useAuth();
   const { showToast } = useToast();
   const avatarFileRef = React.useRef<HTMLInputElement>(null);
+
   const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
+  const [avatarFailed, setAvatarFailed] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
+  const [showAllReviews, setShowAllReviews] = useState(false);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const [worker, setWorker] = useState<Worker | null>(null);
   const [reviews, setReviews] = useState<Review[]>([]);
@@ -38,20 +154,81 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
   const [hasError, setHasError] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string>('');
 
+  // Review Form State
+  const [ratingVal, setRatingVal] = useState<number>(5);
+  const [authorName, setAuthorName] = useState<string>('');
+  const [reviewComment, setReviewComment] = useState<string>('');
+  const [reviewError, setReviewError] = useState<string>('');
+  const [isSubmittingReview, setIsSubmittingReview] = useState<boolean>(false);
+
   const canEditProfile =
     !!user &&
     (user.role === 'admin' ||
       (user.role === 'freelancer' &&
-        (user.workerProfileId === worker?.id || user.workerId === worker?.id || user.id === worker?.id)));
+        (user.workerProfileId === worker?.id ||
+          user.workerId === worker?.id ||
+          user.id === worker?.id)));
+
+  useEffect(() => {
+    let token = '';
+    if (typeof window !== 'undefined') {
+      token = localStorage.getItem('fw_device_token') || '';
+      if (!token) {
+        token = `dev-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
+        localStorage.setItem('fw_device_token', token);
+      }
+      setDeviceId(token);
+    }
+
+    setIsLoading(true);
+    setHasError(false);
+    setAvatarFailed(false);
+
+    apiGetWorkerById(workerId)
+      .then(async (freshWorker) => {
+        if (!freshWorker) {
+          setWorker(null);
+          setHasError(true);
+          setErrorMessage(`Freelancer profile with ID '${workerId}' could not be located.`);
+          return;
+        }
+
+        setWorker(freshWorker);
+
+        try {
+          const [revList, devRev] = await Promise.all([
+            apiGetWorkerReviews(freshWorker.id),
+            token
+              ? apiGetDeviceReview(freshWorker.id, token)
+              : Promise.resolve({ hasReviewed: false, review: null }),
+          ]);
+          setReviews(revList || []);
+          if (devRev?.review) setExistingReview(devRev.review);
+        } catch (e) {
+          console.error('Error fetching reviews:', e);
+        }
+      })
+      .catch((err) => {
+        console.error('Error loading worker profile by ID:', err);
+        setWorker(null);
+        setHasError(true);
+        setErrorMessage('Failed to load this freelancer profile.');
+      })
+      .finally(() => {
+        setIsLoading(false);
+      });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [workerId]);
 
   const handleUploadProfilePicture = async (file: File) => {
     if (!worker) return;
     if (!file.type.startsWith('image/')) {
-      showToast('⚠️ Please select a valid image file (JPG, PNG, WebP).');
+      showToast('Please select a valid image file (JPG, PNG, WebP).');
       return;
     }
     if (file.size > 5 * 1024 * 1024) {
-      showToast('⚠️ File size exceeds 5MB limit.');
+      showToast('File size exceeds 5MB limit.');
       return;
     }
 
@@ -70,87 +247,27 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
       }
 
       if (newUrl) {
+        setAvatarFailed(false);
         setWorker((prev) => (prev ? { ...prev, image: newUrl } : null));
         await apiSaveWorkerProfile(worker.id, { image: newUrl });
-        showToast('✓ Profile photo updated and saved!');
+        showToast('Profile photo updated.');
       }
-    } catch (err: any) {
-      showToast('⚠️ Error uploading profile picture.');
+    } catch {
+      showToast('Could not upload profile photo.');
     } finally {
       setIsUploadingAvatar(false);
     }
   };
 
-  // Review Form State
-  const [ratingVal, setRatingVal] = useState<number>(5);
-  const [authorName, setAuthorName] = useState<string>('');
-  const [reviewComment, setReviewComment] = useState<string>('');
-  const [reviewError, setReviewError] = useState<string>('');
-  const [isSubmittingReview, setIsSubmittingReview] = useState<boolean>(false);
-
-  // Inquiry Form Modal State
-  const [isInquiryOpen, setIsInquiryOpen] = useState(false);
-  const [clientName, setClientName] = useState('');
-  const [clientContact, setClientContact] = useState('');
-  const [inquiryDesc, setInquiryDesc] = useState('');
-  const [isInquirySubmitting, setIsInquirySubmitting] = useState(false);
-
-  // Fetch worker data by dynamic ID from the API
-  useEffect(() => {
-    let token = '';
-    if (typeof window !== 'undefined') {
-      token = localStorage.getItem('fw_device_token') || '';
-      if (!token) {
-        token = `dev-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`;
-        localStorage.setItem('fw_device_token', token);
-      }
-      setDeviceId(token);
-    }
-
-    setIsLoading(true);
-    setHasError(false);
-
-    // Call API directly for dynamic data
-    apiGetWorkerById(workerId)
-      .then(async (freshWorker) => {
-        if (!freshWorker) {
-          setWorker(null);
-          setHasError(true);
-          setErrorMessage(`Freelancer profile with ID '${workerId}' could not be located.`);
-          return;
-        }
-
-        setWorker(freshWorker);
-
-        // Fetch latest reviews and device review
-        try {
-          const [revList, devRev] = await Promise.all([
-            apiGetWorkerReviews(freshWorker.id),
-            token ? apiGetDeviceReview(freshWorker.id, token) : Promise.resolve({ hasReviewed: false, review: null }),
-          ]);
-          setReviews(revList || []);
-          if (devRev?.review) setExistingReview(devRev.review);
-        } catch (e) {
-          console.error('Error fetching reviews:', e);
-        }
-      })
-      .catch((err) => {
-        console.error('Error loading worker profile by ID:', err);
-        setWorker(null);
-        setHasError(true);
-        setErrorMessage('Failed to connect to the GigFolio API service.');
-      })
-      .finally(() => {
-        setIsLoading(false);
-      });
-
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [workerId]);
-
-  const handleShare = () => {
-    if (typeof window !== 'undefined') {
-      navigator.clipboard.writeText(window.location.href);
-      showToast('✓ Freelancer profile link copied to clipboard!');
+  const handleShare = async () => {
+    if (typeof window === 'undefined') return;
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopiedLink(true);
+      showToast('Profile link copied to clipboard.');
+      setTimeout(() => setCopiedLink(false), 2200);
+    } catch {
+      showToast('Could not copy link.');
     }
   };
 
@@ -174,7 +291,7 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
     }
 
     if (reviewComment.trim().length < 15) {
-      setReviewError('Please provide a substantive review comment (at least 15 characters).');
+      setReviewError('Please write at least 15 characters.');
       return;
     }
 
@@ -185,18 +302,18 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
         author: authorName.trim(),
         rating: ratingVal,
         comment: reviewComment.trim(),
-        title: `${ratingVal}★ Verified Client Review`,
+        title: `${ratingVal}-Star Client Review`,
       },
       deviceId
     );
     setIsSubmittingReview(false);
 
     if (!res.success) {
-      setReviewError(res.message || 'Error submitting review.');
+      setReviewError(res.message || 'Could not submit review.');
       return;
     }
 
-    showToast('✓ Review submitted successfully! Thank you.');
+    showToast('Review submitted. Thank you.');
     setExistingReview(res.review || null);
     const updatedReviews = await apiGetWorkerReviews(worker.id);
     setReviews(updatedReviews);
@@ -204,665 +321,841 @@ export default function FreelancerProfilePage({ params }: FreelancerPageProps) {
     setReviewComment('');
   };
 
-  const handleInquirySubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!worker) return;
-
-    if (!clientName.trim() || !clientContact.trim() || !inquiryDesc.trim()) {
-      showToast('⚠️ Please fill in all required inquiry fields.');
-      return;
-    }
-
-    setIsInquirySubmitting(true);
-    const success = await apiSendInquiry({
-      workerId: worker.id,
-      clientName: clientName.trim(),
-      clientContact: clientContact.trim(),
-      description: inquiryDesc.trim(),
-    });
-    setIsInquirySubmitting(false);
-
-    if (success) {
-      showToast('✓ Direct project inquiry dispatched to freelancer!');
-      setIsInquiryOpen(false);
-      setClientName('');
-      setClientContact('');
-      setInquiryDesc('');
-    } else {
-      showToast('⚠️ Failed to deliver inquiry. Please try again.');
-    }
-  };
-
-  // Loading skeleton state
   if (isLoading) {
     return (
-      <div className="min-h-screen flex flex-col bg-[#F4F4F4]">
+      <div className="min-h-screen flex flex-col bg-[#F8F9FB]">
         <Header />
-        <main className="flex-1 py-10 px-4 w-full max-w-[1440px] mx-auto">
-          <div className="bg-white rounded-3xl p-8 border border-[#EBEBEB] mb-8 shadow-xs">
-            <div className="flex items-center gap-6 mb-6 flex-wrap">
-              <div className="w-24 h-24 rounded-full bg-zinc-200 animate-pulse"></div>
-              <div className="space-y-3 flex-1 min-w-[200px]">
-                <div className="w-48 h-8 rounded-lg bg-zinc-200 animate-pulse"></div>
-                <div className="w-64 h-5 rounded-lg bg-zinc-200 animate-pulse"></div>
-                <div className="flex gap-2">
-                  <div className="w-20 h-6 rounded-full bg-zinc-200 animate-pulse"></div>
-                  <div className="w-24 h-6 rounded-full bg-zinc-200 animate-pulse"></div>
+        <main className="admin-modern-shell flex-1">
+          <div className="bg-white border-b border-slate-200">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between">
+              <div className="w-24 h-4 rounded bg-slate-200 animate-pulse" />
+              <div className="w-20 h-7 rounded-lg bg-slate-200 animate-pulse" />
+            </div>
+          </div>
+
+          <section className="bg-white border-b border-slate-200">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+              <div className="flex flex-col md:flex-row gap-8 items-start">
+                <div className="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl bg-slate-200 animate-pulse shrink-0" />
+                <div className="flex-1 space-y-4 w-full">
+                  <div className="w-48 h-4 rounded bg-slate-200 animate-pulse" />
+                  <div className="w-72 max-w-full h-10 rounded-lg bg-slate-200 animate-pulse" />
+                  <div className="w-56 h-5 rounded bg-slate-200 animate-pulse" />
+                  <div className="w-full max-w-2xl h-16 rounded-lg bg-slate-100 animate-pulse" />
+                  <div className="flex gap-3 pt-1">
+                    <div className="w-32 h-10 rounded-lg bg-slate-200 animate-pulse" />
+                    <div className="w-28 h-10 rounded-lg bg-slate-100 animate-pulse" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="border-t border-slate-200">
+              <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-4 grid grid-cols-2 sm:grid-cols-4 gap-6">
+                {[1, 2, 3, 4].map((i) => (
+                  <div key={i} className="space-y-1.5">
+                    <div className="w-16 h-3 rounded bg-slate-200 animate-pulse" />
+                    <div className="w-24 h-5 rounded bg-slate-200 animate-pulse" />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-8 space-y-8">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="aspect-[4/3] rounded-xl bg-slate-200 animate-pulse" />
+                <div className="aspect-[4/3] rounded-xl bg-slate-200 animate-pulse" />
+              </div>
+              <div className="h-44 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+            </div>
+            <div className="lg:col-span-4 space-y-6">
+              <div className="h-72 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+              <div className="h-80 rounded-2xl bg-white border border-slate-200 animate-pulse" />
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (hasError || !worker) {
+    return (
+      <div className="min-h-screen flex flex-col bg-[#F8F9FB]">
+        <Header />
+        <main className="admin-modern-shell flex-1 flex items-center justify-center py-20 px-4">
+          <div className="w-full max-w-md bg-white border border-slate-200 rounded-2xl p-8 sm:p-10 text-center">
+            <p className="text-[11px] font-medium uppercase tracking-widest text-slate-400 mb-3">
+              Profile unavailable
+            </p>
+            <h1 className="text-2xl font-semibold tracking-tight text-slate-900 mb-2">
+              Freelancer not found
+            </h1>
+            <p className="text-sm text-slate-500 mb-7 leading-relaxed">
+              {errorMessage || `No specialist profile matches "${workerId}".`}
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-2.5">
+              <Button
+                href="/freelancers"
+                variant="primary"
+                iconPosition="left"
+                icon={<ArrowLeft className="w-4 h-4" />}
+                className="w-full sm:w-auto"
+              >
+                Browse directory
+              </Button>
+              <Button
+                href="/"
+                variant="outline"
+                className="w-full sm:w-auto"
+              >
+                Return home
+              </Button>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  const avatarSrc = resolveAsset(worker.image, '/assets/images/hero_craftsman.jpg');
+  const platformsList = (worker.platforms || []).filter((p) => p.active !== false);
+  const portfolioList = worker.portfolio || [];
+  const experienceList = worker.experience || [];
+  const skillsList = worker.skills || [];
+  const certificationsList = worker.certifications || [];
+  const servicesList = worker.services || [];
+
+  const reviewCount = reviews.length || worker.reviewsCount || 0;
+  const averageRating =
+    reviews.length > 0
+      ? reviews.reduce((sum, r) => sum + (r.rating || 0), 0) / reviews.length
+      : worker.rating || 0;
+
+  const visibleReviews = showAllReviews ? reviews : reviews.slice(0, 4);
+  const initials = worker.name
+    .split(' ')
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
+  const metaParts = [
+    worker.badge,
+    worker.trade,
+    worker.availability,
+  ].filter(Boolean);
+
+  return (
+    <div className="min-h-screen flex flex-col bg-[#F8F9FB]">
+      <Header />
+
+      <main className="admin-modern-shell flex-1 pb-20">
+        {/* Sticky Sub-Navigation Bar */}
+        <div className="sticky top-[72px] z-30 bg-white/95 backdrop-blur-sm border-b border-slate-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3 min-w-0">
+              <Link
+                href="/freelancers"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 transition-colors shrink-0"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Directory</span>
+              </Link>
+              <span className="text-slate-300 hidden sm:inline">/</span>
+              <span className="text-xs text-slate-500 hidden sm:inline truncate">
+                {worker.trade}
+              </span>
+              <span className="text-slate-300 hidden md:inline">/</span>
+              <span className="text-xs font-medium text-slate-900 hidden md:inline truncate">
+                {worker.name}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <Button
+                variant="outline"
+                size="xs"
+                onClick={handleShare}
+                iconPosition="left"
+                icon={copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+              >
+                {copiedLink ? 'Copied' : 'Share'}
+              </Button>
+            </div>
+          </div>
+        </div>
+
+        {/* Editorial Profile Hero Band */}
+        <section className="bg-white border-b border-slate-200">
+          <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+            <div className="flex flex-col md:flex-row gap-7 sm:gap-9 items-start">
+              {/* Portrait */}
+              <div className="relative shrink-0 group w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+                {avatarSrc && !avatarFailed ? (
+                  <img
+                    src={avatarSrc}
+                    alt={worker.name}
+                    referrerPolicy="no-referrer"
+                    onError={() => setAvatarFailed(true)}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-slate-100 text-2xl font-semibold text-slate-500">
+                    {initials || 'GF'}
+                  </div>
+                )}
+
+                {canEditProfile && (
+                  <>
+                    <input
+                      type="file"
+                      ref={avatarFileRef}
+                      accept="image/png, image/jpeg, image/webp, image/gif"
+                      className="hidden"
+                      onChange={(e) => {
+                        if (e.target.files?.[0]) {
+                          handleUploadProfilePicture(e.target.files[0]);
+                        }
+                      }}
+                    />
+                    <button
+                      type="button"
+                      disabled={isUploadingAvatar}
+                      onClick={() => avatarFileRef.current?.click()}
+                      className="absolute inset-0 bg-slate-950/55 text-white flex flex-col items-center justify-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity text-xs font-medium cursor-pointer"
+                    >
+                      {isUploadingAvatar ? (
+                        <Loader2 className="w-5 h-5 animate-spin" />
+                      ) : (
+                        <Camera className="w-5 h-5" />
+                      )}
+                      <span>{isUploadingAvatar ? 'Uploading' : 'Change photo'}</span>
+                    </button>
+                  </>
+                )}
+              </div>
+
+              {/* Identity */}
+              <div className="flex-1 min-w-0">
+                {metaParts.length > 0 && (
+                  <p className="text-xs font-medium text-slate-500 mb-2.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    {metaParts.map((part, idx) => (
+                      <React.Fragment key={`${part}-${idx}`}>
+                        {idx > 0 && <span className="text-slate-300">·</span>}
+                        <span className={idx === 0 && worker.badge ? 'text-[#504CFF]' : ''}>
+                          {part}
+                        </span>
+                      </React.Fragment>
+                    ))}
+                  </p>
+                )}
+
+                <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-semibold tracking-tight text-slate-900 leading-[1.1] mb-2">
+                  {worker.name}
+                </h1>
+
+                {worker.craftTitle && (
+                  <p className="text-base sm:text-lg font-medium text-slate-700 leading-snug mb-4">
+                    {worker.craftTitle}
+                  </p>
+                )}
+
+                {(worker.about || worker.bio) && (
+                  <p className="text-sm sm:text-[15px] text-slate-600 leading-relaxed max-w-2xl mb-6">
+                    {worker.about || worker.bio}
+                  </p>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2.5">
+                  {platformsList.length > 0 && (
+                    <Button
+                      href="#platforms"
+                      variant="primary"
+                      icon={<ArrowUpRight className="w-4 h-4" />}
+                    >
+                      View platforms
+                    </Button>
+                  )}
+
+                  <Button
+                    variant={platformsList.length > 0 ? 'outline' : 'primary'}
+                    onClick={handleShare}
+                    iconPosition="left"
+                    icon={
+                      copiedLink ? (
+                        <Check className={`w-4 h-4 ${platformsList.length > 0 ? 'text-emerald-600' : 'text-white'}`} />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )
+                    }
+                  >
+                    {copiedLink ? 'Link copied' : 'Share profile'}
+                  </Button>
+
+                  {worker.website && (
+                    <Button
+                      href={normalizeWebsite(worker.website)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      variant="ghost"
+                      iconPosition="left"
+                      icon={<Globe className="w-4 h-4" />}
+                    >
+                      Website
+                    </Button>
+                  )}
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-            <div className="lg:col-span-8 space-y-6">
-              <div className="h-64 rounded-2xl bg-zinc-200 animate-pulse"></div>
-              <div className="h-96 rounded-2xl bg-zinc-200 animate-pulse"></div>
-            </div>
-            <div className="lg:col-span-4 space-y-6">
-              <div className="h-80 rounded-2xl bg-zinc-200 animate-pulse"></div>
-              <div className="h-96 rounded-2xl bg-zinc-200 animate-pulse"></div>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
-
-  // Error / Invalid ID state
-  if (hasError || !worker) {
-    return (
-      <div className="min-h-screen flex flex-col bg-[#F4F4F4]">
-        <Header />
-        <main className="flex-1 flex items-center justify-center py-16 px-4">
-          <div className="w-full max-w-md bg-white border border-[#EBEBEB] rounded-3xl p-8 sm:p-10 shadow-lg text-center animate-fade-in">
-            <div className="w-14 h-14 rounded-2xl bg-zinc-100 border border-zinc-200 text-zinc-600 flex items-center justify-center mx-auto mb-4">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="12" y1="8" x2="12" y2="12"></line>
-                <line x1="12" y1="16" x2="12.01" y2="16"></line>
-              </svg>
-            </div>
-            <div className="inline-block px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-bold uppercase tracking-wider mb-2">
-              Profile Unavailable
-            </div>
-            <h1 className="text-xl sm:text-2xl font-bold text-[#0F0F0F] mb-2">
-              Freelancer Not Found
-            </h1>
-            <p className="text-xs sm:text-sm text-zinc-500 mb-6 leading-relaxed">
-              {errorMessage || `No specialist profile found with dynamic identifier: "${workerId}".`}
-            </p>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-              <Link
-                href="/freelancers"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#504CFF] text-white text-xs font-semibold px-5 py-2.5 rounded-full hover:bg-[#403BEE] transition-colors"
+          {/* 4-Column Hairline Metrics Strip */}
+          <div className="border-t border-slate-200">
+            <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-200">
+              <a
+                href="#reviews"
+                className="py-4 sm:pr-6 flex flex-col gap-0.5 hover:bg-slate-50/70 transition-colors"
               >
-                <span>← Browse All Freelancers</span>
-              </Link>
-              <Link
-                href="/"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border border-[#EBEBEB] text-zinc-800 text-xs font-medium px-4 py-2.5 rounded-full hover:bg-zinc-50 transition-colors"
-              >
-                <span>Return Home</span>
-              </Link>
-            </div>
-          </div>
-        </main>
-        <Footer />
-      </div>
-    );
-  }
+                <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  Rating
+                </span>
+                <span className="inline-flex items-center gap-1.5 text-[15px] font-semibold text-slate-900 tabular-nums">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  {averageRating > 0 ? averageRating.toFixed(2) : 'New'}
+                  <span className="text-xs font-normal text-slate-500">
+                    ({reviewCount})
+                  </span>
+                </span>
+              </a>
 
-  const avatarSrc = worker.image?.startsWith('assets/')
-    ? `/${worker.image}`
-    : worker.image || '/assets/images/hero_craftsman.jpg';
+              <div className="py-4 pl-4 sm:px-6 flex flex-col gap-0.5">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  {worker.hourlyRate ? 'Hourly rate' : 'Platforms'}
+                </span>
+                <span className="text-[15px] font-semibold text-slate-900 tabular-nums">
+                  {worker.hourlyRate
+                    ? `$${worker.hourlyRate}/hr`
+                    : `${platformsList.length} active`}
+                </span>
+              </div>
 
-  const platformsList = worker.platforms || [];
+              <div className="py-4 sm:px-6 flex flex-col gap-0.5">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  Experience
+                </span>
+                <span className="text-[15px] font-semibold text-slate-900 tabular-nums">
+                  {worker.experienceYears || 5} years
+                </span>
+              </div>
 
-  return (
-    <div className="min-h-screen flex flex-col bg-[#F4F4F4]">
-      <Header />
-
-      <main className="flex-1 pb-20">
-        {/* Navigation Breadcrumb Bar */}
-        <div className="border-b border-[#EBEBEB] bg-white/70 backdrop-blur-sm sticky top-[72px] z-30">
-          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-9 py-3 flex items-center justify-between">
-            <Link
-              href="/freelancers"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-600 hover:text-[#504CFF] transition-colors"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="19" y1="12" x2="5" y2="12"></line>
-                <polyline points="12 19 5 12 12 5"></polyline>
-              </svg>
-              <span>Back to Directory</span>
-            </Link>
-
-            <div className="flex items-center gap-2 text-xs text-zinc-500">
-              <span className="hidden sm:inline">GigFolio</span>
-              <span className="hidden sm:inline">/</span>
-              <span className="text-zinc-600">{worker.trade}</span>
-              <span>/</span>
-              <span className="font-semibold text-zinc-900">{worker.name}</span>
-            </div>
-          </div>
-        </div>
-
-        {/* EDITORIAL HERO SECTION */}
-        <section className="pt-8 px-4">
-          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-9">
-            <div className="bg-white border border-[#EBEBEB] rounded-3xl p-6 sm:p-10 shadow-xs">
-              <div className="flex flex-col md:flex-row gap-8 items-start">
-                {/* Avatar with Presence Dot & Upload Trigger */}
-                <div className="relative shrink-0 group">
-                  <img
-                    src={avatarSrc}
-                    alt={worker.name}
-                    className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl object-cover border-2 border-zinc-100 shadow-md"
-                  />
-                  <span
-                    className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white shadow-xs"
-                    title="Available for direct engagement"
-                  ></span>
-
-                  {canEditProfile && (
-                    <>
-                      <input
-                        type="file"
-                        ref={avatarFileRef}
-                        accept="image/png, image/jpeg, image/webp, image/gif, image/svg+xml"
-                        style={{ display: 'none' }}
-                        onChange={(e) => {
-                          if (e.target.files && e.target.files[0]) {
-                            handleUploadProfilePicture(e.target.files[0]);
-                          }
-                        }}
-                      />
-                      <button
-                        type="button"
-                        disabled={isUploadingAvatar}
-                        onClick={() => avatarFileRef.current?.click()}
-                        title="Upload new profile picture"
-                        className="absolute inset-0 rounded-3xl bg-black/45 text-white flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer text-xs font-semibold backdrop-blur-2xs p-2 text-center"
-                      >
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mb-1">
-                          <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-                          <circle cx="12" cy="13" r="4" />
-                        </svg>
-                        <span>{isUploadingAvatar ? 'Uploading...' : 'Change Photo'}</span>
-                      </button>
-                    </>
-                  )}
-                </div>
-
-                {/* Identity & Core Details */}
-                <div className="flex-1">
-                  <div className="flex items-center gap-2.5 flex-wrap mb-3">
-                    <span className="px-3 py-1 rounded-full bg-[#504CFF]/10 text-[#504CFF] text-xs font-bold uppercase tracking-wider">
-                      ✦ {worker.badge || 'PRO INDEPENDENT'}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">
-                      {worker.experienceYears || 5}y Experience
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-zinc-100 text-zinc-700 text-xs font-medium">
-                      📍 {worker.location || 'Remote Available'}
-                    </span>
-                    <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-medium flex items-center gap-1.5">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                      {worker.availability || 'Available for Projects'}
-                    </span>
-                  </div>
-
-                  <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-[#0F0F0F] mb-1">
-                    {worker.name}
-                  </h1>
-                  <p className="text-base font-medium text-[#504CFF] mb-4">
-                    {worker.craftTitle || worker.trade}
-                  </p>
-
-                  <p className="text-sm text-zinc-600 leading-relaxed max-w-3xl mb-6">
-                    {worker.about || worker.bio}
-                  </p>
-
-                  {/* Facts Ribbon */}
-                  <div className="flex items-center gap-6 pt-5 border-t border-zinc-100 flex-wrap">
-              
-                      
-                      <div className="flex items-center gap-1.5 mt-0.5">
-                        <span className="text-amber-500 font-bold">★</span>
-                        <strong className="text-sm text-[#0F0F0F]">
-                          {worker.rating?.toFixed(2)}
-                        </strong>
-                        <span className="text-xs text-zinc-500">({reviews.length} reviews)</span>
-                      </div>
-                  
-
-                    
-
-                   
-
-                    
-                  </div>
-                </div>
+              <div className="py-4 pl-4 sm:pl-6 flex flex-col gap-0.5">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-slate-400">
+                  {worker.responseTime ? 'Response' : 'Location'}
+                </span>
+                <span className="text-[15px] font-semibold text-slate-900 truncate">
+                  {worker.responseTime || worker.location || 'Remote'}
+                </span>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 2-COLUMN MAIN CONTENT WORKSPACE */}
-        <div className="pt-8 px-4">
-          <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-9">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              {/* LEFT PRIMARY COLUMN: Platforms, Portfolio, Skills, Experience */}
-              <div className="lg:col-span-8 space-y-8">
-                {/* 1. "WHERE I WORK" FREELANCE PLATFORMS */}
-                <section className="bg-white border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 shadow-xs">
-                  <div className="flex items-center justify-between pb-4 mb-6 border-b border-zinc-100 flex-wrap gap-2">
-                    <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-base">
-                        💼
-                      </div>
-                      <div>
-                        <h2 className="text-base font-bold text-[#0F0F0F]">Where I Work</h2>
-                        <p className="text-xs text-zinc-500">Direct links to verified freelance profiles &amp; active marketplaces</p>
-                      </div>
-                    </div>
-                    <span className="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">
-                      ✓ Verified Profiles
-                    </span>
+        {/* Main 2-Column Editorial Workspace */}
+        <div className="max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            {/* LEFT PRIMARY COLUMN */}
+            <div className="lg:col-span-8 space-y-10 min-w-0">
+              {/* 1. Selected Work / Portfolio */}
+              <section id="portfolio">
+                <div className="flex items-baseline justify-between gap-4 pb-4 mb-5 border-b border-slate-200">
+                  <div>
+                    <h2 className="text-xl font-semibold tracking-tight text-slate-900 leading-snug">
+                      Selected work
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      Click any project to inspect details and full preview.
+                    </p>
                   </div>
+                  {portfolioList.length > 0 && (
+                    <span className="text-xs text-slate-400 tabular-nums shrink-0">
+                      {portfolioList.length} {portfolioList.length === 1 ? 'project' : 'projects'}
+                    </span>
+                  )}
+                </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {platformsList.length === 0 && (
-                      <p className="col-span-full text-sm text-zinc-500">No work platforms have been added to this profile yet.</p>
-                    )}
-                    {platformsList.map((p, idx) => (
-                      <a
-                        key={idx}
-                        href={p.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => handlePlatformClick(p.catalogPlatform?.name || p.name)}
-                        className="group p-4 rounded-2xl border border-[#EBEBEB] bg-zinc-50/50 hover:bg-white hover:border-[#504CFF]/40 hover:shadow-md transition-all duration-200 block"
-                      >
-                        <div className="flex items-center justify-between mb-2">
-                          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-zinc-200/80 text-zinc-700">
-                            {p.badge || 'Verified Pro'}
-                          </span>
-                          <span className="text-xs text-zinc-400 group-hover:text-[#504CFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform">
-                            ↗
-                          </span>
-                        </div>
-                        <div className="flex items-center gap-3 mb-2">
-                          <div className="w-10 h-10 rounded-xl bg-white border border-zinc-100 flex items-center justify-center overflow-hidden shrink-0">
-                            {p.catalogPlatform?.logo ? (
-                              <img src={p.catalogPlatform.logo} alt={`${p.catalogPlatform.name} logo`} className="w-full h-full object-contain p-1.5" />
-                            ) : (
-                              <span className="text-sm font-bold text-zinc-500">{(p.catalogPlatform?.name || p.name).slice(0, 1).toUpperCase()}</span>
-                            )}
+                {portfolioList.length > 0 ? (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    {portfolioList.map((item, idx) => (
+                      <PortfolioCard
+                        key={item.id || `${item.title}-${idx}`}
+                        item={item}
+                        onOpen={() => setLightboxIndex(idx)}
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <div className="bg-white border border-slate-200 rounded-2xl py-12 px-6 text-center">
+                    <p className="text-sm text-slate-500">
+                      No portfolio projects have been published yet.
+                    </p>
+                  </div>
+                )}
+              </section>
+
+              {/* 2. Where I Work (Verified Platforms) */}
+              <section id="platforms">
+                <div className="flex items-baseline justify-between gap-4 pb-4 mb-5 border-b border-slate-200">
+                  <div>
+                    <h2 className="text-xl font-semibold tracking-tight text-slate-900 leading-snug">
+                      Where to hire
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-0.5">
+                      External marketplaces and active freelancer profiles.
+                    </p>
+                  </div>
+                  {platformsList.length > 0 && (
+                    <span className="text-xs text-slate-400 tabular-nums shrink-0">
+                      {platformsList.length} linked
+                    </span>
+                  )}
+                </div>
+
+                {platformsList.length > 0 ? (
+                  <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200 overflow-hidden">
+                    {platformsList.map((p, idx) => {
+                      const pName = p.catalogPlatform?.name || p.name;
+                      const logoSrc = resolveAsset(p.catalogPlatform?.logo);
+                      return (
+                        <a
+                          key={p.id || `${pName}-${idx}`}
+                          href={p.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => handlePlatformClick(pName)}
+                          className="group flex items-center justify-between gap-4 px-5 py-4 hover:bg-slate-50/80 transition-colors"
+                        >
+                          <div className="flex items-center gap-4 min-w-0">
+                            <div className="w-10 h-10 rounded-lg border border-slate-200 bg-white flex items-center justify-center overflow-hidden shrink-0">
+                              {logoSrc ? (
+                                <img
+                                  src={logoSrc}
+                                  alt={`${pName} logo`}
+                                  referrerPolicy="no-referrer"
+                                  className="w-full h-full object-contain p-1.5"
+                                />
+                              ) : (
+                                <span className="text-xs font-semibold text-slate-600">
+                                  {pName.slice(0, 2).toUpperCase()}
+                                </span>
+                              )}
+                            </div>
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="text-sm font-semibold text-slate-900 group-hover:text-[#504CFF] transition-colors">
+                                  {pName}
+                                </span>
+                                {p.badge && (
+                                  <span className="text-[11px] text-slate-400">
+                                    · {p.badge}
+                                  </span>
+                                )}
+                              </div>
+                              <p className="text-xs text-slate-500 truncate mt-0.5">
+                                {p.actionText || `View profile on ${pName}`}
+                              </p>
+                            </div>
                           </div>
-                          <h3 className="text-sm font-bold text-[#0F0F0F] group-hover:text-[#504CFF] transition-colors">
-                            {p.catalogPlatform?.name || p.name}
+
+                          <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-[#504CFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0" />
+                        </a>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="bg-white border border-slate-200 rounded-2xl py-10 px-6 text-center">
+                    <p className="text-sm text-slate-500">
+                      No external platforms linked to this profile yet.
+                    </p>
+                  </div>
+                )}
+              </section>
+
+              {/* 3. Services (when present) */}
+              {servicesList.length > 0 && (
+                <section id="services">
+                  <div className="pb-4 mb-5 border-b border-slate-200">
+                    <h2 className="text-xl font-semibold tracking-tight text-slate-900 leading-snug">
+                      Services
+                    </h2>
+                  </div>
+                  <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200 overflow-hidden">
+                    {servicesList.map((svc, idx) => (
+                      <div key={idx} className="p-5 flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-semibold text-slate-900 leading-snug">
+                            {svc.title}
                           </h3>
+                          {svc.description && (
+                            <p className="text-xs text-slate-600 leading-relaxed mt-1 max-w-xl">
+                              {svc.description}
+                            </p>
+                          )}
                         </div>
-                        <p className="text-xs text-zinc-500">{p.actionText || `Connect on ${p.catalogPlatform?.name || p.name}`}</p>
-                      </a>
+                        {svc.price && (
+                          <span className="text-sm font-semibold text-slate-900 tabular-nums shrink-0">
+                            {svc.price}
+                          </span>
+                        )}
+                      </div>
                     ))}
                   </div>
                 </section>
+              )}
 
-                {/* 2. SELECTED PROJECTS & PORTFOLIO */}
-                <section className="bg-white border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 shadow-xs">
-                  <div className="flex items-center gap-3 pb-4 mb-6 border-b border-zinc-100">
-                    <div className="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-base">
-                      🎨
-                    </div>
-                    <div>
-                      <h2 className="text-base font-bold text-[#0F0F0F]">Featured Projects &amp; Work</h2>
-                      <p className="text-xs text-zinc-500">Case studies, client commissions, and production deliverables</p>
-                    </div>
+              {/* 4. Experience */}
+              {experienceList.length > 0 && (
+                <section id="experience">
+                  <div className="pb-4 mb-5 border-b border-slate-200">
+                    <h2 className="text-xl font-semibold tracking-tight text-slate-900 leading-snug">
+                      Experience
+                    </h2>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    {worker.portfolio && worker.portfolio.length > 0 ? (
-                      worker.portfolio.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="group border border-[#EBEBEB] rounded-2xl overflow-hidden bg-white hover:shadow-md transition-all"
-                        >
-                          <div className="relative h-48 bg-zinc-100 overflow-hidden">
-                            <img
-                              src={item.image}
-                              alt={item.title}
-                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            />
-                            <span className="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-xs text-[10px] font-bold text-[#0F0F0F] uppercase shadow-xs">
-                              {item.category}
-                            </span>
-                            {item.year && (
-                              <span className="absolute top-3 right-3 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-mono">
-                                {item.year}
-                              </span>
-                            )}
-                          </div>
-                          <div className="p-4">
-                            <h3 className="text-sm font-bold text-[#0F0F0F] mb-1.5">{item.title}</h3>
-                            <p className="text-xs text-zinc-600 line-clamp-2 leading-relaxed mb-3">
-                              {item.description}
-                            </p>
-                            {item.tags && item.tags.length > 0 && (
-                              <div className="flex flex-wrap gap-1">
-                                {item.tags.map((t, tIdx) => (
-                                  <span
-                                    key={tIdx}
-                                    className="px-2 py-0.5 rounded-md bg-zinc-100 text-zinc-600 text-[10px]"
-                                  >
-                                    #{t}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="col-span-2 py-8 text-center text-xs text-zinc-400">
-                        No portfolio projects showcased yet.
-                      </div>
-                    )}
-                  </div>
-                </section>
-
-                {/* 3. SKILLS & CAPABILITIES */}
-                <section className="bg-white border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 shadow-xs">
-                  <div className="flex items-center gap-3 pb-4 mb-6 border-b border-zinc-100">
-                    <div className="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-base">
-                      ⚡
-                    </div>
-                    <div>
-                      <h2 className="text-base font-bold text-[#0F0F0F]">Skills &amp; Capabilities</h2>
-                      <p className="text-xs text-zinc-500">Specialized disciplines, toolchains, and technical proficiencies</p>
-                    </div>
-                  </div>
-
-                  <div className="flex flex-wrap gap-2">
-                    {worker.skills && worker.skills.length > 0 ? (
-                      worker.skills.map((skill, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3.5 py-1.5 rounded-full bg-zinc-100 border border-zinc-200/60 text-zinc-800 text-xs font-medium hover:border-[#504CFF] hover:bg-white transition-colors"
-                        >
-                          {skill}
-                        </span>
-                      ))
-                    ) : (
-                      <span className="text-xs text-zinc-400">No skills listed yet.</span>
-                    )}
-                  </div>
-                </section>
-
-                {/* 4. WORK EXPERIENCE TIMELINE */}
-                {worker.experience && worker.experience.length > 0 && (
-                  <section className="bg-white border border-[#EBEBEB] rounded-3xl p-6 sm:p-8 shadow-xs">
-                    <div className="flex items-center gap-3 pb-4 mb-6 border-b border-zinc-100">
-                      <div className="w-9 h-9 rounded-xl bg-zinc-100 flex items-center justify-center text-base">
-                        📋
-                      </div>
-                      <div>
-                        <h2 className="text-base font-bold text-[#0F0F0F]">Work Experience</h2>
-                        <p className="text-xs text-zinc-500">Practice background, agencies, and career achievements</p>
-                      </div>
-                    </div>
-
-                    <div className="space-y-6">
-                      {worker.experience.map((exp, idx) => (
-                        <div key={idx} className="relative pl-6 pb-4 border-l-2 border-zinc-200 last:border-transparent">
-                          <span className="absolute -left-[7px] top-1 w-3 h-3 rounded-full bg-[#504CFF] ring-4 ring-white"></span>
-                          <span className="text-[10px] font-bold uppercase tracking-wider text-[#504CFF] mb-1 inline-block">
+                  <div className="bg-white border border-slate-200 rounded-2xl divide-y divide-slate-200 overflow-hidden">
+                    {experienceList.map((exp, idx) => (
+                      <div
+                        key={exp.id || `${exp.company}-${idx}`}
+                        className="p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6"
+                      >
+                        <div className="sm:col-span-3">
+                          <span className="text-xs font-medium text-slate-500 tabular-nums">
                             {exp.period}
                           </span>
-                          <h4 className="text-sm font-bold text-[#0F0F0F]">{exp.role}</h4>
-                          <div className="text-xs font-semibold text-zinc-600 mb-2">{exp.company}</div>
-                          <p className="text-xs text-zinc-600 leading-relaxed">{exp.description}</p>
                         </div>
-                      ))}
-                    </div>
-                  </section>
-                )}
-              </div>
+                        <div className="sm:col-span-9 space-y-1">
+                          <h3 className="text-sm font-semibold text-slate-900 leading-snug">
+                            {exp.role}
+                          </h3>
+                          <p className="text-xs font-medium text-slate-500">
+                            {exp.company}
+                          </p>
+                          {exp.description && (
+                            <p className="text-xs text-slate-600 leading-relaxed pt-1">
+                              {exp.description}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
 
-              {/* RIGHT SIDEBAR COLUMN: Dossier & Client Reviews */}
-              <div className="lg:col-span-4 space-y-8">
-                {/* 1. Quick Facts Dossier */}
-                <div className="bg-white border border-[#EBEBEB] rounded-3xl p-6 shadow-xs">
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900 mb-4 pb-2 border-b border-zinc-100">
-                    Quick Dossier
-                  </h3>
-
-                  <div className="space-y-3 text-xs mb-6">
-                    <div className="flex justify-between py-1 border-b border-zinc-50">
-                      <span className="text-zinc-500 font-medium">Location:</span>
-                      <span className="font-semibold text-zinc-800">{worker.location || 'Remote'}</span>
-                    </div>
-                    <div className="flex justify-between py-1 border-b border-zinc-50">
-                      <span className="text-zinc-500 font-medium">Experience:</span>
-                      <span className="font-semibold text-zinc-800">
-                        {worker.experienceYears || 5} Years
-                      </span>
-                    </div>
-                    <div className="flex justify-between py-1 border-b border-zinc-50">
-                      <span className="text-zinc-500 font-medium">Languages:</span>
-                      <span className="font-semibold text-zinc-800">{worker.language || 'English'}</span>
-                    </div>
+              {/* 5. Skills & Certifications */}
+              {(skillsList.length > 0 || certificationsList.length > 0) && (
+                <section id="skills">
+                  <div className="pb-4 mb-5 border-b border-slate-200">
+                    <h2 className="text-xl font-semibold tracking-tight text-slate-900 leading-snug">
+                      Skills &amp; credentials
+                    </h2>
                   </div>
 
-                  <button
-                    type="button"
-                    onClick={handleShare}
-                    className="w-full inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl border border-zinc-200 text-xs font-semibold text-zinc-700 hover:bg-zinc-50 transition-colors cursor-pointer"
-                  >
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <circle cx="18" cy="5" r="3"></circle>
-                      <circle cx="6" cy="12" r="3"></circle>
-                      <circle cx="18" cy="19" r="3"></circle>
-                      <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                      <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                    </svg>
-                    <span>Share Profile Link</span>
-                  </button>
-                </div>
-
-                {/* 2. CLIENT REVIEWS & SUBMISSION */}
-                <div className="bg-white border border-[#EBEBEB] rounded-3xl p-6 shadow-xs">
-                  <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-100">
-                    <div className="flex items-center gap-2">
-                      <h3 className="text-xs font-bold uppercase tracking-wider text-zinc-900">
-                        Client Reviews
-                      </h3>
-                      <span className="px-2 py-0.5 rounded-full bg-zinc-100 text-zinc-700 text-[11px] font-bold">
-                        {reviews.length}
-                      </span>
-                    </div>
-
-                    <div className="flex items-center gap-1 text-xs font-bold text-amber-500">
-                      <span>★</span>
-                      <span className="text-zinc-900">{worker.rating?.toFixed(2) || '5.00'}</span>
-                    </div>
-                  </div>
-
-                  {/* Reviews Feed */}
-                  <div className="space-y-4 max-h-72 overflow-y-auto pr-1 mb-6">
-                    {reviews.length > 0 ? (
-                      reviews.map((rev) => (
-                        <div key={rev.id} className="p-3.5 rounded-xl bg-zinc-50 border border-zinc-100 text-xs">
-                          <div className="flex items-center justify-between mb-1">
-                            <span className="text-amber-500 font-bold">{'★'.repeat(rev.rating)}</span>
-                            <span className="text-[10px] text-zinc-400">{rev.date}</span>
+                  <div className="bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 space-y-6">
+                    {skillsList.length > 0 && (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        {skillsList.map((skill, idx) => (
+                          <div
+                            key={`${skill}-${idx}`}
+                            className="px-3 py-2 rounded-lg bg-[#F8F9FB] border border-slate-200/80 text-xs font-medium text-slate-800 truncate"
+                            title={skill}
+                          >
+                            {skill}
                           </div>
-                          <div className="font-semibold text-[#0F0F0F] mb-1">{rev.title}</div>
-                          <p className="text-zinc-600 leading-relaxed mb-2">{rev.comment}</p>
-                          <div className="text-[11px] font-medium text-zinc-500">— {rev.author}</div>
-                        </div>
-                      ))
-                    ) : (
-                      <div className="text-xs text-zinc-400 py-3 text-center">
-                        No reviews submitted yet. Be the first client to leave feedback!
+                        ))}
+                      </div>
+                    )}
+
+                    {certificationsList.length > 0 && (
+                      <div className={skillsList.length > 0 ? 'pt-5 border-t border-slate-200' : ''}>
+                        <h3 className="text-[11px] font-medium uppercase tracking-wider text-slate-400 mb-3">
+                          Certifications
+                        </h3>
+                        <ul className="space-y-2">
+                          {certificationsList.map((cert, idx) => (
+                            <li
+                              key={`${cert}-${idx}`}
+                              className="flex items-center gap-2 text-xs text-slate-700"
+                            >
+                              <ShieldCheck className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                              <span>{cert}</span>
+                            </li>
+                          ))}
+                        </ul>
                       </div>
                     )}
                   </div>
+                </section>
+              )}
+            </div>
 
-                  {/* Add Review Form */}
-                  {!existingReview ? (
-                    <form onSubmit={handleReviewSubmit} className="pt-4 border-t border-zinc-100 space-y-3">
-                      <div className="flex items-center justify-between">
-                        <span className="text-xs font-bold text-zinc-800">Leave a Review</span>
-                        <span className="text-[10px] font-medium text-zinc-400">🔒 1 Review/Device</span>
-                      </div>
+            {/* RIGHT STICKY SIDEBAR */}
+            <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-[136px]">
+              {/* Profile Details & Direct Contact */}
+              <div className="bg-white border border-slate-200 rounded-2xl p-6">
+                <h3 className="text-sm font-semibold text-slate-900 mb-4">
+                  Profile details
+                </h3>
 
-                      {reviewError && (
-                        <div className="p-2 rounded bg-red-50 text-red-600 text-[11px]">{reviewError}</div>
-                      )}
+                <dl className="divide-y divide-slate-100 text-xs mb-5">
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-slate-500">Location</dt>
+                    <dd className="font-medium text-slate-900 text-right">
+                      {worker.location || 'Remote'}
+                    </dd>
+                  </div>
 
-                      {/* Star Rating Picker */}
-                      <div>
-                        <div className="flex items-center gap-1">
-                          {[1, 2, 3, 4, 5].map((val) => (
-                            <button
-                              key={val}
-                              type="button"
-                              onClick={() => setRatingVal(val)}
-                              className={`text-lg transition-transform hover:scale-125 cursor-pointer ${
-                                val <= ratingVal ? 'text-amber-400' : 'text-zinc-300'
-                              }`}
-                            >
-                              ★
-                            </button>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <input
-                          type="text"
-                          required
-                          placeholder="Your Name (Client / Team)"
-                          value={authorName}
-                          onChange={(e) => setAuthorName(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-[#0F0F0F] focus:outline-none focus:border-[#504CFF]"
-                        />
-                      </div>
-
-                      <div>
-                        <textarea
-                          required
-                          rows={3}
-                          placeholder="Describe the collaboration quality and outcome (min 15 chars)..."
-                          value={reviewComment}
-                          onChange={(e) => setReviewComment(e.target.value)}
-                          className="w-full px-3 py-2 rounded-xl bg-zinc-50 border border-zinc-200 text-xs text-[#0F0F0F] focus:outline-none focus:border-[#504CFF]"
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={isSubmittingReview}
-                        className="w-full py-2 bg-[#0F0F0F] hover:bg-[#504CFF] text-white text-xs font-semibold rounded-xl transition-colors cursor-pointer disabled:opacity-50"
-                      >
-                        {isSubmittingReview ? 'Submitting...' : 'Submit Verified Review'}
-                      </button>
-                    </form>
-                  ) : (
-                    <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
-                      ✓ Thank you! You have already submitted a verified review for this specialist from this device.
+                  {worker.availability && (
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-slate-500">Availability</dt>
+                      <dd className="font-medium text-slate-900 text-right">
+                        {worker.availability}
+                      </dd>
                     </div>
                   )}
-                </div>
+
+                  {worker.workPreference && (
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-slate-500">Work style</dt>
+                      <dd className="font-medium text-slate-900 text-right">
+                        {worker.workPreference}
+                      </dd>
+                    </div>
+                  )}
+
+                  {worker.responseTime && (
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-slate-500">Response time</dt>
+                      <dd className="font-medium text-slate-900 text-right">
+                        {worker.responseTime}
+                      </dd>
+                    </div>
+                  )}
+
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-slate-500">Experience</dt>
+                    <dd className="font-medium text-slate-900 tabular-nums text-right">
+                      {worker.experienceYears || 5} years
+                    </dd>
+                  </div>
+
+                  <div className="py-2.5 flex items-center justify-between gap-4">
+                    <dt className="text-slate-500">Languages</dt>
+                    <dd className="font-medium text-slate-900 text-right">
+                      {worker.language || 'English'}
+                    </dd>
+                  </div>
+
+                  {worker.hourlyRate ? (
+                    <div className="py-2.5 flex items-center justify-between gap-4">
+                      <dt className="text-slate-500">Hourly rate</dt>
+                      <dd className="font-semibold text-slate-900 tabular-nums text-right">
+                        ${worker.hourlyRate}/hr
+                      </dd>
+                    </div>
+                  ) : null}
+                </dl>
+
+                {worker.website && (
+                  <div className="pt-4 pb-5 border-t border-slate-100 text-xs">
+                    <a
+                      href={normalizeWebsite(worker.website)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-2.5 text-slate-600 hover:text-[#504CFF] transition-colors truncate"
+                    >
+                      <Globe className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                      <span className="truncate">
+                        {worker.website.replace(/^https?:\/\//, '')}
+                      </span>
+                    </a>
+                  </div>
+                )}
+
+                {worker.guarantee && (
+                  <div className="flex items-start gap-2.5 p-3 rounded-lg bg-[#F8F9FB] border border-slate-200/80 text-xs text-slate-600 leading-relaxed mb-5">
+                    <ShieldCheck className="w-4 h-4 text-slate-500 shrink-0 mt-0.5" />
+                    <span>{worker.guarantee}</span>
+                  </div>
+                )}
+
+                <Button
+                  variant="outline"
+                  size="sm"
+                  fullWidth
+                  onClick={handleShare}
+                  iconPosition="left"
+                  icon={copiedLink ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                >
+                  {copiedLink ? 'Profile link copied' : 'Copy profile link'}
+                </Button>
               </div>
-            </div>
+
+              {/* Client Reviews */}
+              <div id="reviews" className="bg-white border border-slate-200 rounded-2xl p-6 scroll-mt-32">
+                <div className="flex items-start justify-between gap-4 pb-4 mb-4 border-b border-slate-200">
+                  <div>
+                    <h3 className="text-sm font-semibold text-slate-900">
+                      Client reviews
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-0.5 tabular-nums">
+                      {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+                    </p>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-2xl font-semibold tracking-tight text-slate-900 tabular-nums leading-none">
+                      {averageRating > 0 ? averageRating.toFixed(1) : '—'}
+                    </div>
+                    {averageRating > 0 && (
+                      <div className="mt-1">
+                        <StarRow rating={averageRating} />
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {visibleReviews.length > 0 ? (
+                  <div className="divide-y divide-slate-100 mb-5">
+                    {visibleReviews.map((rev) => (
+                      <article key={rev.id} className="py-4 first:pt-0 last:pb-0">
+                        <div className="flex items-center justify-between gap-2 mb-1.5">
+                          <StarRow rating={rev.rating} />
+                          <span className="text-[11px] text-slate-400 tabular-nums">
+                            {rev.date}
+                          </span>
+                        </div>
+                        {rev.title && (
+                          <p className="text-xs font-semibold text-slate-900 mb-1">
+                            {rev.title}
+                          </p>
+                        )}
+                        <p className="text-xs text-slate-600 leading-relaxed mb-1.5">
+                          {rev.comment}
+                        </p>
+                        <p className="text-[11px] font-medium text-slate-500">
+                          {rev.author}
+                        </p>
+                      </article>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-xs text-slate-500 py-3 mb-4 text-center">
+                    No client reviews yet. Be the first to share feedback.
+                  </p>
+                )}
+
+                {reviews.length > 4 && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    fullWidth
+                    onClick={() => setShowAllReviews((prev) => !prev)}
+                    className="mb-5"
+                  >
+                    {showAllReviews ? 'Show fewer reviews' : `Show all ${reviews.length} reviews`}
+                  </Button>
+                )}
+
+                {/* Leave a Review */}
+                {!existingReview ? (
+                  <form
+                    onSubmit={handleReviewSubmit}
+                    className="pt-5 border-t border-slate-200 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-900">
+                        Leave a review
+                      </span>
+                      <span className="text-[11px] text-slate-400">
+                        One per device
+                      </span>
+                    </div>
+
+                    {reviewError && (
+                      <div className="px-3 py-2 rounded-lg bg-red-50 border border-red-200 text-red-700 text-xs">
+                        {reviewError}
+                      </div>
+                    )}
+
+                    <div className="flex items-center gap-1" role="radiogroup" aria-label="Select rating">
+                      {[1, 2, 3, 4, 5].map((val) => (
+                        <button
+                          key={val}
+                          type="button"
+                          onClick={() => setRatingVal(val)}
+                          aria-label={`${val} star${val > 1 ? 's' : ''}`}
+                          className="p-0.5 transition-transform hover:scale-110 cursor-pointer"
+                        >
+                          <Star
+                            className={`w-5 h-5 ${
+                              val <= ratingVal
+                                ? 'fill-amber-400 text-amber-400'
+                                : 'fill-slate-100 text-slate-300'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                    </div>
+
+                    <input
+                      type="text"
+                      required
+                      placeholder="Your name"
+                      value={authorName}
+                      onChange={(e) => setAuthorName(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#504CFF] focus:ring-2 focus:ring-[#504CFF]/10"
+                    />
+
+                    <textarea
+                      required
+                      rows={3}
+                      placeholder="Share your experience working together (min 15 characters)."
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg bg-white border border-slate-200 text-xs text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-[#504CFF] focus:ring-2 focus:ring-[#504CFF]/10 resize-none"
+                    />
+
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      size="sm"
+                      fullWidth
+                      loading={isSubmittingReview}
+                    >
+                      {isSubmittingReview ? 'Submitting...' : 'Submit review'}
+                    </Button>
+                  </form>
+                ) : (
+                  <div className="mt-4 flex items-start gap-2 p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-800">
+                    <Check className="w-4 h-4 shrink-0 mt-0.5" />
+                    <span>You have already submitted a review for this profile from this device.</span>
+                  </div>
+                )}
+              </div>
+            </aside>
           </div>
         </div>
       </main>
 
-      {/* Direct Project Inquiry Modal */}
-      {isInquiryOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-xs animate-fade-in">
-          <div className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-zinc-200 animate-slide-up">
-            <div className="flex items-center justify-between pb-3 mb-4 border-b border-zinc-100">
-              <h3 className="text-base font-bold text-[#0F0F0F]">
-                Send Direct Inquiry to {worker.name}
-              </h3>
-              <button
-                type="button"
-                onClick={() => setIsInquiryOpen(false)}
-                className="text-zinc-400 hover:text-zinc-600 p-1 text-sm font-bold cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <form onSubmit={handleInquirySubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1">
-                  Your Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Sarah Jenkins"
-                  value={clientName}
-                  onChange={(e) => setClientName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs text-[#0F0F0F] focus:outline-none focus:border-[#504CFF]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1">
-                  Email or Phone *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. sarah@acme.com"
-                  value={clientContact}
-                  onChange={(e) => setClientContact(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs text-[#0F0F0F] focus:outline-none focus:border-[#504CFF]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-zinc-700 uppercase tracking-wider mb-1">
-                  Project Brief &amp; Scope *
-                </label>
-                <textarea
-                  required
-                  rows={4}
-                  placeholder="Outline your project scope, target timeline, and goals..."
-                  value={inquiryDesc}
-                  onChange={(e) => setInquiryDesc(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs text-[#0F0F0F] focus:outline-none focus:border-[#504CFF]"
-                />
-              </div>
-
-              <div className="flex items-center justify-end gap-3 pt-2">
-                <button
-                  type="button"
-                  onClick={() => setIsInquiryOpen(false)}
-                  className="px-4 py-2 rounded-full border border-zinc-200 text-xs font-medium text-zinc-700 hover:bg-zinc-50 cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={isInquirySubmitting}
-                  className="px-5 py-2 rounded-full bg-[#504CFF] hover:bg-[#403BEE] text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
-                >
-                  {isInquirySubmitting ? 'Sending...' : 'Dispatch Inquiry ↗'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+      <PortfolioLightbox
+        items={portfolioList}
+        activeIndex={lightboxIndex}
+        onChangeIndex={setLightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
 
       <Footer />
     </div>

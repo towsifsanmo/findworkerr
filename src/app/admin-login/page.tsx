@@ -7,6 +7,7 @@ import { Shield, Lock, Mail, Eye, EyeOff, Sparkles, Loader2, ArrowLeft } from 'l
 import { adminLogin } from '@/lib/auth';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
+import { Button } from '@/components/ui/Button';
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -203,20 +204,16 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
-            <button
+            <Button
               type="submit"
-              disabled={isLoading}
-              className="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-sm font-medium shadow-lg shadow-indigo-600/25 hover:shadow-indigo-600/40 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99] mt-2"
+              variant="primary"
+              size="md"
+              fullWidth
+              loading={isLoading}
+              className="mt-2"
             >
-              {isLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Signing in...</span>
-                </>
-              ) : (
-                <span>Sign In</span>
-              )}
-            </button>
+              {isLoading ? 'Signing in...' : 'Sign In'}
+            </Button>
           </form>
 
           {/* Minimalist Return Link */}

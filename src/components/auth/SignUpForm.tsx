@@ -7,6 +7,7 @@ import { signupFreelancer } from '@/lib/auth';
 import { apiUploadFile } from '@/lib/api-client';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
+import { Button } from '@/components/ui/Button';
 
 export interface SignUpFormProps {
   onSuccess?: () => void;
@@ -444,20 +445,15 @@ export const SignUpForm: React.FC<SignUpFormProps> = ({
 
           {/* Submit Button */}
           <div className="pt-2">
-            <button
+            <Button
               type="submit"
-              disabled={loading}
-              className="w-full h-10 sm:h-11 inline-flex items-center justify-center gap-2 bg-[#504CFF] hover:bg-[#403BEE] active:bg-[#322DC8] text-white font-medium text-sm rounded-lg shadow-xs hover:shadow transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              variant="primary"
+              size="md"
+              fullWidth
+              loading={loading}
             >
-              {loading ? (
-                <>
-                  <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
-                  <span>Creating account...</span>
-                </>
-              ) : (
-                <span>Create Freelancer Account</span>
-              )}
-            </button>
+              {loading ? 'Creating account...' : 'Create Freelancer Account'}
+            </Button>
           </div>
         </form>
 

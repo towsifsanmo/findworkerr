@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect } from 'react';
+import { Button } from '@/components/ui/Button';
 
 export default function GlobalError({
   error,
@@ -30,13 +31,9 @@ export default function GlobalError({
           <p className="text-xs text-zinc-600 mb-6 leading-relaxed">
             The application experienced an unexpected fatal error. Please try reloading the system.
           </p>
-          <button
-            type="button"
-            onClick={() => reset()}
-            className="inline-flex items-center gap-2 bg-[#504CFF] hover:bg-[#403BEE] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-sm transition-all cursor-pointer"
-          >
-            <span>Try Again</span>
-          </button>
+          <Button variant="primary" size="sm" onClick={() => reset()}>
+            Try Again
+          </Button>
         </div>
       </body>
     </html>

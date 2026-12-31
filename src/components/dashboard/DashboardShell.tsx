@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { Button } from '@/components/ui/Button';
 import {
   LayoutGrid,
   UserCircle,
@@ -276,16 +277,17 @@ export function DashboardShell({
 
           <div className="flex items-center gap-2.5 shrink-0">
             {worker && (
-              <button
-                type="button"
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={onTogglePublication}
-                className={`hidden sm:inline-flex items-center h-9 px-3 rounded-md border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`hidden sm:inline-flex ${
                   isPublished ? 'text-emerald-700' : 'text-amber-700'
                 }`}
                 title="Toggle profile visibility"
               >
                 {isPublished ? 'Published' : 'Draft'}
-              </button>
+              </Button>
             )}
 
             <div className="relative" ref={menuRef}>

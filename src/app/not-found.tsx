@@ -1,7 +1,7 @@
 import React from 'react';
-import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { Button } from '@/components/ui/Button';
 
 export default function NotFound() {
   return (
@@ -28,26 +28,17 @@ export default function NotFound() {
 
           {/* Navigation Actions */}
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 bg-[#504CFF] hover:bg-[#403BEE] active:bg-[#322DC8] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-xs transition-all hover:shadow hover:-translate-y-0.5"
-            >
-              <span>Return to Homepage</span>
-            </Link>
+            <Button href="/" variant="primary" size="sm">
+              Return to Homepage
+            </Button>
 
-            <Link
-              href="/freelancers"
-              className="inline-flex items-center gap-2 bg-white text-zinc-800 border border-[#EBEBEB] hover:bg-zinc-50 hover:border-zinc-300 text-xs font-medium px-4 py-2.5 rounded-full transition-colors"
-            >
-              <span>Browse All Freelancers</span>
-            </Link>
+            <Button href="/freelancers" variant="outline" size="sm">
+              Browse All Freelancers
+            </Button>
 
-            <Link
-              href="/blog"
-              className="inline-flex items-center gap-2 bg-white text-zinc-800 border border-[#EBEBEB] hover:bg-zinc-50 hover:border-zinc-300 text-xs font-medium px-4 py-2.5 rounded-full transition-colors"
-            >
-              <span>Read Blogs</span>
-            </Link>
+            <Button href="/blog" variant="outline" size="sm">
+              Read Blogs
+            </Button>
           </div>
         </div>
       </main>

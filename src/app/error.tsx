@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { Button } from '@/components/ui/Button';
 
 interface ErrorProps {
   error: Error & { digest?: string };
@@ -59,31 +60,28 @@ export default function ErrorPage({ error, reset }: ErrorProps) {
 
           {/* Recovery Actions */}
           <div className="flex items-center justify-center gap-3 flex-wrap">
-            <button
-              type="button"
+            <Button
+              variant="primary"
+              size="sm"
               onClick={() => reset()}
-              className="inline-flex items-center gap-2 bg-[#504CFF] hover:bg-[#403BEE] active:bg-[#322DC8] text-white text-xs font-semibold px-5 py-2.5 rounded-full shadow-xs transition-all hover:shadow hover:-translate-y-0.5 cursor-pointer"
+              iconPosition="left"
+              icon={
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+              }
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <polyline points="23 4 23 10 17 10"></polyline>
-                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
-              </svg>
-              <span>Try Again</span>
-            </button>
+              Try Again
+            </Button>
 
-            <Link
-              href="/"
-              className="inline-flex items-center gap-2 bg-white text-zinc-800 border border-[#EBEBEB] hover:bg-zinc-50 hover:border-zinc-300 text-xs font-medium px-4 py-2.5 rounded-full transition-colors"
-            >
-              <span>Return Home</span>
-            </Link>
+            <Button href="/" variant="outline" size="sm">
+              Return Home
+            </Button>
 
-            <Link
-              href="/freelancers"
-              className="inline-flex items-center gap-2 bg-white text-zinc-800 border border-[#EBEBEB] hover:bg-zinc-50 hover:border-zinc-300 text-xs font-medium px-4 py-2.5 rounded-full transition-colors"
-            >
-              <span>Browse Directory</span>
-            </Link>
+            <Button href="/freelancers" variant="outline" size="sm">
+              Browse Directory
+            </Button>
           </div>
         </div>
       </main>

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
+import { Button } from '@/components/ui/Button';
 import { fetchArticlesFromDb } from '@/lib/blog-data';
 import { BlogArticle } from '@/types';
 
@@ -86,18 +87,14 @@ export default function BlogsPage() {
               {/* Category Pills */}
               <div className="flex items-center gap-2 overflow-x-auto pb-2 sm:pb-0 scrollbar-none">
                 {categories.map((cat) => (
-                  <button
+                  <Button
                     key={cat}
-                    type="button"
+                    variant={selectedCategory === cat ? 'primary' : 'outline'}
+                    size="xs"
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-3.5 py-1.5 rounded text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
-                      selectedCategory === cat
-                        ? 'bg-[#0F0F0F] text-white shadow-xs'
-                        : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-200'
-                    }`}
                   >
                     {cat}
-                  </button>
+                  </Button>
                 ))}
               </div>
 
@@ -156,16 +153,16 @@ export default function BlogsPage() {
                 <p className="text-xs text-zinc-500 mb-6">
                   We couldn&apos;t find any blog posts matching &ldquo;{searchQuery}&rdquo;.
                 </p>
-                <button
-                  type="button"
+                <Button
+                  variant="primary"
+                  size="sm"
                   onClick={() => {
                     setSearchQuery('');
                     setSelectedCategory('All');
                   }}
-                  className="px-4 py-2 bg-[#504CFF] text-white text-xs font-semibold rounded-full hover:bg-[#403BEE] transition-colors cursor-pointer"
                 >
                   Reset Search &amp; Filters
-                </button>
+                </Button>
               </div>
             ) : (
               <div className="space-y-10">
@@ -220,13 +217,13 @@ export default function BlogsPage() {
                             </div>
                           </div>
 
-                          <Link
+                          <Button
                             href={`/blog/${featuredArticle.id}`}
-                            className="inline-flex items-center gap-1.5 bg-[#0F0F0F] text-white text-xs font-semibold px-4 py-2 rounded hover:bg-[#504CFF] transition-colors"
+                            variant="primary"
+                            size="sm"
                           >
-                            <span>Read Article</span>
-                            <span>↗</span>
-                          </Link>
+                            Read Article
+                          </Button>
                         </div>
                       </div>
                     </div>

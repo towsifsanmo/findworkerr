@@ -26,6 +26,7 @@ import {
   btnGhostSmCls,
   btnDangerSmCls,
 } from '@/components/admin/admin-types';
+import { Button } from '@/components/ui/Button';
 import type { DashboardTab } from './DashboardShell';
 
 const SUGGESTED_SKILLS = [
@@ -1192,14 +1193,14 @@ export function StudioSettingsView({
           >
             Reload profile
           </button>
-          <button
-            type="button"
+          <Button
             id="btn-danger-logout"
+            variant="danger-outline"
+            size="sm"
             onClick={onSignOut}
-            className="inline-flex items-center justify-center h-9 px-3.5 rounded-md border border-rose-200 bg-white hover:bg-rose-50 text-rose-600 text-[13px] font-medium transition-colors cursor-pointer"
           >
             Sign out
-          </button>
+          </Button>
         </div>
       </div>
     </div>

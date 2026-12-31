@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/auth-context';
 import { Logo } from '@/components/Logo';
+import { Button } from '@/components/ui/Button';
 
 export const Header: React.FC = () => {
   const { user, logout } = useAuth();
@@ -104,7 +105,7 @@ export const Header: React.FC = () => {
                 </Link>
                 <a
                   href={getNavLink('#roles')}
-                  className="px-3.5 py-1.5 text-md font-medium text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70 rounded-full transition-all duration-150"
+                  className="px-3.5 py-1.5 text-md font-medium text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70 transition-all duration-150"
                   id="nav-link-roles"
                   onClick={(e) => handleNavClick(e, '#roles')}
                 >
@@ -112,7 +113,7 @@ export const Header: React.FC = () => {
                 </a>
                 <a
                   href={getNavLink('#how-it-works')}
-                  className="px-3.5 py-1.5 text-md font-medium text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70 rounded-full transition-all duration-150"
+                  className="px-3.5 py-1.5 text-md font-medium text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70 transition-all duration-150"
                   id="nav-link-how"
                   onClick={(e) => handleNavClick(e, '#how-it-works')}
                 >
@@ -120,7 +121,7 @@ export const Header: React.FC = () => {
                 </a>
                 <a
                   href={getNavLink('#testimonials')}
-                  className="px-3.5 py-1.5 text-md font-medium text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70 rounded-full transition-all duration-150"
+                  className="px-3.5 py-1.5 text-md font-medium text-zinc-600 hover:text-[#0F0F0F] hover:bg-zinc-100/70 transition-all duration-150"
                   id="nav-link-stories"
                   onClick={(e) => handleNavClick(e, '#testimonials')}
                 >
@@ -133,13 +134,70 @@ export const Header: React.FC = () => {
             <div className="flex items-center gap-3">
               {!user ? (
                 <div className="flex items-center gap-2">
-                  <Link
+                  <Button
                     href="/signin"
-                    className="inline-flex items-center gap-2 bg-[#504CFF] hover:bg-[#403BEE] active:bg-[#322DC8] text-white text-xs font-semibold px-4 py-2 rounded-full shadow-xs transition-all hover:shadow hover:-translate-y-0.5"
+                    variant="primary"
+                    size="sm"
                     id="header-login-btn"
+                    className="font-semibold"
+                    icon={
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                      >
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                      </svg>
+                    }
                   >
-                    <span>Sign In</span>
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Sign In
+                  </Button>
+                </div>
+              ) : user.role === 'admin' ? (
+                <Button
+                  href="/admin"
+                  variant="outline"
+                  size="sm"
+                  id="header-login-btn"
+                  icon={
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                    >
+                      <polyline points="9 18 15 12 9 6"></polyline>
+                    </svg>
+                  }
+                >
+                  <span className="inline-flex items-center gap-2">
+                    {user.image || user.avatar ? (
+                      <img
+                        src={user.image || user.avatar}
+                        alt={user.name || 'Admin'}
+                        className="w-4 h-4 object-cover"
+                      />
+                    ) : (
+                      <span className="px-1 py-0.5 text-[10px] font-bold bg-[#504CFF]/10 text-[#504CFF]">
+                        ADMIN
+                      </span>
+                    )}
+                    <span>{user.name || 'Admin Panel'}</span>
+                  </span>
+                </Button>
+              ) : (
+                <Button
+                  href="/dashboard"
+                  variant="outline"
+                  size="sm"
+                  id="header-login-btn"
+                  icon={
                     <svg
                       width="12"
                       height="12"
@@ -151,88 +209,46 @@ export const Header: React.FC = () => {
                       <line x1="7" y1="17" x2="17" y2="7"></line>
                       <polyline points="7 7 17 7 17 17"></polyline>
                     </svg>
-                  </Link>
-                </div>
-              ) : user.role === 'admin' ? (
-                <Link
-                  href="/admin"
-                  className="inline-flex items-center gap-2 bg-white border border-[#EBEBEB] hover:border-zinc-300 text-xs font-medium text-[#0F0F0F] px-3.5 py-1.5 rounded-full shadow-xs transition-all hover:bg-zinc-50"
-                  id="header-login-btn"
+                  }
                 >
-                  {user.image || user.avatar ? (
+                  <span className="inline-flex items-center gap-2">
                     <img
-                      src={user.image || user.avatar}
-                      alt={user.name || 'Admin'}
-                      className="w-5 h-5 rounded-full object-cover"
+                      src={user.avatar || '/assets/images/hero_craftsman.jpg'}
+                      alt={user.name}
+                      className="w-4 h-4 object-cover"
                     />
-                  ) : (
-                    <span className="px-1.5 py-0.5 text-[10px] font-bold bg-purple-100 text-[#854CFF] rounded">
-                      ADMIN
-                    </span>
-                  )}
-                  <span>{user.name || 'Admin Panel'}</span>
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </Link>
-              ) : (
-                <Link
-                  href="/dashboard"
-                  className="inline-flex items-center gap-2 bg-white border border-[#EBEBEB] hover:border-zinc-300 text-xs font-medium text-[#0F0F0F] px-3 py-1.5 rounded-full shadow-xs transition-all hover:bg-zinc-50"
-                  id="header-login-btn"
-                >
-                  <img
-                    src={user.avatar || '/assets/images/hero_craftsman.jpg'}
-                    alt={user.name}
-                    className="w-5 h-5 rounded-full object-cover"
-                  />
-                  <span>Dashboard</span>
-                  <svg
-                    width="12"
-                    height="12"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7"></line>
-                    <polyline points="7 7 17 7 17 17"></polyline>
-                  </svg>
-                </Link>
+                    <span>Dashboard</span>
+                  </span>
+                </Button>
               )}
 
               {/* Mobile Hamburger Toggle */}
-              <button
+              <Button
                 type="button"
-                className="md:hidden flex flex-col justify-center items-center w-9 h-9 rounded-lg bg-white border border-[#EBEBEB] text-[#0F0F0F] p-1.5 gap-1 transition-colors hover:bg-zinc-50 cursor-pointer"
+                variant="outline"
+                size="icon"
+                className="md:hidden flex-col gap-1 p-1.5"
                 id="mobile-toggle"
                 aria-label="Toggle Navigation Menu"
                 aria-expanded={isMobileOpen}
                 onClick={() => setIsMobileOpen(!isMobileOpen)}
               >
                 <span
-                  className={`w-4 h-0.5 bg-[#0F0F0F] transition-transform duration-200 ${
+                  className={`block w-4 h-0.5 bg-slate-900 transition-transform duration-200 ${
                     isMobileOpen ? 'rotate-45 translate-y-1.5' : ''
                   }`}
                 ></span>
                 <span
-                  className={`w-4 h-0.5 bg-[#0F0F0F] transition-opacity duration-200 ${
+                  className={`block w-4 h-0.5 bg-slate-900 transition-opacity duration-200 ${
                     isMobileOpen ? 'opacity-0' : 'opacity-100'
                   }`}
                 ></span>
                 <span
-                  className={`w-4 h-0.5 bg-[#0F0F0F] transition-transform duration-200 ${
+                  className={`block w-4 h-0.5 bg-slate-900 transition-transform duration-200 ${
                     isMobileOpen ? '-rotate-45 -translate-y-1.5' : ''
                   }`}
                 ></span>
-              </button>
+              </Button>
             </div>
           </div>
         </div>
@@ -293,69 +309,74 @@ export const Header: React.FC = () => {
               <div className="pt-3 border-t border-zinc-100 flex flex-col gap-2">
                 {!user ? (
                   <>
-                    <Link
+                    <Button
                       href="/signin"
-                      className="w-full text-center py-2.5 rounded-lg border border-[#EBEBEB] text-sm font-medium text-[#0F0F0F] hover:bg-zinc-50 transition-colors"
+                      variant="outline"
+                      fullWidth
                       onClick={() => setIsMobileOpen(false)}
                     >
                       Sign In
-                    </Link>
-                    <Link
+                    </Button>
+                    <Button
                       href="/signup"
-                      className="w-full text-center py-2.5 rounded-lg bg-[#504CFF] text-white text-sm font-medium hover:bg-[#403BEE] transition-colors"
+                      variant="primary"
+                      fullWidth
                       onClick={() => setIsMobileOpen(false)}
                     >
-                      Sign Up as Freelancer ↗
-                    </Link>
+                      Sign Up as Freelancer
+                    </Button>
                   </>
                 ) : user.role === 'admin' ? (
                   <>
-                    <Link
+                    <Button
                       href="/admin"
-                      className="w-full text-center py-2.5 rounded-lg bg-[#504CFF] text-white text-sm font-medium hover:bg-[#403BEE] transition-colors"
+                      variant="primary"
+                      fullWidth
                       onClick={() => setIsMobileOpen(false)}
                     >
-                      ✦ Admin Dashboard
-                    </Link>
-                    <button
-                      type="button"
-                      className="w-full text-center py-2.5 rounded-lg border border-[#EBEBEB] text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors"
+                      Admin Dashboard
+                    </Button>
+                    <Button
+                      variant="outline"
+                      fullWidth
                       onClick={() => {
                         setIsMobileOpen(false);
                         logout('/');
                       }}
                     >
                       Sign Out ({user.name})
-                    </button>
+                    </Button>
                   </>
                 ) : (
                   <>
-                    <Link
+                    <Button
                       href="/dashboard"
-                      className="w-full text-center py-2.5 rounded-lg bg-[#504CFF] text-white text-sm font-medium hover:bg-[#403BEE] transition-colors"
+                      variant="primary"
+                      fullWidth
                       onClick={() => setIsMobileOpen(false)}
                     >
-                      ⚡ Freelancer Dashboard
-                    </Link>
+                      Freelancer Dashboard
+                    </Button>
                     {user.workerId && (
-                      <Link
+                      <Button
                         href={`/freelancer/${user.workerId}`}
-                        className="w-full text-center py-2.5 rounded-lg border border-[#EBEBEB] text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors"
+                        variant="outline"
+                        fullWidth
                         onClick={() => setIsMobileOpen(false)}
                       >
-                        View My Public Profile ↗
-                      </Link>
+                        View My Public Profile
+                      </Button>
                     )}
-                    <button
-                      type="button"
-                      className="w-full text-center py-2.5 rounded-lg border border-[#EBEBEB] text-sm font-medium text-zinc-700 hover:bg-zinc-50 transition-colors"
+                    <Button
+                      variant="outline"
+                      fullWidth
                       onClick={() => {
                         setIsMobileOpen(false);
                         logout('/');
                       }}
                     >
                       Sign Out ({user.name})
-                    </button>
+                    </Button>
                   </>
                 )}
               </div>

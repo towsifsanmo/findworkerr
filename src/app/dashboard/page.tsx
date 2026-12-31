@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/auth-context';
 import { useToast } from '@/context/toast-context';
 import {
@@ -616,13 +617,9 @@ export default function DashboardPage() {
         <div className="text-sm text-slate-700 font-medium">
           Could not load your freelancer profile.
         </div>
-        <button
-          type="button"
-          onClick={handleSignOut}
-          className="h-9 px-3.5 rounded-md border border-slate-200 bg-white text-sm text-slate-700 hover:bg-slate-50 cursor-pointer"
-        >
+        <Button variant="outline" size="sm" onClick={handleSignOut}>
           Sign out
-        </button>
+        </Button>
       </div>
     );
   }

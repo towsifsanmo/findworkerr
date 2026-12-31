@@ -280,7 +280,7 @@ export function AdminShell({
                     className="w-6 h-6 rounded-sm object-cover shrink-0"
                   />
                 ) : (
-                  <div className="w-6 h-6 rounded-sm bg-slate-900 text-white flex items-center justify-center shrink-0">
+                  <div className="w-6 h-6 bg-[#504CFF] text-white flex items-center justify-center shrink-0">
                     <Shield className="w-3.5 h-3.5" />
                   </div>
                 )}
